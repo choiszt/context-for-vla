@@ -39,7 +39,7 @@
     <figcaption>In an agentic robotic system, a VLM planner observes the scene and calls a VLA as the actor. Beyond the task instruction, the planner can pass down four levels of context: perception, knowledge, memory and prediction. We study which of them improves execution.</figcaption>
   </figure>
   <h2>Abstract</h2>
-  <p class="abstract">In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in; (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction; (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain yet removing zero-gain text can still drop success by up to 91 points; and (4) VLAs must be trained on planner outputs, turning closed-loop regressions under oracle-trained policies into gains of up to 35 points across 9B and 27B planners. Together, these findings guide planner-to-VLA interface design: pass only action-relevant information the policy cannot see or infer, avoid redundant or unnecessarily long text, and train VLAs on the deployed planner's own outputs.</p>
+  <p class="abstract">In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in; (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction; (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed; and (4) VLAs must be trained on planner outputs, turning closed-loop regressions under oracle-trained policies into gains of up to 35 points across 9B and 27B planners. Together, these findings guide planner-to-VLA interface design: pass only action-relevant information the policy cannot see or infer, avoid redundant or unnecessarily long text, and train VLAs on the deployed planner's own outputs.</p>
 </section>
 
 <section class="band" id="takeaways">
@@ -165,8 +165,8 @@
 <tr><th class="fam">GR00T</th><td class="pos30">+11.6</td><td class="pos52">+22.9</td><td>+0.9</td><td>+0.8</td><td class="pos14">+4.2</td><td class="pos14">+3.5</td><td>+0.9</td></tr>
 <tr><th class="fam">Hy-VLA</th><td class="pos52">+14.5</td><td class="pos52">+37.5</td><td class="pos14">+3.4</td><td class="neg30">−8.4</td><td>−2.4</td><td>+0.6</td><td>+0.7</td></tr>
 <tr><th class="fam">X-VLA</th><td class="pos30">+7.9</td><td class="pos14">+2.9</td><td>−2.6</td><td class="na">–</td><td class="na">–</td><td>−2.1</td><td>−2.1</td></tr>
-<tr><th class="fam">OFT</th><td class="pos52">+17.9</td><td class="pos52">+25.8</td><td>−0.1</td><td class="neg30">−6.1</td><td class="neg30">−7.6</td><td class="pos14">+3.7</td><td class="na">–</td></tr>
-<tr><th class="fam">NEO-VLA</th><td class="pos30">+11.3</td><td class="pos52">+33.1</td><td class="pos14">+5.0</td><td>−0.1</td><td class="pos52">+21.0</td><td>−1.6</td><td class="na">–</td></tr>
+<tr><th class="fam">OFT</th><td class="pos52">+17.9</td><td class="pos52">+25.8</td><td>−0.1</td><td class="neg30">−6.1</td><td class="neg30">−7.6</td><td class="pos14">+3.7</td><td>+1.2</td></tr>
+<tr><th class="fam">NEO-VLA</th><td class="pos30">+11.3</td><td class="pos52">+33.1</td><td class="pos14">+5.0</td><td>−0.1</td><td class="pos52">+21.0</td><td>−1.6</td><td>−1.0</td></tr>
     </tbody>
   </table>
   </div>
@@ -177,27 +177,27 @@
     <figcaption><b>Demonstrations do not replace unobserved information.</b> Success against the share of demonstrations used, trained with the context (solid) and with the instruction only (dashed). Left: RoboMME, <em>L3 Memory</em>. Middle: LIBERO, <em>L3 &ndash; Past actions</em>, where the text adds nothing. Right: RoboCasa365, <em>L4 &ndash; Displacement</em>. Points are single training runs.</figcaption>
   </figure>
 
-  <aside class="takeaway"><span class="tk">Take-away 2</span><p><strong>Write short, plain text and spend tokens on missing information.</strong> Gains follow the new action-relevant information a text adds: 2–4× rewrites, JSON or code formatting, and 10× more demonstrations cannot replace missing information, and higher precision helps only where it disambiguates targets.</p></aside>
+  <aside class="takeaway"><span class="tk">Take-away 2</span><p><strong>Write short, plain text and spend tokens on missing information.</strong> Gains follow the new action-relevant information a text adds: 2–4× rewrites, JSON or code formatting, and data scaling cannot replace missing information, and higher precision helps only where it disambiguates targets.</p></aside>
 
   <h3>What a trained policy comes to rely on</h3>
   <p>A trained policy follows what its text says. When trained <em>L3 Memory</em> is replaced at test time by counterfactual text pointing to another target, the first step of π0.5 follows the text in 88% of decidable episodes on RoboMME, and removing the text drops success below the instruction-only policy. A policy also comes to rely on the form of its text: on LIBERO the status text does not improve success, yet removing it at test time costs OpenVLA-OFT 90.7 points.</p>
   <div class="table-scroll">
   <table class="heat">
     <thead>
-      <tr class="grprow"><th></th><th colspan="4">Reliance on content</th><th colspan="2">Reliance on form</th></tr>
-      <tr><th class="fam">Family</th><th>Gain</th><th>Removed</th><th>Follows (%)</th><th>No images (%)</th><th>Removed</th><th>Other format</th></tr>
+      <tr class="grprow"><th></th><th colspan="3">RoboMME (L3 Memory)</th><th colspan="3">LIBERO (status text; L4 Displacement)</th></tr>
+      <tr><th class="fam">Family</th><th>Gain</th><th>Removed</th><th>Follows (%)</th><th>Removed</th><th>Cross-format</th><th>No images (%)</th></tr>
     </thead>
     <tbody>
-<tr><th class="fam">π0.5</th><td class="pos52">+48.4</td><td class="neg30">−9.5</td><td>88</td><td>77</td><td>−0.4</td><td class="neg30">−5.5</td></tr>
-<tr><th class="fam">GR00T</th><td class="pos52">+21.5</td><td class="neg14">−4.8</td><td>59</td><td>67</td><td class="neg52">−17.6</td><td class="neg52">−32.0</td></tr>
-<tr><th class="fam">Hy-VLA</th><td class="pos52">+23.1</td><td>−2.5</td><td>49</td><td>80</td><td class="neg52">−19.9</td><td class="neg52">−25.8</td></tr>
-<tr><th class="fam">X-VLA</th><td class="pos30">+9.3</td><td>−1.2</td><td>38</td><td>57</td><td class="neg14">−2.6</td><td class="neg52">−21.1</td></tr>
-<tr><th class="fam">OFT</th><td class="pos14">+5.7</td><td>−2.2</td><td>35</td><td>0</td><td class="neg52">−90.7</td><td class="neg52">−42.3</td></tr>
-<tr><th class="fam">NEO-VLA</th><td class="pos52">+18.0</td><td>−2.4</td><td>49</td><td>82</td><td class="neg14">−5.1</td><td class="neg30">−10.6</td></tr>
+<tr><th class="fam">π0.5</th><td class="pos52">+48.4</td><td class="neg30">−9.5</td><td>88</td><td>−0.4</td><td class="neg30">−5.5</td><td>77</td></tr>
+<tr><th class="fam">GR00T</th><td class="pos52">+21.5</td><td class="neg14">−4.8</td><td>59</td><td class="neg52">−17.6</td><td class="neg52">−32.0</td><td>67</td></tr>
+<tr><th class="fam">Hy-VLA</th><td class="pos52">+23.1</td><td>−2.5</td><td>49</td><td class="neg52">−19.9</td><td class="neg52">−25.8</td><td>80</td></tr>
+<tr><th class="fam">X-VLA</th><td class="pos30">+9.3</td><td>−1.2</td><td>38</td><td class="neg14">−2.6</td><td class="neg52">−21.1</td><td>57</td></tr>
+<tr><th class="fam">OFT</th><td class="pos14">+5.7</td><td>−2.2</td><td>35</td><td class="neg52">−90.7</td><td class="neg52">−42.3</td><td>0</td></tr>
+<tr><th class="fam">NEO-VLA</th><td class="pos52">+18.0</td><td>−2.4</td><td>49</td><td class="neg14">−5.1</td><td class="neg30">−10.6</td><td>82</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="caption"><b>Reliance by family.</b> Content: Gain is the <em>L3 Memory</em> gain on RoboMME in points; Removed is the change in points after removing it, relative to instruction-only; Follows is the percentage of decidable episodes whose first step follows counterfactual text; No images is the percentage of the success lost without images that <em>L4 &ndash; Displacement</em> recovers on LIBERO (0 for OpenVLA-OFT, which fails without images under every text). Form: change in points on LIBERO when the status text is removed or given in another format, relative to matched-text evaluation.</p>
+  <p class="caption"><b>Reliance by family.</b> RoboMME, <em>L3 Memory</em>: Gain is the gain in points from training with it; Removed is the change in points after removing it at test time, relative to instruction-only; Follows is the percentage of decidable episodes whose first step follows counterfactual text. LIBERO: change in points, relative to matched-text evaluation, when the status text is removed or given in another format (Cross-format); No images is the percentage of the success lost without images that <em>L4 &ndash; Displacement</em> recovers (0 for OpenVLA-OFT, which fails without images under every text).</p>
 
   <aside class="takeaway"><span class="tk">Take-away 3</span><p><strong>Redundant context is not a free lunch, and becomes a net liability at deployment.</strong> Under oracle text, restating visible details adds almost zero gain yet still locks policies into strong content and format dependence (64 of 66 cross-format cells drop, and removal costs over 17 points in three families); when paired with a real VLM planner, writing finer and more numerous fields raises planner error rates, turning redundant text into a net performance loss.</p></aside>
 </section>
