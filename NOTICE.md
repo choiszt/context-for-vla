@@ -1,4 +1,18 @@
-# Third-party code in this repository
+# Notice
+
+Code, context examples and results of "What Should a Planner Tell an Action Model? An Empirical Study of Context
+Conditioning in Vision-Language-Action Models".
+
+Copyright 2026 The Context-for-VLA Authors
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use the files of this repository except
+in compliance with the License. A copy of the License is in [LICENSE](LICENSE) and at
+<https://www.apache.org/licenses/LICENSE-2.0>. Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+either express or implied. See the License for the specific language governing permissions and limitations under
+the License.
+
+## Third-party code in this repository
 
 Most files are our own. The files below contain code that was reimplemented or copied, with changes, from the upstream
 projects named here; those parts stay under the upstream licence. The upstream repositories themselves are not part

@@ -13,7 +13,7 @@ In agentic robotic systems, a vision-language model (VLM) planner can call a vis
 ## Findings
 
 1. **Tell the action model what it cannot see or infer, and train it in.** Text that restates the visible scene adds at most 3.8 points, whereas hidden history adds up to 57.0 and next-action prediction up to 54.3; which field helps depends on the variable each task hides, and only once the policy is trained with the text.
-2. **Write short, plain text and spend tokens on missing information.** Gains follow the new action-relevant information a text adds: 2–4× rewrites, JSON or code formatting, and 10× more demonstrations cannot replace missing information, and higher precision helps only where it disambiguates targets.
+2. **Write short, plain text and spend tokens on missing information.** Gains follow the new action-relevant information a text adds: 2–4× rewrites, JSON or code formatting, and data scaling cannot replace missing information, and higher precision helps only where it disambiguates targets.
 3. **Redundant context is not a free lunch, and becomes a net liability at deployment.** Under oracle text, restating visible details adds almost zero gain yet still locks policies into strong content and format dependence (64 of 66 cross-format cells drop, and removal costs over 17 points in three families); when paired with a real VLM planner, writing finer and more numerous fields raises planner error rates, turning redundant text into a net performance loss.
 4. **Train the policy on the planner's own text, not on ground truth.** With the same VLM planner at deployment, policies trained on the planner's own outputs align training and deployment distributions, gaining +15.4 to +34.9 points on RoboMME across both 9B and 27B scales, whereas ground-truth-trained policies fall below instruction-only baselines.
 
@@ -126,7 +126,7 @@ Biases project together with the paper.
 
 ## Licence and acknowledgements
 
-The licence of this repository will be added with the public release. Parts that derive from other projects stay
+This repository is released under the [Apache License 2.0](LICENSE). Parts that derive from other projects stay
 under their licences, see [NOTICE.md](NOTICE.md). We thank the authors of openpi, Isaac-GR00T, Hy-Embodied, X-VLA,
 OpenVLA-OFT, NEO, LIBERO, LIBERO-Mem, LIBERO-Plus, LIBERO-PRO, RoboMME and RoboCasa for releasing their code,
 models and benchmarks.
