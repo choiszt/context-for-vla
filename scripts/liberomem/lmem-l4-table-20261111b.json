@@ -1,0 +1,323 @@
+{
+  "version": "lmem-l4-table-20261111b",
+  "what": "LIBERO-Mem I+PM-L4 (C[0,5,6]_F[P2,L4]) slot-template rewrites; table b: P4 / M1-M4 lengthened (a second blind pass) to about 4x tokens",
+  "writer": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "isolation": "a scratch folder holding only templates.json; told to run no other command and use no network; saw only the 14 slot templates (no scene, frame or value)",
+    "prompt_sha256": "53b7121ceac60bfbd006c43c03b4bd4a7792d07917b5b5100dfae05506b3b546",
+    "templates_sha256": "5bab1e466035f3e545493fca308ee62a6d3bd806b1a501c04b09959b58a45955",
+    "output_sha256": "d652db046260dd6266cd91d2d57178aa951e76f5383d6e7bad888d4b1547e7ad",
+    "at": "2026-11-11T02:48Z"
+  },
+  "prompt": "Read templates.json in the current folder. Do not run any other command, do not open any other file, and do not use the network: everything you need is in templates.json and in this message.\n\nTask: for EACH of the 14 item templates, write 10 different rewrites that say exactly the same thing at about FOUR TIMES the length (about four times as many words as the template). You may only expand, explain and rephrase what the template already says. You must not add any fact that is not in the template.\n\nHard rules for every rewrite:\n1. Keep every placeholder of the template exactly once, spelled exactly as in the template (for example {object}, {count}, {moves}, {pixel}, {pixel2}). Use no other curly braces. A template without placeholders gets rewrites without placeholders.\n2. No new facts: do not invent reasons, places, times, orders, colours, sizes, materials, directions (left, right, top, bottom, above, below, near, far, front, back, centre unless the template says center), quantities, outcomes, intentions or other objects. Do not name any object that the template does not name (the template's own nouns may be repeated; pronouns are fine).\n3. No digits and no number words (one, two, first, second, once, twice, single, both, several, all, every, ...). Counts appear only through the placeholders.\n4. One fragment per rewrite, in lower case English like the template, no line breaks, no semicolons, no colons, no quotation marks, no brackets, and do not start with the word 'progress' or 'memory'.\n5. For P1-P8 keep the meaning 'this has been done so far' (past). For M1-M4 keep the meaning of where things came from or are now, as the template says. For PN and MN ('none') say only that nothing of this kind has been recorded so far, at about twenty words; do not say why.\n6. The 10 rewrites of a template must differ in wording from each other, not only by a prefix.\n\nOutput: only one JSON object, no prose around it, of the form\n{\"rewrites\": {\"P1\": [\"...\", \"...\", ...10 items], \"P2\": [...], ..., \"MN\": [...]}}\n",
+  "templates": [
+    {
+      "id": "P1",
+      "field": "progress",
+      "template": "picked up the {object} {count}"
+    },
+    {
+      "id": "P2",
+      "field": "progress",
+      "template": "put it back on its plate {count}"
+    },
+    {
+      "id": "P3",
+      "field": "progress",
+      "template": "picked up a bowl {count}"
+    },
+    {
+      "id": "P4",
+      "field": "progress",
+      "template": "completed {moves}"
+    },
+    {
+      "id": "P5",
+      "field": "progress",
+      "template": "picked up the cream cheese"
+    },
+    {
+      "id": "P6",
+      "field": "progress",
+      "template": "put the cream cheese in a basket"
+    },
+    {
+      "id": "P7",
+      "field": "progress",
+      "template": "picked up a basket"
+    },
+    {
+      "id": "P8",
+      "field": "progress",
+      "template": "moved a basket to the center"
+    },
+    {
+      "id": "PN",
+      "field": "progress",
+      "template": "none"
+    },
+    {
+      "id": "M1",
+      "field": "memory",
+      "template": "the {object} came from the plate now at {pixel}"
+    },
+    {
+      "id": "M2",
+      "field": "memory",
+      "template": "the bowl now at {pixel} came from the plate now at {pixel2}"
+    },
+    {
+      "id": "M3",
+      "field": "memory",
+      "template": "the cream cheese started at {pixel}"
+    },
+    {
+      "id": "M4",
+      "field": "memory",
+      "template": "the cream cheese is in the basket now at {pixel}"
+    },
+    {
+      "id": "MN",
+      "field": "memory",
+      "template": "none"
+    }
+  ],
+  "checks": "lmem_text_len.check_table: >= 8 distinct rewrites a template; placeholders exactly once; no digit, number word, direction, colour, colon, semicolon, quote or bracket; no object noun the template does not name",
+  "rewrites": {
+    "P1": [
+      "picked up the {object} so far, with the picking up having been done and the recorded count for that action given as {count}",
+      "having picked up the {object}, with that action already carried out so far and its count of completed picking up expressed as {count}",
+      "the {object} having been picked up so far, with {count} indicating the count for that picking up which has already been carried out",
+      "carried out picking up the {object} so far, with the completed picking up described by the count {count} for that action",
+      "picked up the {object}, with {count} as the count of that action so far and the picking up described as having been done",
+      "having carried out the picking up of the {object}, with the count {count} referring to that completed action as done so far",
+      "the {object} picked up as described, with the picking up already done so far and {count} expressing the count of that action",
+      "completed the action of picking up the {object}, with {count} stating the count for the picking up that has been done so far",
+      "picked up the {object} as an action done so far, with its count stated as {count} and referring to that completed picking up",
+      "having done the picking up of the {object} so far, with that completed action counted as {count} in the description of what was done"
+    ],
+    "P2": [
+      "put it back on its plate so far, with the action of putting it back having been carried out and {count} giving the count for that return to its plate",
+      "having put it back on its plate, with {count} expressing the count of that completed action so far and the action being its return onto the plate it was on",
+      "returned it to its plate by putting it back on the plate, with that action already done so far and the count for the completed return stated as {count}",
+      "put it back onto its plate, with the putting back already carried out so far and {count} indicating the count of that action of returning it to its plate",
+      "having returned it to its plate, with the return carried out by putting it back on the plate and the count for that action so far given as {count}",
+      "completed putting it back on its plate so far, with {count} as the count of that completed action and the putting back referring to its return to its plate",
+      "put it on its plate again by returning it to that plate, with the putting back done so far and the count for that completed action expressed as {count}",
+      "having carried out its return to its plate by putting it back on the plate, with {count} describing the count of that action as it has been done so far",
+      "returned it onto its plate so far, with that return meaning it was put back on the plate and {count} stating the count for the completed putting back",
+      "put it back on the plate it was on, with its return to its plate already carried out so far and the count of that completed action recorded as {count}"
+    ],
+    "P3": [
+      "picked up a bowl so far, with that picking up already carried out and the count for the completed action stated as {count}",
+      "having picked up a bowl, with {count} giving the count for that action so far and referring to the picking up already done",
+      "a bowl having been picked up so far, with the count {count} describing that picking up as an action which has been carried out",
+      "carried out picking up a bowl, with the action already done so far and its count of completed picking up expressed as {count}",
+      "picked up a bowl, with the picking up having been done so far and {count} indicating the count associated with that completed action",
+      "having carried out the picking up of a bowl so far, with {count} as the count of the action that has been completed",
+      "completed picking up a bowl so far, with the count for that action given as {count} and referring to the picking up already done",
+      "a bowl picked up as an action done so far, with {count} expressing the count of that completed action of picking up",
+      "having done the action of picking up a bowl, with its count stated as {count} for the picking up carried out so far",
+      "picked up a bowl so far, with {count} describing the count of that action and the picking up itself having already been carried out"
+    ],
+    "P4": [
+      "already having carried out {moves}, with the indicated amount of movement completed up to now",
+      "having already accomplished {moves}, meaning that this amount of movement has been completed so far",
+      "having completed the movement amount specified by {moves}, which describes what has already been done",
+      "having completed {moves} so far, with that amount of movement already carried out and done",
+      "with movement already carried out to the amount of {moves}, describing what has been completed",
+      "with the movement completed up to now amounting to {moves}, the amount already carried out",
+      "with {moves} completed, that being the amount of movement that has been done so far",
+      "having carried out and completed {moves}, with the indicated movement amount already done at this point",
+      "having finished {moves}, representing the amount of movement already completed and carried out up to now",
+      "having {moves} finished already, indicating the amount of movement that has been carried out so far",
+      "with the completed movement amounting to {moves}, reflecting what has already been carried out so far",
+      "with {moves} already done, describing the amount of movement that has been completed up to now"
+    ],
+    "P5": [
+      "picked up the cream cheese so far, with the action of picking up the cream cheese having already been carried out",
+      "having picked up the cream cheese, with that picking up already done as part of what has been carried out so far",
+      "the cream cheese having been picked up so far, with picking it up described as an action that has been completed",
+      "carried out the action of picking up the cream cheese so far, with that picking up having been done already",
+      "picked up the cream cheese, with the picking up itself already carried out and described as having been done so far",
+      "having completed picking up the cream cheese so far, with the completed action being the picking up of the cream cheese",
+      "the cream cheese picked up as described, with the action of picking it up already having been carried out so far",
+      "completed the action of picking up the cream cheese, with that action included in what has been done so far",
+      "having done the picking up of the cream cheese so far, with the cream cheese having been picked up as described",
+      "picked up the cream cheese as an action already carried out so far, with that action referring to picking it up"
+    ],
+    "P6": [
+      "put the cream cheese in a basket so far, with that action already carried out and the completed action being the placement of the cream cheese in a basket",
+      "having placed the cream cheese in a basket, with the putting in already done so far and referring to putting the cream cheese inside a basket",
+      "the cream cheese having been put in a basket so far, with that placement carried out and described as putting the cream cheese inside a basket",
+      "carried out putting the cream cheese in a basket, with that action completed so far and the placement being that of the cream cheese inside a basket",
+      "put the cream cheese inside a basket, with the putting in already carried out so far and the completed placement referring to the cream cheese in a basket",
+      "having completed the placement of the cream cheese in a basket so far, with that placement meaning the action of putting the cream cheese inside a basket",
+      "placed the cream cheese in a basket as an action done so far, with the action already carried out being putting the cream cheese into a basket",
+      "the cream cheese put inside a basket as described, with the putting in having been completed so far and referring to its placement in a basket",
+      "having done the action of putting the cream cheese in a basket so far, with the completed action described as placing the cream cheese inside a basket",
+      "completed putting the cream cheese inside a basket, with that placement already carried out so far and meaning that the cream cheese was put in a basket"
+    ],
+    "P7": [
+      "picked up a basket so far, with the action of picking it up having been carried out",
+      "having picked up a basket, with that picking up described as an action already done so far",
+      "a basket having been picked up so far, with the picking up of a basket already completed",
+      "carried out picking up a basket so far, with that action of picking up having been done",
+      "picked up a basket, with the picking up itself already included in what has been done so far",
+      "having completed picking up a basket, with that completed action being the picking up done so far",
+      "a basket picked up as described, with the action of picking it up already done so far",
+      "completed the action of picking up a basket so far, with the basket having been picked up",
+      "having done the picking up of a basket, with that action already carried out so far",
+      "picked up a basket as an action carried out so far, with that picking up already completed"
+    ],
+    "P8": [
+      "moved a basket to the center so far, with that movement already carried out and the completed action being the movement of a basket to the center",
+      "having moved a basket to the center, with that action completed so far and the movement described as taking a basket to the center by moving it",
+      "a basket having been moved to the center so far, with the movement already done and the center being where the basket was moved to",
+      "carried out moving a basket to the center, with that movement completed so far and the action referring to the basket being moved to the center",
+      "moved a basket so that it was brought to the center, with that movement already carried out as part of what has been done so far",
+      "having completed the movement of a basket to the center so far, with the completed movement being the action of moving a basket to the center",
+      "moved a basket to the center as an action done so far, with the basket having been moved there through the movement described as completed",
+      "a basket moved to the center as described, with moving it there already carried out so far and that movement being the action that was completed",
+      "having done the action of moving a basket to the center so far, with the completed action described as the basket being moved to the center",
+      "completed moving a basket to the center, with that action already done so far and the center being the destination of the movement of the basket"
+    ],
+    "PN": [
+      "nothing of this kind recorded so far, with no record of this kind having been made up to this point",
+      "no record of this kind made so far, with nothing of this kind having been recorded up to this point",
+      "nothing recorded of this kind up to now, with no recorded information of this kind available in the record so far",
+      "no information of this kind recorded so far, with the record containing nothing of this kind up to this point",
+      "nothing of this kind entered in the record so far, with no entry of this kind recorded up to now",
+      "no entry of this kind recorded up to now, with nothing of this kind entered in the record so far",
+      "nothing recorded so far in this regard, with no information of this kind having been entered in the record yet",
+      "no recorded information of this kind so far, with nothing entered in the record in this regard up to now",
+      "nothing of this kind in the record yet, with no information of this kind having been recorded up to now",
+      "no information recorded in this regard up to now, with nothing of this kind appearing in the record so far"
+    ],
+    "M1": [
+      "the {object} described as having come from the plate, with that plate currently at {pixel}, the location indicating where the plate is now and the plate identifying where it came from, making the described source the plate whose current position is given, with that position applying to the plate in its present location, the plate from which it came",
+      "having come from the plate now at {pixel}, the {object} being described through the plate it came from, with the stated location giving the present position of the plate and the plate serving as the source in that description, the relation to the plate being that it came from it and the position being where the plate is now",
+      "the plate from which the {object} came being now at {pixel}, with its current position specified by that location, the plate being described in relation to what came from it and the coming from relation indicating that the plate was its source, with the location applying to where that plate is at present in terms of its current whereabouts",
+      "the plate now located at {pixel} being where the {object} came from, with the plate described as the source from which it came and its present location given here, the stated position belonging to the plate as it is now and the source relation describing its having come from that plate which is the plate at the location stated",
+      "the {object} having come from the plate that is now at {pixel}, with the plate being where it came from and the stated location describing where that plate is now, so that the plate is identified as its source and the location identifies the current position of the plate from which it came, the plate serving as the source",
+      "the {object} described by where it came from, namely the plate that is currently at {pixel}, with the source being that plate and the position being the present location of the plate, the description thus identifying the plate it came from through where the plate is now and restating the plate as its source in this description",
+      "the {object} with the plate as the place it came from, that plate being at {pixel} now, with the given location describing the plate as currently situated and the source description referring to its having come from the plate, so the plate is where it came from and the stated position is where the plate currently is",
+      "with the plate currently located at {pixel} being the source from which it came, the {object} having come from that plate, the location describing where the plate is now and the source relation describing where it came from, with the plate referred to as its source being the plate whose present position is stated in the description",
+      "the plate currently at {pixel} identified as the plate from which the {object} came, with the location referring to where the plate is currently situated and the coming from relation referring to the plate as its source, the plate thus being the described source and its current whereabouts being given by the stated location for the plate",
+      "the source of the {object} being the plate now situated at {pixel}, meaning that it came from the plate whose current location is stated, with the position describing the present whereabouts of that plate and the plate being the source it came from, as expressed by the relation between it and the plate from which it came",
+      "the {object} having come from a plate identified here as the plate currently at {pixel}, with that current position locating the plate and that plate being where it came from, the stated relationship describing the plate as its source and the stated location describing where the source plate is now situated, the plate from which it came",
+      "the {object} having the plate as its source in the sense that it came from that plate, which is now at {pixel}, with the location specifying where the plate currently is and the source specifying where it came from, the description of coming from the plate referring to that plate at its stated present position"
+    ],
+    "M2": [
+      "the bowl currently at {pixel} described as having come from the plate currently at {pixel2}, with the plate being where the bowl came from and the location of the plate specifying where that source plate is currently situated, while the location of the bowl specifies where the bowl is currently situated, the description thereby giving the present position of the bowl, the present position of the plate, and the relation in which the plate is the source from which the bowl came, as described through its coming from the plate",
+      "the bowl having its source in the plate from which it came, the bowl being now at {pixel} and that plate being now at {pixel2}, with the bowl described in terms of its present location and the plate described in terms of its present location, the description of source indicating that the bowl came from the plate, while the descriptions of position indicate where the bowl is currently situated and where the plate from which it came is currently situated, as specified by their stated current locations",
+      "the bowl now at {pixel} having come from the plate now at {pixel2}, with the bowl described by where it is currently located and the plate described by where it is currently located, the relation between them being that the bowl came from the plate, so the plate is the source from which the bowl came and the stated locations describe their present positions, with the position given for the bowl identifying the bowl and the position given for the plate identifying the plate by their current whereabouts",
+      "the plate from which the bowl came being currently located at {pixel2}, and the bowl being currently located at {pixel}, with the relation describing the bowl as having come from the plate, the position stated for the plate indicating the present location of that source and the position stated for the bowl indicating its present location, with the plate acting as the source in the description and the bowl being what came from that plate, as described through the stated relation of the bowl coming from the plate",
+      "the bowl having come from the plate, with the bowl now located at {pixel} and the plate now located at {pixel2}, the bowl being identified through its current position and the plate through its current position, with the source of the bowl being the plate in the sense that the bowl came from it, the location given for the bowl describing its present whereabouts and the location given for the plate describing the present whereabouts of the plate from which the bowl came as its stated source",
+      "the bowl now located at {pixel} with the plate now located at {pixel2} as the source from which it came, with the source description referring to the bowl having come from that plate, the location assigned to the bowl in the description identifying where the bowl is now and the location assigned to the plate identifying where the plate is now, the plate thus being the stated source of the bowl and the locations being their stated present positions as described for the bowl and the plate",
+      "the bowl with its current location at {pixel} having come from the plate with its current location at {pixel2}, the plate being described as the source of the bowl and the locations being descriptions of where the bowl and the plate are now, with the plate as the source meaning the plate from which the bowl came, and the current positions meaning where the bowl is presently located and where the plate is presently located, as given in the description of their whereabouts and the source relation",
+      "the plate currently at {pixel2} being where the bowl currently at {pixel} came from, with the plate serving as the source in the description of where the bowl came from, while the stated location of the bowl describes where the bowl is now and the stated location of the plate describes where the plate is now, the coming from relation connecting the bowl to the plate as its source and the locations providing the present whereabouts of the bowl and the plate as they are currently located",
+      "the current position of the bowl being {pixel} and the current position of the plate being {pixel2}, with the bowl having come from the plate, the plate serving as the source in the stated relation and the bowl being described as what came from that source, with the stated position of the bowl referring to where it is now and the stated position of the plate referring to where the source plate is now, thereby describing their current locations and the bowl coming from the plate",
+      "the plate being the source of the bowl in that the bowl came from it, with the bowl now at {pixel} and the plate now at {pixel2}, the given position of the bowl describing where it is currently located and the given position of the plate describing where the plate is currently located, with the connection between the bowl and the plate consisting of the bowl having come from the plate and the locations specifying their whereabouts as they are now in terms of their current positions",
+      "the source from which the bowl now at {pixel} came being the plate now at {pixel2}, with the source relation expressing that the bowl came from the plate and the locations expressing where the bowl and the plate are currently located, the bowl having the current position stated for it and the plate having the current position stated for it, so that the plate is identified as where the bowl came from and is itself described by its present position at the location specified for the plate",
+      "the bowl currently situated at {pixel} described through its having come from the plate currently situated at {pixel2}, with the description linking the bowl to the plate as the source it came from, and with the current location of the bowl given as its present position while the current location of the plate is given as the present position of the source, the relation being that the bowl came from the plate whose location is stated along with the location of the bowl as currently situated"
+    ],
+    "M3": [
+      "the cream cheese having been at {pixel} when it started, with its whereabouts at the start specified by that location, the position referring to where the cream cheese began and the start being described through where it was located, with that place being the stated starting location of the cream cheese",
+      "the cream cheese having {pixel} as the place where it began, with its starting location described by that position, the description referring to the whereabouts of the cream cheese at the start and the stated location expressing where it was located when it started, as the position from which it began",
+      "the cream cheese having begun at the position given as {pixel}, with that location indicating where it started, the description specifying the place where the cream cheese was at the start and the stated position serving as the description of its starting whereabouts, meaning the location where the cream cheese began",
+      "the position where the cream cheese was at the start being {pixel}, with the cream cheese described as having started at that location, the stated whereabouts giving the place where it began and the location referring to its starting position, as described by where the cream cheese was when it started",
+      "the stated starting whereabouts of the cream cheese being {pixel}, with the location describing where the cream cheese began, the position given here being its location at the start and the description identifying where it was when it started, through the place specified as the starting position of the cream cheese",
+      "the cream cheese with a starting position of {pixel}, the given position indicating where the cream cheese started and the starting location describing where it was at the beginning, with the description of where it began referring to that stated position as the location of the cream cheese at the start",
+      "the location at which the cream cheese started being {pixel}, with the cream cheese beginning at the stated position, the location describing its whereabouts at the start and the stated position identifying where the cream cheese was located when it began, as given by the description of its starting location",
+      "the cream cheese having begun where the location is stated as {pixel}, with that stated location being its starting position, the place where the cream cheese started being described through the given position and its whereabouts at the beginning being the location identified here as where the cream cheese began",
+      "the cream cheese described as starting from its location at {pixel}, with that position being where it was located at the start, the stated whereabouts referring to where the cream cheese began and the description of its start identifying that location as the place where the cream cheese started",
+      "the cream cheese having started at {pixel}, with the stated location describing where the cream cheese was at the start, the starting position being the location given here and the description referring to where the cream cheese began, in terms of where it was located when it started",
+      "the starting location of the cream cheese being {pixel}, meaning that this is where the cream cheese started, with the position describing its whereabouts at the start and the location being the place where it began, as expressed by the description of the cream cheese having started there",
+      "with {pixel} as the location where it started, the cream cheese having its starting position at that stated location, the description giving where the cream cheese was when it began and identifying its whereabouts at the start through the location specified as the place where it started"
+    ],
+    "M4": [
+      "the basket in which the cream cheese is situated being currently at {pixel}, with the cream cheese described through its location in that basket, the stated position specifying where the basket is now and the basket containing the cream cheese, the description thereby identifying the basket by its present whereabouts and the cream cheese by being in the basket",
+      "the cream cheese being contained by the basket now situated at {pixel}, with its being in the basket giving the relation between the cream cheese and the basket, and the stated location giving where that basket is currently situated, the description of position applying to the basket that contains the cream cheese as described by its presence in it",
+      "the cream cheese situated in the basket that is currently located at {pixel}, with the current position applying to the basket and the relation to the cream cheese being its presence in that basket, the basket containing the cream cheese and being described through where it is now, with the stated location identifying the present whereabouts of the basket",
+      "the cream cheese in the basket whose current location is {pixel}, with the basket described by its present position and the cream cheese described by being in that basket, the stated location giving where the basket is now and the containment relation giving the basket as where the cream cheese is, as expressed through its being in it",
+      "the cream cheese with the basket as where it is contained, that basket being now at {pixel}, the description of containment referring to the cream cheese being in the basket and the description of position referring to where the basket is at present, with the basket identified by its current location as the basket containing the cream cheese",
+      "the basket now located at {pixel} containing the cream cheese, with the cream cheese situated in that basket and the location specifying the present whereabouts of the basket, the description identifying the basket through where it is now and describing the cream cheese through its being in the basket whose current position is stated in this description",
+      "the current location of the basket being {pixel}, with the cream cheese in that basket, the location identifying where the basket is now and the cream cheese being described as contained in it, so that the basket is what contains the cream cheese and the stated position gives the present whereabouts of the basket in that description",
+      "the basket containing the cream cheese being now at {pixel}, with the location describing the present position of that basket, the cream cheese being in the basket as described by the containment relation and the basket being situated at the stated current location, the description thus giving where the basket is and what is in it",
+      "the cream cheese being in the basket that is now at {pixel}, with the basket containing the cream cheese and the stated location describing where the basket is currently situated, the relation being that the cream cheese is in that basket and the position being the present location of the basket containing it, as described here",
+      "the cream cheese described as being in the basket, with the basket currently at {pixel}, the given position describing where that basket is now and the relation describing the cream cheese as contained in it, with the basket being what contains the cream cheese and the stated location being where that containing basket is currently located",
+      "with the basket presently at {pixel} being the basket it is in, the cream cheese being contained in that basket, the stated position indicating the current location of the basket and the description of containment meaning that the cream cheese is in it, with the location referring to the basket as it is now situated",
+      "the cream cheese having its place in the basket currently at {pixel}, with the basket being the place in which the cream cheese is contained and its current location being the position stated here, the relation expressing that the cream cheese is in the basket and the position expressing where that basket is located at present"
+    ],
+    "MN": [
+      "nothing of this kind recorded up to now, with no information of this kind included in the record so far",
+      "no recorded entry of this kind so far, with nothing of this kind entered in the record up to now",
+      "nothing entered in the record in this regard yet, with no information of this kind having been recorded so far",
+      "no information of this kind in the record so far, with nothing recorded in this regard up to this point",
+      "nothing of this kind recorded yet, with the record containing no information of this kind as of this point",
+      "no entry of this kind made in the record so far, with nothing of this kind recorded up to now",
+      "nothing in the record of this kind up to now, with no information recorded in this regard so far",
+      "no information recorded so far of this kind, with nothing entered in the record of this kind up to now",
+      "nothing of this kind having been recorded so far, with no recorded information in this regard up to this point",
+      "no record containing information of this kind so far, with nothing of this kind having been recorded up to now"
+    ]
+  },
+  "second_pass_discarded": "a pass asking six times the words (2026-11-11 08:16Z) gave 2.0-3.3x tokens; not used",
+  "writer_second_pass": {
+    "model": "gpt-6-astra",
+    "reasoning_effort": "high",
+    "templates": [
+      "P4",
+      "M1",
+      "M2",
+      "M3",
+      "M4"
+    ],
+    "isolation": "a scratch folder holding only templates.json; told to run no other command and use no network; saw only the 14 slot templates (no scene, frame or value)",
+    "prompt_sha256": "3973c401652459430fefc1453a3849b0e4da84492ff87baebae6f675548062c0",
+    "templates_sha256": "903dc2836fe58a7ff887d678630f1db65422573c8c9d8f274ba8d5d65d10f9f4",
+    "output_sha256": "bdf33422215ffbcbbf46883f90ef5c0e2549fa574bcce72f436a242a31cea919",
+    "at": "2026-11-11T08:24Z",
+    "prompt": "Read templates.json in the current folder. Do not run any other command, do not open any other file, and do not use the network: everything you need is in templates.json and in this message.\n\nTask: for EACH of the 5 item templates, write 12 different rewrites that say exactly the same thing in many more words. Each rewrite MUST have a word count in this range (count every word; a placeholder counts as one word):\n  P4: 14 to 18 words\n  M1: 55 to 65 words\n  M2: 85 to 95 words\n  M3: 45 to 55 words\n  M4: 55 to 65 words\nYou may only expand, explain and rephrase what the template already says (for example restate the relation in other words, explain what each placeholder stands for, say the same thing from the other object's side). You must not add any fact that is not in the template.\n\nHard rules for every rewrite:\n1. Keep every placeholder of the template exactly once, spelled exactly as in the template ({moves}, {object}, {pixel}, {pixel2}). Use no other curly braces.\n2. No new facts: do not invent reasons, places, times, orders, colours, sizes, materials, directions (left, right, top, bottom, above, below, near, far, front, back, centre), quantities, outcomes, intentions or other objects. Do not name any object that the template does not name (the template's own nouns may be repeated; pronouns are fine).\n3. No digits and no number words (one, two, first, second, once, twice, single, both, several, all, every, ...).\n4. One fragment per rewrite, in lower case English like the template, no line breaks, no semicolons, no colons, no quotation marks, no brackets, and do not start with the word 'progress' or 'memory'.\n5. For P4 keep the meaning 'this has been done so far' (past). For M1-M4 keep the meaning of where things came from or are now, as the template says.\n6. The 12 rewrites of a template must differ in wording from each other, not only by a prefix.\n\nBefore answering, count the words of every rewrite and fix any that is outside its range.\n\nOutput: only one JSON object, no prose around it, of the form\n{\"rewrites\": {\"P4\": [\"...\", ...12 items], \"M1\": [...], \"M2\": [...], \"M3\": [...], \"M4\": [...]}}\n"
+  },
+  "selection": "P4 / M1-M4: the second-pass rewrites (explicit word ranges) with pi0.5 token ratio in [3.4, 6.0] at typical values, closest to 4.5 first, at most 12; other templates as table a",
+  "chosen": {
+    "P4": {
+      "n": 12,
+      "ratio_median": 4.5,
+      "min": 4.5,
+      "max": 4.75,
+      "from_second_pass": 12
+    },
+    "M1": {
+      "n": 12,
+      "ratio_median": 3.83,
+      "min": 3.67,
+      "max": 4.0,
+      "from_second_pass": 12
+    },
+    "M2": {
+      "n": 12,
+      "ratio_median": 3.6,
+      "min": 3.53,
+      "max": 3.77,
+      "from_second_pass": 12
+    },
+    "M3": {
+      "n": 12,
+      "ratio_median": 4.07,
+      "min": 3.87,
+      "max": 4.2,
+      "from_second_pass": 12
+    },
+    "M4": {
+      "n": 12,
+      "ratio_median": 3.58,
+      "min": 3.47,
+      "max": 3.68,
+      "from_second_pass": 12
+    }
+  }
+}

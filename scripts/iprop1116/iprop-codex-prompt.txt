@@ -1,0 +1,23 @@
+You are labelling a small lookup table of commonsense object knowledge for a public tabletop robot-manipulation simulation benchmark (a robot arm in front of a table). For each object CATEGORY below, write exactly two short statements:
+  "property": what the object intrinsically is (its physical nature / kind), as an English noun phrase starting with "a" or "an", at most 7 words.
+  "use": what the object is commonly used for or what can be done with it, as an English verb phrase that reads correctly after the word "that" (for example "can be grasped and stacked", "holds food"), at most 8 words.
+The rendered sentence will be: "the <category> is <property> that <use>".
+
+Rules:
+- Generic category knowledge only, true in any scene: no colours, sizes in numbers, positions, counts, task steps, instructions, or anything about a particular episode.
+- Do not say where objects are, which object hides which, or what the robot should do next.
+- Plain lowercase words, ASCII only, no trailing period, no semicolons or commas.
+- Keep the category word itself out of the two phrases.
+
+Categories (how each appears in the simulation):
+  cube: a small rigid solid block resting on the table.
+  container: an upside-down cup-like container standing on the table; it can sit over a smaller object and cover it.
+  button: a round push button mounted on the table top.
+  target: a flat round marker disk lying on the table surface.
+  bin: an open receptacle on the table into which small objects can be dropped.
+  peg: a long rigid rod lying on the table, with two distinct ends.
+  box: a box standing on the table with a hole in its side.
+  stick: a thin rigid upright stick standing fixed on the table.
+
+Answer with ONLY a JSON object, no prose, of the form:
+{"cube": {"property": "...", "use": "..."}, "container": {...}, "button": {...}, "target": {...}, "bin": {...}, "peg": {...}, "box": {...}, "stick": {...}}

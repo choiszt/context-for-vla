@@ -1,0 +1,355 @@
+{
+ "subtypes": [
+  {
+   "level": "L1 Perception",
+   "subtype": "Appearance",
+   "states": "what each object looks like (color; plus shape and material; plus pose and state)",
+   "example": "a white and black bowl; a white and red plate"
+  },
+  {
+   "level": "L1 Perception",
+   "subtype": "Object state",
+   "states": "the current state of objects (pressed or not, open or closed, held or not)",
+   "example": "the toaster oven door is closed"
+  },
+  {
+   "level": "L1 Perception",
+   "subtype": "Spatial layout",
+   "states": "where the objects are (names, image quadrants or coordinates)",
+   "example": "the black bowl is right of the plate"
+  },
+  {
+   "level": "L1 Perception",
+   "subtype": "Robot state",
+   "states": "the robot itself (gripper position, open or closed)",
+   "example": "the gripper is closed, holding the black bowl"
+  },
+  {
+   "level": "L2 Knowledge",
+   "subtype": "Object properties",
+   "states": "commonsense properties of a visible object (e.g. whether it can go in the microwave)",
+   "example": "the plate is washable and microwavable"
+  },
+  {
+   "level": "L3 Memory",
+   "subtype": "Past actions",
+   "states": "how far the task has got: which steps are done, how many repetitions",
+   "example": "pressed 2 buttons"
+  },
+  {
+   "level": "L3 Memory",
+   "subtype": "Past observations",
+   "states": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)",
+   "example": "the blue cube was hidden under the container now at <90, 166>"
+  },
+  {
+   "level": "L3 Memory",
+   "subtype": "Demonstration",
+   "states": "what the opening demonstration video showed (4 imitation tasks)",
+   "example": ""
+  },
+  {
+   "level": "L4 Prediction",
+   "subtype": "Next step",
+   "states": "the sub-task to carry out now (object by name, ordinal or coordinates)",
+   "example": "pick up the container that hides the blue cube"
+  },
+  {
+   "level": "L4 Prediction",
+   "subtype": "Remaining steps",
+   "states": "the sub-tasks that follow",
+   "example": "put down the container, then pick up the container that hides the green cube"
+  },
+  {
+   "level": "L4 Prediction",
+   "subtype": "Motion direction",
+   "states": "the direction of the next motion",
+   "example": "move above it, then lower the gripper"
+  },
+  {
+   "level": "L4 Prediction",
+   "subtype": "Displacement",
+   "states": "the offset to the next grasp or release point (centimetres, or coarse directions)",
+   "example": "move 4 cm forward and 14 cm down"
+  }
+ ],
+ "benchmarks": {
+  "LIBERO": {
+   "rows": {
+    "Instruction only": {
+     "context": "",
+     "prompt_tokens": 15,
+     "information_nats": null
+    },
+    "Appearance": {
+     "context": "Objects: a white and black bowl; a white and red plate.",
+     "prompt_tokens": 30,
+     "information_nats": 0.02
+    },
+    "State, layout, robot": {
+     "context": "layout: the black bowl is right of the plate\nrobot: the gripper is closed, holding the black bowl",
+     "prompt_tokens": 39,
+     "information_nats": null
+    },
+    "Object properties": {
+     "context": "Properties: the bowl can hold food, can be filled and emptied; the plate holds food for eating, can be loaded and emptied.",
+     "prompt_tokens": 43,
+     "information_nats": 0.01
+    },
+    "Past actions": {
+     "context": "progress: picked up the black bowl\nmemory: none",
+     "prompt_tokens": 27,
+     "information_nats": 0.11
+    },
+    "Past observations": {
+     "context": "Past: the black bowl was at <188, 118>.",
+     "prompt_tokens": 33,
+     "information_nats": 0.09
+    },
+    "Next step": {
+     "context": "Current step: place the black bowl on the plate.",
+     "prompt_tokens": 27,
+     "information_nats": 0.1
+    },
+    "Remaining steps": {
+     "context": "Remaining plan: the black bowl on the plate.",
+     "prompt_tokens": 26,
+     "information_nats": 0.1
+    },
+    "Motion direction": {
+     "context": "action: move to the plate: left, down",
+     "prompt_tokens": 26,
+     "information_nats": 0.17
+    },
+    "Displacement": {
+     "context": "action: move to the plate: 13 cm left, 6 cm down",
+     "prompt_tokens": 33,
+     "information_nats": 0.22
+    }
+   },
+   "instruction": "pick up the black bowl on the cookie box and place it on the plate"
+  },
+  "RoboMME": {
+   "rows": {
+    "Instruction only": {
+     "context": "",
+     "prompt_tokens": 27,
+     "information_nats": null
+    },
+    "Appearance": {
+     "context": "objects: two white and gray buttons; three white containers; a blue cube; a green cube; a red cube",
+     "prompt_tokens": 51,
+     "information_nats": 0.02
+    },
+    "State, layout, robot": {
+     "context": "status: the button at <63, 105> is not pressed; the button at <65, 146> is not pressed; the containers at <93, 92>, <95, 130> and <90, 166> are on the table\nlayout: the buttons are at <63, 105> and <65, 146>; the containers are at <93, 92>, <95, 130> and <90, 166>\nrobot: the gripper is open; the gripper is at x=0.55, y=0.12, z=0.19 m",
+     "prompt_tokens": 188,
+     "information_nats": 0.63
+    },
+    "Object properties": {
+     "context": "properties: the button is a pressable mechanical control that can be pressed to trigger an action; the container is a hollow vessel that can hold or cover objects; the cube is a rigid solid block that can be grasped and stacked",
+     "prompt_tokens": 73,
+     "information_nats": 0.03
+    },
+    "Past actions": {
+     "context": "progress: pressed 2 buttons",
+     "prompt_tokens": 34,
+     "information_nats": 0.36
+    },
+    "Past observations": {
+     "context": "memory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>",
+     "prompt_tokens": 86,
+     "information_nats": 0.09
+    },
+    "Next step": {
+     "context": "subgoal: pick up the container that hides the blue cube",
+     "prompt_tokens": 40,
+     "information_nats": 0.57
+    },
+    "Remaining steps": {
+     "context": "next: put down the container, then pick up the container that hides the green cube",
+     "prompt_tokens": 45,
+     "information_nats": 0.39
+    },
+    "Motion direction": {
+     "context": "motion: move above it, then lower the gripper",
+     "prompt_tokens": 39,
+     "information_nats": 1.12
+    },
+    "Displacement": {
+     "context": "displacement: move 4 cm forward and 14 cm down",
+     "prompt_tokens": 41,
+     "information_nats": 1.69
+    }
+   },
+   "instruction": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube"
+  },
+  "RoboCasa365": {
+   "rows": {
+    "Instruction only": {
+     "context": "",
+     "prompt_tokens": 30,
+     "information_nats": null
+    },
+    "Appearance": {
+     "context": "Objects: the white plate; the red and green kebab skewer; the brown and yellow baguette; the beige toaster oven.",
+     "prompt_tokens": 55,
+     "information_nats": null
+    },
+    "State, layout, robot": {
+     "context": "status: the toaster oven door is closed; the toaster oven rack is in; the toaster oven is off\nlayout: the plate is on the counter, at the bottom left\nrobot: the gripper is open",
+     "prompt_tokens": 74,
+     "information_nats": 0.01
+    },
+    "Object properties": {
+     "context": "Object properties: the plate is washable and microwavable; the kebab skewer is not washable and microwavable; the baguette is not washable and not microwavable.",
+     "prompt_tokens": 65,
+     "information_nats": 0.0
+    },
+    "Past actions": {
+     "context": "progress: slid toaster oven rack out; put baguette in toaster oven; put kebab skewer in toaster oven; slid toaster oven rack in; closed toaster oven",
+     "prompt_tokens": 62,
+     "information_nats": 0.09
+    },
+    "Past observations": {
+     "context": "memory: kebab skewer in toaster oven (closed); baguette in toaster oven (closed)",
+     "prompt_tokens": 49,
+     "information_nats": 0.0
+    },
+    "Next step": {
+     "context": "subtask: set the toaster oven timer",
+     "prompt_tokens": 39,
+     "information_nats": 0.19
+    },
+    "Remaining steps": {
+     "context": "remaining plan: start the toaster oven by setting the timer",
+     "prompt_tokens": 42,
+     "information_nats": 0.11
+    },
+    "Motion direction": {
+     "context": "displacement: move forward, right and down",
+     "prompt_tokens": 39,
+     "information_nats": 0.38
+    },
+    "Displacement": {
+     "context": "displacement: move 20 cm forward, 15 cm right and 15 cm down",
+     "prompt_tokens": 51,
+     "information_nats": 0.78
+    }
+   },
+   "instruction": "Pick up the kebab skewer and baguette bread, and place them inside the toaster oven. Close the toaster oven door and start by setting the timer."
+  },
+  "LIBERO-Mem": {
+   "instruction": "pick up the bowl and place it back on the plate",
+   "rows": {
+    "Instruction only": {
+     "context": "",
+     "prompt_tokens": 11,
+     "information_nats": null
+    },
+    "Past actions": {
+     "context": "progress: picked up the bowl 1 time",
+     "prompt_tokens": 21,
+     "information_nats": 0.14
+    },
+    "Past observations": {
+     "context": "memory: the bowl came from the plate now at <170, 133>",
+     "prompt_tokens": 32,
+     "information_nats": 0.16
+    },
+    "Past actions and observations": {
+     "context": "progress: picked up the bowl 1 time\nmemory: the bowl came from the plate now at <170, 133>",
+     "prompt_tokens": 42,
+     "information_nats": 0.23
+    }
+   }
+  }
+ },
+ "formats": [
+  {
+   "format": "Memory text, default",
+   "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>",
+   "prompt_tokens": 93
+  },
+  {
+   "format": "Memory text, ×2",
+   "context": "",
+   "prompt_tokens": 160,
+   "note": "text not included; the token count is the measured one"
+  },
+  {
+   "format": "Memory text, ×4",
+   "context": "",
+   "prompt_tokens": 257,
+   "note": "text not included; the token count is the measured one"
+  },
+  {
+   "format": "Memory text, padded",
+   "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130> ; the robot model is the panda with a wrist camera from the maniskill library; the episode is part of the robomme benchmark; the camera images are sharp and free of blur; the scene contains no liquids; the robot arm is mounted at a fixed height; the simulator advances in small fixed steps; [...] the table is a static object; the physics engine of the simulator is sapien; the objects do not deform when touched; the objects in the scene are simulated as rigid bodies; the table stands on a large flat ground plane; the scene is simulated with the maniskill framework; the simulator advances in small fixed steps; [...] gravity pulls loose objects toward the ground; the gripper fingers are rigid links; the arm is a",
+   "prompt_tokens": 1009
+  },
+  {
+   "format": "Memory text, JSON",
+   "context": "{\"progress\":\"pressed 2 buttons\",\"memory\":\"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\"}",
+   "prompt_tokens": 95
+  },
+  {
+   "format": "Memory text, code",
+   "context": "(:progress \"pressed 2 buttons\") (:memory \"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\")",
+   "prompt_tokens": 95
+  },
+  {
+   "format": "Next step, by name",
+   "context": "subgoal: pick up the container that hides the blue cube",
+   "prompt_tokens": 40
+  },
+  {
+   "format": "Next step, by ordinal",
+   "context": "subgoal: pick up the container 3rd from the left that hides the blue cube",
+   "prompt_tokens": 46
+  },
+  {
+   "format": "Next step, by coordinates",
+   "context": "subgoal: pick up the container at <90, 166> that hides the blue cube",
+   "prompt_tokens": 50
+  }
+ ],
+ "status": [
+  {
+   "suite": "LIBERO-Spatial",
+   "format": "Natural language",
+   "prompt": "pick up the black bowl between the plate and the ramekin and place it on the plate. Scene: the black bowl is above the plate. Progress: done - none; remaining - the black bowl on the plate. Holding: nothing.",
+   "prompt_tokens": 48
+  },
+  {
+   "suite": "LIBERO-Spatial",
+   "format": "Code style",
+   "prompt": "(:instruction (:init (On akita_black_bowl_1 main_table_between_plate_ramekin_region)) (:goal (And (On akita_black_bowl_1 plate_1)))) (:scene (Above akita_black_bowl_1 plate_1)) (:progress (:done) (:remaining (On akita_black_bowl_1 plate_1))) (:holding)",
+   "prompt_tokens": 85
+  },
+  {
+   "suite": "LIBERO-Goal",
+   "format": "Natural language",
+   "prompt": "open the middle drawer of the cabinet. Scene: the middle drawer is partly open. Progress: done - none; remaining - open the middle drawer. Holding: nothing.",
+   "prompt_tokens": 34
+  },
+  {
+   "suite": "LIBERO-Goal",
+   "format": "Code style",
+   "prompt": "(:instruction (:init) (:goal (And (Open wooden_cabinet_1_middle_region)))) (:scene (PartlyOpen wooden_cabinet_1_middle_region)) (:progress (:done) (:remaining (Open wooden_cabinet_1_middle_region))) (:holding)",
+   "prompt_tokens": 58
+  },
+  {
+   "suite": "LIBERO-Long",
+   "format": "Natural language",
+   "prompt": "pick up the book and place it in the back compartment of the caddy. Scene: the book is above the back compartment of the caddy. Progress: done - none; remaining - the book in the back compartment of the caddy. Holding: the book.",
+   "prompt_tokens": 51
+  },
+  {
+   "suite": "LIBERO-Long",
+   "format": "Code style",
+   "prompt": "(:instruction (:init) (:goal (And (In black_book_1 desk_caddy_1_back_contain_region)))) (:scene (Above black_book_1 desk_caddy_1_back_contain_region)) (:progress (:done) (:remaining (In black_book_1 desk_caddy_1_back_contain_region))) (:holding black_book_1)",
+   "prompt_tokens": 86
+  }
+ ]
+}

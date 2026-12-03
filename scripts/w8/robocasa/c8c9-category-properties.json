@@ -1,0 +1,1590 @@
+{
+  "categories": {
+    "aluminum_foil": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "apple": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "apricot": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "artichoke": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "asparagus": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "avocado": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bacon": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": false
+    },
+    "bagel": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "bagged_food": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "baguette": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "baking_sheet": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "banana": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bar": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "bar_soap": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "basket": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "beer": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "beet": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bell_pepper": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "blender_jug": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bottle_opener": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "bottled_drink": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bottled_water": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "bowl": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "boxed_drink": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "boxed_food": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "bread": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "bread_flat": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "broccoli": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "brussel_sprout": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "burrito": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "butter_stick": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "cabbage": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "cake": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "can": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "can_opener": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "candle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "candy": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "canned_food": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "canola_oil": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "cantaloupe": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "carrot": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "cauliflower": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "celery": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "cereal": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "cheese": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "cheese_grater": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "cherry": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "chicken_breast": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "chicken_drumstick": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "chili_pepper": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "chips": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "chocolate": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "cinnamon": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "coconut": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "coffee_cup": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "colander": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "condiment_bottle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "cookie_dough_ball": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "corn": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "cream_cheese_stick": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "croissant": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "cucumber": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "cup": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "cupcake": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "cutting_board": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "dates": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "digital_scale": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "dish_brush": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "donut": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "dumpling": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "egg": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "eggplant": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "fish": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "flour_bag": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "fork": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "garlic": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "ginger": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "glass_cup": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "grapes": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "ham": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "hamburger": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "honey_bottle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "hot_dog": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "hotdog_bun": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "ice_cream": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "ice_cube": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "ice_cube_tray": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "jam": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "jar": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "jello_cup": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "jug": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "jug_wide_opening": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "juice": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "kebab_skewer": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "kebabs": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "ketchup": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "kettle_non_electric": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "kiwi": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "knife": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "ladle": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "lamb_chop": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "lemon": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "lemon_wedge": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "lemonade": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "lettuce": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "lime": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "liquor": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "lobster": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "lollipop": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "mango": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "marshmallow": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "mayonnaise": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "measuring_cup": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "milk": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "mug": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "mushroom": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "mustard": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "oil_and_vinegar_bottle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "olive_oil_bottle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "onion": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "orange": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "oven_tray": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "pan": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "pancake": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": false
+    },
+    "paprika": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "peach": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "peanut_butter": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "pear": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "peeler": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "pickle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "pickle_slice": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "pineapple": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "pitcher": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "pizza": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": false
+    },
+    "pizza_cutter": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "placemat": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "plate": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "pomegranate": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "pork_chop": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "pork_loin": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "pot": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "potato": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "radish": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "raspberry": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "reamer": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "rolling_pin": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "salami": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "salsa": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "salt_and_pepper_shaker": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "sandwich_bread": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "saucepan": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "saucepan_lid": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "saucepan_with_lid": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "sausage": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "scallops": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "scissors": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "scone": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "shaker": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "shrimp": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "skewers": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "soap_dispenser": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "spaghetti_box": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "spatula": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "sponge": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "spoon": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": false,
+      "microwavable": true,
+      "washable": true
+    },
+    "spray": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "squash": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "steak": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "strainer": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "straw": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "strawberry": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "sugar_cube": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "sushi": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "sweet_potato": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "syrup_bottle": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "tacos": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": false
+    },
+    "tangerine": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "teapot": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "thermos": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "tofu": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "tomato": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "tomato_slice": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "tongs": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "tray": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "tupperware": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "turkey_slice": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": false
+    },
+    "turmeric": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "vinegar": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": false
+    },
+    "waffle": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": true,
+      "washable": false
+    },
+    "walnut": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "water_bottle": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "watermelon": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": true,
+      "graspable": false,
+      "microwavable": false,
+      "washable": true
+    },
+    "whisk": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "wine": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "wine_glass": {
+      "cookable": false,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    },
+    "wooden_spoon": {
+      "cookable": true,
+      "freezable": false,
+      "fridgable": false,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "yogurt": {
+      "cookable": false,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": false,
+      "washable": true
+    },
+    "zucchini": {
+      "cookable": true,
+      "freezable": true,
+      "fridgable": true,
+      "graspable": true,
+      "microwavable": true,
+      "washable": true
+    }
+  },
+  "source_sha256": "17ca0549417be86abff519ce51024255bfed44f7787a16eadd55fea872fa4585",
+  "version": "c8c9-category-properties-v1"
+}

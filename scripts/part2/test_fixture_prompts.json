@@ -1,0 +1,710 @@
+{
+ "w1-robomme-IPM-s0": {
+  "BinFill": {
+   "task_goal": "put one red cube into the bin, then press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "ButtonUnmask": {
+   "task_goal": "first press the button, then pick up the container hiding the red cube",
+   "items": [
+    [
+     "first press the button, then pick up the container hiding the red cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>",
+     "none",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the red cube\nprogress: pressed the button\nmemory: the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>",
+     "pressed the button",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the red cube\nprogress: pressed the button\nmemory: the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 86>",
+     "pressed the button",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 86>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the red cube\nprogress: pressed the button\nmemory: the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <90, 85>",
+     "pressed the button",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <90, 85>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "ButtonUnmaskSwap": {
+   "task_goal": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube",
+   "items": [
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <101, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 178>",
+     "none",
+     "the blue cube was hidden under the container now at <101, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 178>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 177>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 177>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <113, 129>; the red cube was hidden under the container now at <100, 177>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <113, 129>; the red cube was hidden under the container now at <100, 177>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <107, 131>; the red cube was hidden under the container now at <105, 176>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <107, 131>; the red cube was hidden under the container now at <105, 176>"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "InsertPeg": {
+   "task_goal": "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box",
+   "items": [
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nprogress: none\nmemory: in the video: picked up the peg now at <82, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <82, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nprogress: none\nmemory: in the video: picked up the peg now at <82, 122> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <82, 122> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nprogress: none\nmemory: in the video: picked up the peg now at <81, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <81, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nprogress: none\nmemory: in the video: picked up the peg now at <80, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <80, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "MoveCube": {
+   "task_goal": "watch the video carefully, then move the cube to the target in the same manner as before",
+   "items": [],
+   "outcome": "success"
+  },
+  "PatternLock": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to retrace the same pattern",
+   "items": [],
+   "outcome": "success"
+  },
+  "PickHighlight": {
+   "task_goal": "first press the button, then pick up all cubes that have been highlighteted with white areas on the table",
+   "items": [
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nprogress: pressed the button\nmemory: highlighted cubes: blue cube at <108, 113>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <108, 113>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nprogress: pressed the button\nmemory: highlighted cubes: blue cube at <107, 112>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <107, 112>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nprogress: pressed the button\nmemory: highlighted cubes: blue cube at <103, 112>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <103, 112>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "PickXtimes": {
+   "task_goal": "pick up the green cube and place it on the target, repeating this action three times, then press the button to stop",
+   "items": [],
+   "outcome": "timeout"
+  },
+  "RouteStick": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to navigate around the sticks on the table, following the same path",
+   "items": [],
+   "outcome": "success"
+  },
+  "StopCube": {
+   "task_goal": "press the button to stop the cube just as it reaches the target for the fourth time",
+   "items": [],
+   "outcome": "fail"
+  },
+  "SwingXtimes": {
+   "task_goal": "pick up the green cube, move it to the top of the right-side target, then move it to the top of the left-side target, repeating this back-and-forth motion two times, finally press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "VideoPlaceButton": {
+   "task_goal": "watch the video carefully, then place the green cube on the target right after the button was pressed",
+   "items": [
+    [
+     "watch the video carefully, then place the green cube on the target right after the button was pressed\nprogress: none\nmemory: in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>",
+     "none",
+     "in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>"
+    ],
+    [
+     "watch the video carefully, then place the green cube on the target right after the button was pressed\nprogress: picked up the cube\nmemory: in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>",
+     "picked up the cube",
+     "in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoPlaceOrder": {
+   "task_goal": "watch the video carefully, then place the red cube on the first target it was previously placed on",
+   "items": [
+    [
+     "watch the video carefully, then place the red cube on the first target it was previously placed on\nprogress: none\nmemory: in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>",
+     "none",
+     "in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>"
+    ],
+    [
+     "watch the video carefully, then place the red cube on the first target it was previously placed on\nprogress: picked up the cube\nmemory: in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>",
+     "picked up the cube",
+     "in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoRepick": {
+   "task_goal": "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop",
+   "items": [
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nprogress: none\nmemory: the cube picked up in the video is now at <83, 141>",
+     "none",
+     "the cube picked up in the video is now at <83, 141>"
+    ],
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nprogress: none\nmemory: the cube picked up in the video is now at <83, 140>",
+     "none",
+     "the cube picked up in the video is now at <83, 140>"
+    ],
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nprogress: none\nmemory: the cube picked up in the video is now at <82, 141>",
+     "none",
+     "the cube picked up in the video is now at <82, 141>"
+    ],
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nprogress: picked up the cube 1 time\nmemory: the cube picked up in the video is now at <77, 141>",
+     "picked up the cube 1 time",
+     "the cube picked up in the video is now at <77, 141>"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "VideoUnmask": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 158>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 158>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <111, 159>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <111, 159>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <105, 161>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <105, 161>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <94, 166>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <94, 166>; the red cube was hidden under the container now at <83, 114>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoUnmaskSwap": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <103, 86>; the red cube was hidden under the container now at <107, 140>",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <103, 86>; the red cube was hidden under the container now at <107, 140>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <102, 85>; the red cube was hidden under the container now at <107, 140>",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <102, 85>; the red cube was hidden under the container now at <107, 140>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <99, 84>; the red cube was hidden under the container now at <107, 140>",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <99, 84>; the red cube was hidden under the container now at <107, 140>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nprogress: none\nmemory: the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <93, 81>; the red cube was hidden under the container now at <107, 140>",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <93, 81>; the red cube was hidden under the container now at <107, 140>"
+    ]
+   ],
+   "outcome": "timeout"
+  }
+ },
+ "w1-robomme-IM-s0": {
+  "BinFill": {
+   "task_goal": "put one red cube into the bin, then press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "ButtonUnmask": {
+   "task_goal": "first press the button, then pick up the container hiding the red cube",
+   "items": [
+    [
+     "first press the button, then pick up the container hiding the red cube\nmemory: the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>",
+     "none",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "ButtonUnmaskSwap": {
+   "task_goal": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube",
+   "items": [
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at <101, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 178>",
+     "none",
+     "the blue cube was hidden under the container now at <101, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 178>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 177>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 177>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <113, 129>; the red cube was hidden under the container now at <100, 177>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <113, 129>; the red cube was hidden under the container now at <100, 177>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <107, 131>; the red cube was hidden under the container now at <105, 176>",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <107, 131>; the red cube was hidden under the container now at <105, 176>"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "InsertPeg": {
+   "task_goal": "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box",
+   "items": [
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at <82, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <82, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at <82, 122> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <82, 122> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at <80, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <80, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at <76, 121> by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <76, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "MoveCube": {
+   "task_goal": "watch the video carefully, then move the cube to the target in the same manner as before",
+   "items": [],
+   "outcome": "success"
+  },
+  "PatternLock": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to retrace the same pattern",
+   "items": [],
+   "outcome": "success"
+  },
+  "PickHighlight": {
+   "task_goal": "first press the button, then pick up all cubes that have been highlighteted with white areas on the table",
+   "items": [
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: blue cube at <108, 113>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <108, 113>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: blue cube at <106, 110>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <106, 110>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: blue cube at <102, 110>",
+     "pressed the button",
+     "highlighted cubes: blue cube at <102, 110>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "PickXtimes": {
+   "task_goal": "pick up the green cube and place it on the target, repeating this action three times, then press the button to stop",
+   "items": [],
+   "outcome": "fail"
+  },
+  "RouteStick": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to navigate around the sticks on the table, following the same path",
+   "items": [],
+   "outcome": "success"
+  },
+  "StopCube": {
+   "task_goal": "press the button to stop the cube just as it reaches the target for the fourth time",
+   "items": [],
+   "outcome": "fail"
+  },
+  "SwingXtimes": {
+   "task_goal": "pick up the green cube, move it to the top of the right-side target, then move it to the top of the left-side target, repeating this back-and-forth motion two times, finally press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "VideoPlaceButton": {
+   "task_goal": "watch the video carefully, then place the green cube on the target right after the button was pressed",
+   "items": [
+    [
+     "watch the video carefully, then place the green cube on the target right after the button was pressed\nmemory: in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>",
+     "none",
+     "in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoPlaceOrder": {
+   "task_goal": "watch the video carefully, then place the red cube on the first target it was previously placed on",
+   "items": [
+    [
+     "watch the video carefully, then place the red cube on the first target it was previously placed on\nmemory: in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>",
+     "none",
+     "in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoRepick": {
+   "task_goal": "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop",
+   "items": [
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nmemory: the cube picked up in the video is now at <83, 141>",
+     "none",
+     "the cube picked up in the video is now at <83, 141>"
+    ]
+   ],
+   "outcome": "fail"
+  },
+  "VideoUnmask": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 158>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 158>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 159>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 159>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <108, 161>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <108, 161>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <97, 165>; the red cube was hidden under the container now at <83, 114>",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <97, 165>; the red cube was hidden under the container now at <83, 114>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoUnmaskSwap": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nmemory: the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <103, 86>; the red cube was hidden under the container now at <107, 140>",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <103, 86>; the red cube was hidden under the container now at <107, 140>"
+    ]
+   ],
+   "outcome": "timeout"
+  }
+ },
+ "w7s-robomme-IMg2-d100-s0": {
+  "BinFill": {
+   "task_goal": "put one red cube into the bin, then press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "ButtonUnmask": {
+   "task_goal": "first press the button, then pick up the container hiding the red cube",
+   "items": [
+    [
+     "first press the button, then pick up the container hiding the red cube\nmemory: the blue cube was hidden under the container now at the top right; the green cube was hidden under the container now at the bottom right; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <75, 164>; the green cube was hidden under the container now at <98, 136>; the red cube was hidden under the container now at <93, 87>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the blue cube\nmemory: the blue cube was hidden under the container now at the top left; the green cube was hidden under the container now at the bottom right; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <94, 120>; the green cube was hidden under the container now at <106, 171>; the red cube was hidden under the container now at <77, 86>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom right; the green cube was hidden under the container now at the bottom left; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <102, 177>; the green cube was hidden under the container now at <120, 119>; the red cube was hidden under the container now at <87, 89>"
+    ],
+    [
+     "first press the button, then pick up the container hiding the red cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the top right; the red cube was hidden under the container now at the bottom right",
+     "none",
+     "the blue cube was hidden under the container now at <110, 86>; the green cube was hidden under the container now at <68, 170>; the red cube was hidden under the container now at <134, 166>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "ButtonUnmaskSwap": {
+   "task_goal": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube",
+   "items": [
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the bottom left; the red cube was hidden under the container now at the top right",
+     "none",
+     "the blue cube was hidden under the container now at <101, 75>; the green cube was hidden under the container now at <116, 128>; the red cube was hidden under the container now at <97, 178>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the bottom right; the red cube was hidden under the container now at the bottom right",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <113, 129>; the red cube was hidden under the container now at <100, 177>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the top right; the red cube was hidden under the container now at the bottom right",
+     "none",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <94, 139>; the red cube was hidden under the container now at <119, 170>"
+    ],
+    [
+     "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the top right; the red cube was hidden under the container now at the bottom left",
+     "pressed 1 button",
+     "the blue cube was hidden under the container now at <102, 75>; the green cube was hidden under the container now at <97, 177>; the red cube was hidden under the container now at <116, 128>"
+    ]
+   ],
+   "outcome": "timeout"
+  },
+  "InsertPeg": {
+   "task_goal": "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box",
+   "items": [
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at the top left by grasping the near end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <82, 121> by grasping the near end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at the bottom right by grasping the far end, then inserted the peg from the left side of the box",
+     "none",
+     "in the video: picked up the peg now at <131, 154> by grasping the far end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at the top right by grasping the far end, then inserted the peg from the left side of the box",
+     "picked up the peg",
+     "in the video: picked up the peg now at <96, 168> by grasping the far end, then inserted the peg from the left side of the box"
+    ],
+    [
+     "watch the video carefully, then grasp the same end of the same peg you've picked before and insert it into the same side of the box\nmemory: in the video: picked up the peg now at the bottom left by grasping the far end, then inserted the peg from the right side of the box",
+     "none",
+     "in the video: picked up the peg now at <123, 82> by grasping the far end, then inserted the peg from the right side of the box"
+    ]
+   ],
+   "outcome": "fail"
+  },
+  "MoveCube": {
+   "task_goal": "watch the video carefully, then move the cube to the target in the same manner as before",
+   "items": [],
+   "outcome": "success"
+  },
+  "PatternLock": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to retrace the same pattern",
+   "items": [],
+   "outcome": "success"
+  },
+  "PickHighlight": {
+   "task_goal": "first press the button, then pick up all cubes that have been highlighteted with white areas on the table",
+   "items": [
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: blue cube at the bottom left",
+     "pressed the button",
+     "highlighted cubes: blue cube at <108, 113>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: green cube at the bottom right",
+     "pressed the button",
+     "highlighted cubes: green cube at <110, 144>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: red cube at the top right, red cube at the bottom right",
+     "pressed the button",
+     "highlighted cubes: red cube at <78, 137>, red cube at <105, 163>"
+    ],
+    [
+     "first press the button, then pick up all cubes that have been highlighteted with white areas on the table\nmemory: highlighted cubes: green cube at the top right, red cube at the top right, red cube at the top right",
+     "pressed the button",
+     "highlighted cubes: green cube at <80, 136>, red cube at <64, 160>, red cube at <80, 166>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "PickXtimes": {
+   "task_goal": "pick up the green cube and place it on the target, repeating this action three times, then press the button to stop",
+   "items": [],
+   "outcome": "fail"
+  },
+  "RouteStick": {
+   "task_goal": "watch the video carefully, then use the stick attached to the robot to navigate around the sticks on the table, following the same path",
+   "items": [],
+   "outcome": "success"
+  },
+  "StopCube": {
+   "task_goal": "press the button to stop the cube just as it reaches the target for the fourth time",
+   "items": [],
+   "outcome": "fail"
+  },
+  "SwingXtimes": {
+   "task_goal": "pick up the green cube, move it to the top of the right-side target, then move it to the top of the left-side target, repeating this back-and-forth motion two times, finally press the button to stop",
+   "items": [],
+   "outcome": "success"
+  },
+  "VideoPlaceButton": {
+   "task_goal": "watch the video carefully, then place the green cube on the target right after the button was pressed",
+   "items": [
+    [
+     "watch the video carefully, then place the green cube on the target right after the button was pressed\nmemory: in the video: placed the cube on the target now at the top left, then pressed the button, then placed the cube on the target now at the bottom left",
+     "none",
+     "in the video: placed the cube on the target now at <93, 89>, then pressed the button, then placed the cube on the target now at <101, 114>"
+    ],
+    [
+     "watch the video carefully, then place the blue cube on the target right after the button was pressed\nmemory: in the video: placed the cube on the target now at the bottom left, then pressed the button, then placed the cube on the target now at the bottom left",
+     "none",
+     "in the video: placed the cube on the target now at <110, 106>, then pressed the button, then placed the cube on the target now at <138, 92>"
+    ],
+    [
+     "watch the video carefully, then place the green cube on the target right after the button was pressed\nmemory: in the video: placed the cube on the target now at the bottom left, then pressed the button, then placed the cube on the target now at the bottom left",
+     "none",
+     "in the video: placed the cube on the target now at <107, 95>, then pressed the button, then placed the cube on the target now at <130, 105>"
+    ],
+    [
+     "watch the video carefully, then place the green cube on the target right before the button was pressed\nmemory: in the video: placed the cube on the target now at the top left, then pressed the button, then placed the cube on the target now at the top right",
+     "none",
+     "in the video: placed the cube on the target now at <96, 88>, then pressed the button, then placed the cube on the target now at <83, 164>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoPlaceOrder": {
+   "task_goal": "watch the video carefully, then place the red cube on the first target it was previously placed on",
+   "items": [
+    [
+     "watch the video carefully, then place the red cube on the first target it was previously placed on\nmemory: in the video: placed the cube on the target now at the bottom right, then placed the cube on the target now at the bottom left, then placed the cube on the target now at the top left, then pressed the button, then placed the cube on the target now at the bottom right",
+     "none",
+     "in the video: placed the cube on the target now at <98, 165>, then placed the cube on the target now at <137, 124>, then placed the cube on the target now at <97, 91>, then pressed the button, then placed the cube on the target now at <119, 151>"
+    ],
+    [
+     "watch the video carefully, then place the green cube on the second target it was previously placed on\nmemory: in the video: placed the cube on the target now at the bottom right, then pressed the button, then placed the cube on the target now at the top left, then placed the cube on the target now at the bottom right",
+     "none",
+     "in the video: placed the cube on the target now at <103, 165>, then pressed the button, then placed the cube on the target now at <80, 91>, then placed the cube on the target now at <126, 162>"
+    ],
+    [
+     "watch the video carefully, then place the red cube on the first target it was previously placed on\nmemory: in the video: placed the cube on the target now at the bottom left, then pressed the button, then placed the cube on the target now at the bottom right, then placed the cube on the target now at the top left",
+     "none",
+     "in the video: placed the cube on the target now at <100, 87>, then pressed the button, then placed the cube on the target now at <114, 168>, then placed the cube on the target now at <77, 91>"
+    ],
+    [
+     "watch the video carefully, then place the blue cube on the second target it was previously placed on\nmemory: in the video: placed the cube on the target now at the bottom left, then pressed the button, then placed the cube on the target now at the bottom left",
+     "none",
+     "in the video: placed the cube on the target now at <102, 88>, then pressed the button, then placed the cube on the target now at <131, 121>"
+    ]
+   ],
+   "outcome": "fail"
+  },
+  "VideoRepick": {
+   "task_goal": "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop",
+   "items": [
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nmemory: the cube picked up in the video is now at the top right",
+     "none",
+     "the cube picked up in the video is now at <83, 141>"
+    ],
+    [
+     "watch the video carefully, then pick up the same block that was previously picked up again, finally put it down and press the button to stop\nmemory: the cube picked up in the video is now at the bottom left",
+     "none",
+     "the cube picked up in the video is now at <135, 114>"
+    ],
+    [
+     "watch the video carefully, then repeatedly pick up and put down the same block that was previously picked up for three times, finally put it down and press the button to stop\nmemory: the cube picked up in the video is now at the bottom left",
+     "none",
+     "the cube picked up in the video is now at <108, 87>"
+    ],
+    [
+     "watch the video carefully, then pick up the same block that was previously picked up again, finally put it down and press the button to stop\nmemory: the blue cube picked up in the video is now at the top left",
+     "none",
+     "the blue cube picked up in the video is now at <55, 103>"
+    ]
+   ],
+   "outcome": "fail"
+  },
+  "VideoUnmask": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the top right; the green cube was hidden under the container now at the bottom right; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <113, 158>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the top right; the green cube was hidden under the container now at the top right; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <63, 146>; the green cube was hidden under the container now at <94, 166>; the red cube was hidden under the container now at <83, 114>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the top left; the red cube was hidden under the container now at the top right",
+     "none",
+     "the blue cube was hidden under the container now at <134, 84>; the green cube was hidden under the container now at <87, 104>; the red cube was hidden under the container now at <81, 148>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the top left; the green cube was hidden under the container now at the bottom left; the red cube was hidden under the container now at the top right",
+     "none",
+     "the blue cube was hidden under the container now at <84, 101>; the green cube was hidden under the container now at <140, 68>; the red cube was hidden under the container now at <63, 162>"
+    ]
+   ],
+   "outcome": "success"
+  },
+  "VideoUnmaskSwap": {
+   "task_goal": "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube",
+   "items": [
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nmemory: the blue cube was hidden under the container now at the top left; the green cube was hidden under the container now at the bottom left; the red cube was hidden under the container now at the bottom right",
+     "none",
+     "the blue cube was hidden under the container now at <78, 122>; the green cube was hidden under the container now at <103, 86>; the red cube was hidden under the container now at <107, 140>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube\nmemory: the blue cube was hidden under the container now at the bottom left; the green cube was hidden under the container now at the top left; the red cube was hidden under the container now at the top right",
+     "none",
+     "the blue cube was hidden under the container now at <125, 120>; the green cube was hidden under the container now at <90, 119>; the red cube was hidden under the container now at <70, 143>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the red cube\nmemory: the blue cube was hidden under the container now at the bottom right; the green cube was hidden under the container now at the top left; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <113, 148>; the green cube was hidden under the container now at <72, 122>; the red cube was hidden under the container now at <91, 98>"
+    ],
+    [
+     "watch the video carefully, then pick up the container hiding the green cube, finally pick up another container hiding the blue cube\nmemory: the blue cube was hidden under the container now at the top right; the green cube was hidden under the container now at the bottom left; the red cube was hidden under the container now at the top left",
+     "none",
+     "the blue cube was hidden under the container now at <85, 162>; the green cube was hidden under the container now at <123, 97>; the red cube was hidden under the container now at <76, 114>"
+    ]
+   ],
+   "outcome": "timeout"
+  }
+ }
+}

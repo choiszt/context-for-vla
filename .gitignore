@@ -1,0 +1,29 @@
+# Interpreter, tool and OS caches
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.DS_Store
+._*
+
+# Local environments and credentials
+.env
+.env.*
+.venv/
+venv/
+*.pem
+*.key
+.netrc
+
+# Data, runs and build outputs stay outside the repository (see README: Paths and configuration)
+/datasets/
+/runs/
+/logs/
+/weights/
+/checkpoints/
+/envs/
+/cache/
+/third_party/
+/dist/

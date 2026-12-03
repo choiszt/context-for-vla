@@ -1,0 +1,1007 @@
+{
+  "version": "libero-appearance-v1",
+  "provenance": {
+    "labeler": "the labelling LLM (OpenAI gpt-6-astra), one call per asset with the asset images (-i), reply validated by ladder_text_objinfo.check_entry; the labelling LLM only, no other model; the lookup is used as a table, the closed loop never calls a model",
+    "images": "runs/caption-gen-20261011/assets/renders/libero/<lb_obj|lb_fx>.<type>/{az045,az225,top}.png",
+    "category": "ladder_text_objinfo.CATEGORY (BDDL object type without appearance words)",
+    "written": "2026-10-26T17:53:22Z"
+  },
+  "assets": {
+    "akita_black_bowl": {
+      "category": "bowl",
+      "color": "white and black",
+      "confidence": "high",
+      "l2": "a white and black bowl",
+      "l3": "a white and black ceramic bowl with a wide circular opening",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:51:59Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.akita_black_bowl",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "a0b6c45ca251cc0d69eb6ac101a52a8076c05b2b9af6e88cabb4f6e509adaab8"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "e62669d11df14c885a291db0d291b649f9d5ebe2b7e118da9664523da1b9adad"
+          },
+          {
+            "file": "top.png",
+            "sha256": "ef876b9d874ee29a6f9ff29f4c93737302b64f9e95aa3168080185adb2f02f6d"
+          }
+        ],
+        "prompt_first_sha256": "c97d08ec2cdcf31f41d57139cdc09802f8850fb85b039307ac522195737d9a99"
+      },
+      "material": "ceramic",
+      "notes": "",
+      "shape": "wide rounded hemisphere",
+      "unsure": []
+    },
+    "alphabet_soup": {
+      "category": "alphabet soup",
+      "color": "blue and orange",
+      "confidence": "high",
+      "l2": "a blue and orange alphabet soup",
+      "l3": "a blue and orange metal alphabet soup with a tall cylindrical body",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:51:53Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.alphabet_soup",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "38c3da1ec76f9d595447e5e0b650c085388203be8dbbccb1fd5999dbaa506552"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "a47c9a7a153c7300fd89835243f1a9310b3920cedf68dd4f960280d303471a55"
+          },
+          {
+            "file": "top.png",
+            "sha256": "e19fd7f67be8beba2d9e55194c5629dda8ba8b12c5af288e2eb98c583094efa5"
+          }
+        ],
+        "prompt_first_sha256": "dc2fd22abb7e3340afc8ee87941f12ec787005131918a910a9e2cabc789b75a5"
+      },
+      "material": "metal",
+      "notes": "",
+      "shape": "tall cylinder",
+      "unsure": []
+    },
+    "basket": {
+      "category": "basket",
+      "color": "beige and white",
+      "confidence": "high",
+      "l2": "a beige and white basket",
+      "l3": "a beige and white wicker basket with a square opening",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:51:54Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.basket",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "3ceb2ae50b05d90ded88a4e3888efdfd5f49a8365e7022570c94c817d0b36b55"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "4cebb09c5f4ffe8cf9f903df332eb808297bc20248bbe205c0fd3cf8387cb6b7"
+          },
+          {
+            "file": "top.png",
+            "sha256": "6bd70d3e0f9d64bd02e85145704a54758a64d44e6180d21a188d078a6e66f741"
+          }
+        ],
+        "prompt_first_sha256": "e5c17062c987efc2afcbf4d61030356588f226b9cde9066c5c87575e1f86c912"
+      },
+      "material": "wicker",
+      "notes": "",
+      "shape": "tapered square box",
+      "unsure": []
+    },
+    "bbq_sauce": {
+      "category": "bbq sauce",
+      "color": "dark brown and orange",
+      "confidence": "high",
+      "l2": "a dark brown and orange bbq sauce",
+      "l3": "a dark brown and orange plastic bbq sauce with a tapered neck and rounded body",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:51:56Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.bbq_sauce",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "9cc23e781fea6c53ddaffb3e2b0fb26352e2ca7af2d20f5a933c51139de20c4c"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "a0d64c294581a99bc90590ea28325c01849cbd6066935794c188907ccc49d26e"
+          },
+          {
+            "file": "top.png",
+            "sha256": "a61607055338f9cfa90123cc4cc07ca9184eaeffed9b9a2d0708590f68f51a42"
+          }
+        ],
+        "prompt_first_sha256": "bf3ecb04bf4dd3539d0d34c25f7bc5c17aeff48b943870bef3808d3a718914ea"
+      },
+      "material": "plastic",
+      "notes": "",
+      "shape": "tall flattened rounded bottle",
+      "unsure": []
+    },
+    "black_book": {
+      "category": "book",
+      "color": "black and white",
+      "confidence": "high",
+      "l2": "a black and white book",
+      "l3": "a black and white paper book with a flat rectangular form",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:51:54Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.black_book",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "d6723453a7eac4576bafc853246ea03234b848cb3a3b53d6e3509c4df0494128"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "3ee3349b2ecf93277487668932caedce051cc348555215d560226a1fcffe16a8"
+          },
+          {
+            "file": "top.png",
+            "sha256": "7041f135d0ca57e614d0931435bd58a03fcf43cc1b6ae244964e61367ad75fba"
+          }
+        ],
+        "prompt_first_sha256": "fdbc2b7a56a35cfd136a47a82a2d0064d96521a62ee9885f1e5d69ab14c27e1b"
+      },
+      "material": "paper",
+      "notes": "",
+      "shape": "thin rectangular cuboid",
+      "unsure": []
+    },
+    "butter": {
+      "category": "butter",
+      "color": "red and blue",
+      "confidence": "high",
+      "l2": "a red and blue butter",
+      "l3": "a red and blue cardboard butter with an elongated rectangular shape",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:06Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.butter",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "56813f8b07dd235019cbed9df69a4ca760e291fa82c66f6615cbec1e984304fb"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "21acaa220966682b1942381d4cebca91d4365da6a0c5706b17e9313be392457d"
+          },
+          {
+            "file": "top.png",
+            "sha256": "f07d8094eb6ba7ded31ebda9099d1747a3ba32c58242060e6437c286b08dc721"
+          }
+        ],
+        "prompt_first_sha256": "dbe1e3bd013ae45983c0cade4318e26d1721edda8c4922916125f29b64939685"
+      },
+      "material": "cardboard",
+      "notes": "",
+      "shape": "elongated rectangular box",
+      "unsure": []
+    },
+    "chocolate_pudding": {
+      "category": "chocolate pudding",
+      "color": "brown and light blue",
+      "confidence": "high",
+      "l2": "a brown and light blue chocolate pudding",
+      "l3": "a brown and light blue cardboard chocolate pudding with a rectangular box shape",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:01Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.chocolate_pudding",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "d2b7f4c0fe0d2ad462713c8812377bfa527de88a4be3d19510791755d71784c1"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "2911ff1ac186fc94c894634bd5755a6cfe8da31a289e12d98dc1a30806c2ffeb"
+          },
+          {
+            "file": "top.png",
+            "sha256": "7cbf77918ebe0201957dd42b6c0b73ee4d19d228ebde0acbfcba6410d1746545"
+          }
+        ],
+        "prompt_first_sha256": "7b95760e5faabeb9d44759bc643d3d8e1bff92994897da90cd31a8f14e4e96d3"
+      },
+      "material": "cardboard",
+      "notes": "",
+      "shape": "rectangular box",
+      "unsure": []
+    },
+    "cream_cheese": {
+      "category": "cream cheese",
+      "color": "silver and blue",
+      "confidence": "high",
+      "l2": "a silver and blue cream cheese",
+      "l3": "a silver and blue cardboard cream cheese with a flat rectangular form",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:06Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.cream_cheese",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "2928ee2f4cf5d42b1f53daaf4f34c8e9bc945495af9abb34de3668eeada564d8"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "9c1b9dc42daccbe416671f957b536a4e44dbad042517f46b4cb58b2f92a5c76f"
+          },
+          {
+            "file": "top.png",
+            "sha256": "8747dee3fb6bd7ec1d233e84b84d2809946989b32b6a29f509752e2bff572342"
+          }
+        ],
+        "prompt_first_sha256": "fe7053c5000ddbe2ca1cde8a469a04e67d3de5391b3435bc9a44c7b8e0a4a9b5"
+      },
+      "material": "cardboard",
+      "notes": "",
+      "shape": "flat rectangular box",
+      "unsure": []
+    },
+    "desk_caddy": {
+      "category": "desk caddy",
+      "color": "dark brown and black",
+      "confidence": "medium",
+      "l2": "a dark brown and black desk caddy",
+      "l3": "a dark brown and black wooden desk caddy with multiple open rectangular compartments",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:08Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.desk_caddy",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "3e5678e6d800875fdf4112ff1a8f911438e9be80aa41fc2610ff3e118253c72b"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "40895ca80897b9c7e48a811ecef37f006edbe0a551947b4483048c2f62f5378d"
+          },
+          {
+            "file": "top.png",
+            "sha256": "72ab5ab92fa310225e85ae716c63c2cdb92aa70417b3a9708d3543686c7feaed"
+          }
+        ],
+        "prompt_first_sha256": "bcf0a3f6618ec981ba9600b21b07ad595f2c151027bbc9ee0784bda76a39ce27"
+      },
+      "material": "wooden",
+      "notes": "leather like covering makes structural material uncertain",
+      "shape": "elongated rectangular compartmented box",
+      "unsure": [
+        "material"
+      ]
+    },
+    "flat_stove": {
+      "category": "stove",
+      "color": "dark gray and black",
+      "confidence": "high",
+      "l2": "a dark gray and black stove",
+      "l3": "a dark gray and black metal stove with a circular coil burner",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:08Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.flat_stove",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "e37d5c0d099cd89964cdd94e5fc1bcbeeedb574070c07be6aec98fc7650e78dd"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "b7a707967891243068ec85313e2b9383ace065a1b70349faea66e3dadeb8a99d"
+          },
+          {
+            "file": "top.png",
+            "sha256": "39986837bee51d10b33538de3f2620c7a1c0763be5f01886a43de996fa906105"
+          }
+        ],
+        "prompt_first_sha256": "10287bd11df5192e0f06bd705f39f36216f663537c72d6a7bb1d5bcd0d448314"
+      },
+      "material": "metal",
+      "notes": "",
+      "shape": "flat square block",
+      "unsure": []
+    },
+    "ketchup": {
+      "category": "ketchup",
+      "color": "orange and gray",
+      "confidence": "high",
+      "l2": "an orange and gray ketchup",
+      "l3": "an orange and gray plastic ketchup with a tapered neck and rounded body",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:14Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.ketchup",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "75f06a09d55129bbb4ee964830ea653119939c3f13a5342a0173eb61e4d81c55"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "e4fcab475704348ec3bb4e386424ddcec04ff33bb80944b473376e059bd3d7e7"
+          },
+          {
+            "file": "top.png",
+            "sha256": "2ceaff18d753f81c7d523cd11ac1f28ff234e075a8e7d05d16692c2ac6ec8295"
+          }
+        ],
+        "prompt_first_sha256": "3b5592a3de3c4e819c981ae6ce23f313637a7dea7c068a6a640847f3601a57ec"
+      },
+      "material": "plastic",
+      "notes": "",
+      "shape": "tall rounded rectangular bottle",
+      "unsure": []
+    },
+    "microwave": {
+      "category": "microwave",
+      "color": "black",
+      "confidence": "high",
+      "l2": "a black microwave",
+      "l3": "a black metal microwave with a rectangular door and curved handle",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:15Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.microwave",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "f853b74e197485b6d1d0e22156626154c59dc015afab4c36bb6ac7c8aa0adee1"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "b9ae74ecf65b389f53b7d3fcb8e0d8a983f5b4bd582e0abf4527f795a8e38169"
+          },
+          {
+            "file": "top.png",
+            "sha256": "a3317f6bef170b24c2f7b6f507890c97a2243a3d8a44b1b91b4e649ee08d2630"
+          }
+        ],
+        "prompt_first_sha256": "8ad8a1c63e06f2c9ab80edbd863767c919464e55a5c8478bb868c9c0a1f3fd29"
+      },
+      "material": "metal",
+      "notes": "",
+      "shape": "rectangular box",
+      "unsure": []
+    },
+    "milk": {
+      "category": "milk",
+      "color": "red and white",
+      "confidence": "high",
+      "l2": "a red and white milk",
+      "l3": "a red and white cardboard milk with a folded gable",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:15Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.milk",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "4611ecb912ac023f514c74ca531ecd7476b0eb489904d1caa7d48b8fab491642"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "5dcc5dd9903d79ad901b3ff120d4c749da45137495e0c7913eafdd592e532f94"
+          },
+          {
+            "file": "top.png",
+            "sha256": "b05029ee99a669e5dbb8eef74e3bd22a4b96ce6bb18b8b22c40cadfac5f4faaf"
+          }
+        ],
+        "prompt_first_sha256": "59898e598f9268cecce67da66c73dbedae7e1226de62ad0ad4e255d3b377cb91"
+      },
+      "material": "cardboard",
+      "notes": "",
+      "shape": "tall rectangular gabled carton",
+      "unsure": []
+    },
+    "moka_pot": {
+      "category": "moka pot",
+      "color": "silver and black",
+      "confidence": "high",
+      "l2": "a silver and black moka pot",
+      "l3": "a silver and black metal moka pot with an octagonal body and curved handle",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:20Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.moka_pot",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "99949118b74503e4e203d773b1863becb8897e74e7ed2adc6ef63b9b33c58da7"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "18c7303a263c2362420abc3c0ef6dbed615ef1ecfa7d8952da57fdd1ac71860d"
+          },
+          {
+            "file": "top.png",
+            "sha256": "135987bb9e3ed85228bc8a46e50bebfa5eaf474f5fa1eaa564b0e489d9d2c3fc"
+          }
+        ],
+        "prompt_first_sha256": "2b1de136afcdf729eea8e525f12884398d187194d9278d05743601ab84099fae"
+      },
+      "material": "metal",
+      "notes": "",
+      "shape": "tall faceted body",
+      "unsure": []
+    },
+    "orange_juice": {
+      "category": "orange juice",
+      "color": "yellow and orange",
+      "confidence": "high",
+      "l2": "a yellow and orange orange juice",
+      "l3": "a yellow and orange cardboard orange juice with a folded gable roof",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:17Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.orange_juice",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "1d404d1406bc59e3d924e9a451d545e3760c46d7409e12603f4e89e96907ace7"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "b78f491c7517b97db5c2376df6a24d63abffe12570c5ab2d18ebae8e00428323"
+          },
+          {
+            "file": "top.png",
+            "sha256": "1db89672ed9d0d576772a5b098e396f324f9388fdf9afb25f798fa1fd7f66d72"
+          }
+        ],
+        "prompt_first_sha256": "0195ab3c1b0f2d732635410b7e0410eb0d5c27fbc2e8c6149c769dd4b6f321e8"
+      },
+      "material": "cardboard",
+      "notes": "",
+      "shape": "tall rectangular gabled carton",
+      "unsure": []
+    },
+    "plate": {
+      "category": "plate",
+      "color": "white and red",
+      "confidence": "high",
+      "l2": "a white and red plate",
+      "l3": "a white and red ceramic plate with a gently raised rim",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:23Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.plate",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "80c2a541dceeb1138900ed71828d2f0ac0e4d177beb605d9f57aaa03c5bba6ad"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "665e87cf039d0537bb56c41a1ba995b2c29556707f0eb14ef0bd2b37bb2d2a42"
+          },
+          {
+            "file": "top.png",
+            "sha256": "7e943fae6ed52918440df479b1b92c1f90f0598257924ed0dd5d15809b94625a"
+          }
+        ],
+        "prompt_first_sha256": "13d95ec44d687894909c687b0ccbfa2de28f3d29fc5abd0afe1e97f7766f0360"
+      },
+      "material": "ceramic",
+      "notes": "",
+      "shape": "shallow round disc",
+      "unsure": []
+    },
+    "porcelain_mug": {
+      "category": "mug",
+      "color": "white",
+      "confidence": "high",
+      "l2": "a white mug",
+      "l3": "a white porcelain mug with a curved handle and dimpled body",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:24Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.porcelain_mug",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "8541464aa0610269d2500d3d93b03c30d21563e6756b16f8659ef0e52f281ee3"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "17fac764117c16c34b5ec528c3574850d6663c777e5bdaab768357e48980aa33"
+          },
+          {
+            "file": "top.png",
+            "sha256": "507931f822dd3889010d6b5441ac76a12756be521e1ce4924d88ef9add536ba2"
+          }
+        ],
+        "prompt_first_sha256": "19884994a543875a21114b9fafa1a639627ecafc316f7080d2ff09b67bc8417c"
+      },
+      "material": "porcelain",
+      "notes": "",
+      "shape": "tapered cylinder with curved handle",
+      "unsure": []
+    },
+    "salad_dressing": {
+      "category": "salad dressing",
+      "color": "white and dark green",
+      "confidence": "high",
+      "l2": "a white and dark green salad dressing",
+      "l3": "a white and dark green plastic salad dressing with a bulbous body and narrow neck",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:53:22Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.salad_dressing",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "a40507e8e813d27e546f64b678fd65444c896c8a91fe713c535281d47b487fb1"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "91bd6b9dd50ec8a44f42e09567e06b8e235499b0f05f048a10ac3ce1e03dcd80"
+          },
+          {
+            "file": "top.png",
+            "sha256": "9dbe7cb19db1b7d45fe249cb9fddc1b57d91a291f9da1996efb1afce2594c032"
+          }
+        ],
+        "prompt_first_sha256": "530b0fc9b7463ad385d851bcf0472f67be00dde90c90c5063b0555527e62ee00"
+      },
+      "material": "plastic",
+      "notes": "",
+      "shape": "bulbous bottle with narrow neck",
+      "unsure": []
+    },
+    "tomato_sauce": {
+      "category": "tomato sauce",
+      "color": "red and green",
+      "confidence": "high",
+      "l2": "a red and green tomato sauce",
+      "l3": "a red and green metal tomato sauce with a tall cylindrical body",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:26Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.tomato_sauce",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "77a2e0ad2a1963c0f0f2c06bf176e297d98bf875fc6c9a79a3425e653218a4ce"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "8dd27204c979582a5a94fb50fb2e806c6ab62836cbd73fa53a7bfdeb04ec9af9"
+          },
+          {
+            "file": "top.png",
+            "sha256": "93c1874d9468e4e97e3bc7417b524133f8df12b16e87ae6283e562e8db42998e"
+          }
+        ],
+        "prompt_first_sha256": "26d416eb1f5e23174f632b376be034bd41f22e5f6dbf5b1bb2d3185c79ac3794"
+      },
+      "material": "metal",
+      "notes": "",
+      "shape": "tall cylinder",
+      "unsure": []
+    },
+    "white_cabinet_drawer": {
+      "category": "drawer",
+      "color": "white",
+      "confidence": "high",
+      "l2": "a white drawer",
+      "l3": "a white wooden drawer with a straight bar handle",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:28Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.white_cabinet",
+        "scope": "drawer",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "c0f197177aac26dde0a1e2ebf0cb973d600b75f3a2430c339d83a499e4f850e8"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "61e07f747829930a0509ad61a0a4c720f12d4704cd38c7463887e75bb9301f92"
+          },
+          {
+            "file": "top.png",
+            "sha256": "ae6990eace452ce07bc98eafd2c4f5e484291bd206f097e0312d8f56e7b77c9b"
+          }
+        ],
+        "prompt_first_sha256": "f6aa6f599e51594a23ac4060ccd24923259500c5ce6bdd78b605fe8d725129f5"
+      },
+      "material": "wooden",
+      "notes": "",
+      "shape": "shallow rectangular box",
+      "unsure": []
+    },
+    "white_yellow_mug": {
+      "category": "mug",
+      "color": "white and yellow",
+      "confidence": "high",
+      "l2": "a white and yellow mug",
+      "l3": "a white and yellow ceramic mug with a rounded rectangular handle",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:33Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.white_yellow_mug",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "ef2c5e17c0254e473315b98ee47b424a732ce358a0022644731e92e94912a216"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "f3a9a4ffba6523b449ec327077109140a7bd9fe4251b0fa484b37edd9f7af0d2"
+          },
+          {
+            "file": "top.png",
+            "sha256": "2447457da49240a06321345178f5f5875e3644bba38a502ae40b72cb89990bcb"
+          }
+        ],
+        "prompt_first_sha256": "19884994a543875a21114b9fafa1a639627ecafc316f7080d2ff09b67bc8417c"
+      },
+      "material": "ceramic",
+      "notes": "",
+      "shape": "tapered cylindrical body",
+      "unsure": []
+    },
+    "wine_bottle": {
+      "category": "wine bottle",
+      "color": "dark green",
+      "confidence": "high",
+      "l2": "a dark green wine bottle",
+      "l3": "a dark green glass wine bottle with a long narrow neck",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:33Z",
+        "attempts": 1,
+        "render_dir": "lb_obj.wine_bottle",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "506dbed02ea99f26f2a59a80a22d5c9ed62f16c8f1714a0edeb06d917d9ca945"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "7f73d6db7f5e8dfd80bfdaf7b37c8878bf17df274afe49d221d00350cbcde5e9"
+          },
+          {
+            "file": "top.png",
+            "sha256": "3fd0a03e4a4e1ab8e7ed160f2392f83d680f0ebcab5cf5dbef39decabcfaceea"
+          }
+        ],
+        "prompt_first_sha256": "2d4cb1bd72d51fd23ce71640ab41594ed0229c79026461b2a156de7021003ca3"
+      },
+      "material": "glass",
+      "notes": "",
+      "shape": "tall cylinder with narrow neck",
+      "unsure": []
+    },
+    "wine_rack": {
+      "category": "wine rack",
+      "color": "beige and dark brown",
+      "confidence": "high",
+      "l2": "a beige and dark brown wine rack",
+      "l3": "a beige and dark brown wooden wine rack with two slanted grooved shelves",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:33Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.wine_rack",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "f45a4affcd2103dc4af18819cb8355e0aa9d3e053979e231ac1c59c7d5279031"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "2720664d7930401e172555bc809a84fffbc2d3f9d29f1b26846e819558816e75"
+          },
+          {
+            "file": "top.png",
+            "sha256": "49c226f560c6e70019fe4c364dfc4d3fb026be76cdd27f94e149ff7b62658804"
+          }
+        ],
+        "prompt_first_sha256": "261c96b405f71da2bdb1f39b4886f8ebe477ff0748888345c8428a9ffc4f8930"
+      },
+      "material": "wooden",
+      "notes": "",
+      "shape": "two tier rectangular stand",
+      "unsure": []
+    },
+    "wooden_cabinet": {
+      "category": "cabinet",
+      "color": "dark brown",
+      "confidence": "high",
+      "l2": "a dark brown cabinet",
+      "l3": "a dark brown wooden cabinet with three drawers and cylindrical handles",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:33Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.wooden_cabinet",
+        "scope": "object",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "ff2daf60622f83d3d09fbd6d5d28f399cdd4a43df7d7b4be52fe47fae304528f"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "2b2441fd254dfae4a1104fb370ba89197bbb48d8d695ec599f603b75c376b5a0"
+          },
+          {
+            "file": "top.png",
+            "sha256": "dc11c7edb555062a6bfa63cc495e4142d81d66b3c74d94ab60d16914196b873c"
+          }
+        ],
+        "prompt_first_sha256": "d4277322585aabca3a55625afa7f00fc774518d070631e636aebebc6624f01e3"
+      },
+      "material": "wooden",
+      "notes": "",
+      "shape": "boxy rectangular prism",
+      "unsure": []
+    },
+    "wooden_cabinet_drawer": {
+      "category": "drawer",
+      "color": "dark brown",
+      "confidence": "high",
+      "l2": "a dark brown drawer",
+      "l3": "a dark brown wooden drawer with a straight cylindrical handle",
+      "label": {
+        "model": "gpt-6-astra",
+        "effort": "high",
+        "at": "2026-10-26T17:52:36Z",
+        "attempts": 1,
+        "render_dir": "lb_fx.wooden_cabinet",
+        "scope": "drawer",
+        "images": [
+          {
+            "file": "az045.png",
+            "sha256": "ff2daf60622f83d3d09fbd6d5d28f399cdd4a43df7d7b4be52fe47fae304528f"
+          },
+          {
+            "file": "az225.png",
+            "sha256": "2b2441fd254dfae4a1104fb370ba89197bbb48d8d695ec599f603b75c376b5a0"
+          },
+          {
+            "file": "top.png",
+            "sha256": "dc11c7edb555062a6bfa63cc495e4142d81d66b3c74d94ab60d16914196b873c"
+          }
+        ],
+        "prompt_first_sha256": "f6aa6f599e51594a23ac4060ccd24923259500c5ce6bdd78b605fe8d725129f5"
+      },
+      "material": "wooden",
+      "notes": "",
+      "shape": "wide rectangular box",
+      "unsure": []
+    }
+  },
+  "spot_check": {
+    "by": "viewing: the three images of every call (contact sheets with the entry beside them) against the entry; no entry was edited by hand",
+    "date": "2026-10-27",
+    "viewed_assets": [
+      "akita_black_bowl",
+      "alphabet_soup",
+      "basket",
+      "bbq_sauce",
+      "black_book",
+      "butter",
+      "chocolate_pudding",
+      "cream_cheese",
+      "desk_caddy",
+      "flat_stove",
+      "ketchup",
+      "microwave",
+      "milk",
+      "moka_pot",
+      "orange_juice",
+      "plate",
+      "porcelain_mug",
+      "salad_dressing",
+      "tomato_sauce",
+      "white_cabinet_drawer",
+      "white_yellow_mug",
+      "wine_bottle",
+      "wine_rack",
+      "wooden_cabinet",
+      "wooden_cabinet_drawer"
+    ],
+    "rule": "one rule for every asset: the table holds the high-effort pass; the medium-effort pass (first run) is the check",
+    "codex_unsure": [
+      "desk_caddy"
+    ],
+    "unstable_between_passes": {
+      "bbq_sauce": {
+        "medium": {
+          "color": "brown",
+          "material": "plastic"
+        },
+        "high": {
+          "color": "dark brown and orange",
+          "material": "plastic"
+        }
+      },
+      "butter": {
+        "medium": {
+          "color": "red",
+          "material": "cardboard"
+        },
+        "high": {
+          "color": "red and blue",
+          "material": "cardboard"
+        }
+      },
+      "cream_cheese": {
+        "medium": {
+          "color": "silver",
+          "material": "cardboard"
+        },
+        "high": {
+          "color": "silver and blue",
+          "material": "cardboard"
+        }
+      },
+      "desk_caddy": {
+        "medium": {
+          "color": "dark brown and black",
+          "material": "cardboard"
+        },
+        "high": {
+          "color": "dark brown and black",
+          "material": "wooden"
+        }
+      },
+      "flat_stove": {
+        "medium": {
+          "color": "gray and black",
+          "material": "metal"
+        },
+        "high": {
+          "color": "dark gray and black",
+          "material": "metal"
+        }
+      },
+      "ketchup": {
+        "medium": {
+          "color": "dark orange and gray",
+          "material": "plastic"
+        },
+        "high": {
+          "color": "orange and gray",
+          "material": "plastic"
+        }
+      },
+      "white_cabinet_drawer": {
+        "medium": {
+          "color": "white and dark gray",
+          "material": "wooden"
+        },
+        "high": {
+          "color": "white",
+          "material": "wooden"
+        }
+      },
+      "wine_rack": {
+        "medium": {
+          "color": "beige and brown",
+          "material": "wooden"
+        },
+        "high": {
+          "color": "beige and dark brown",
+          "material": "wooden"
+        }
+      }
+    },
+    "verdicts": {
+      "akita_black_bowl": "ok: the bowl is white inside and out with a black floral pattern and a thin yellow rim; the table follows the images, not the BDDL name",
+      "alphabet_soup": "ok",
+      "basket": "ok",
+      "bbq_sauce": "ok",
+      "black_book": "ok",
+      "butter": "ok: red box, the blue is the sky area of the cow picture",
+      "chocolate_pudding": "ok",
+      "cream_cheese": "ok",
+      "desk_caddy": "ok with a caveat: the labelling LLM was unsure of the material (medium pass: cardboard, high pass: wooden); the views show a dark brown surface with fine grain lines, wooden kept",
+      "flat_stove": "ok",
+      "ketchup": "ok",
+      "microwave": "ok",
+      "milk": "ok",
+      "moka_pot": "ok",
+      "orange_juice": "ok: reads awkwardly (the carton is yellow and orange, the category is orange juice) but is what the rule composes",
+      "plate": "ok",
+      "porcelain_mug": "ok",
+      "salad_dressing": "ok",
+      "tomato_sauce": "ok",
+      "white_cabinet_drawer": "ok: white drawer front; the dark gray handle is in the l3 clause",
+      "white_yellow_mug": "ok",
+      "wine_bottle": "ok: near-black glass that the labelling LLM calls dark green in both passes",
+      "wine_rack": "ok",
+      "wooden_cabinet": "ok",
+      "wooden_cabinet_drawer": "ok"
+    }
+  }
+}

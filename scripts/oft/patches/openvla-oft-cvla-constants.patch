@@ -1,0 +1,65 @@
+--- a/prismatic/vla/constants.py	2026-10-06 18:04:05
++++ b/prismatic/vla/constants.py	2026-10-06 18:04:22
+@@ -4,6 +4,7 @@
+ Attempts to automatically identify the correct constants to set based on the Python command used to launch
+ training or evaluation. If it is unclear, defaults to using the LIBERO simulation benchmark constants.
+ """
++import os
+ import sys
+ from enum import Enum
+ 
+@@ -44,7 +45,33 @@
+     "ACTION_PROPRIO_NORMALIZATION_TYPE": NormalizationType.BOUNDS_Q99,
+ }
+ 
++# Context-for-VLA (2026-10-06, project notes): one constant set per environment of the
++# project's matrix. Chunk 10 (the pi0.5 chunk the runners' handshakes require; upstream LIBERO uses 8), native action
++# dims (LIBERO 7 EEF delta + gripper, RoboMME 8 = joints relative to the current joints + absolute gripper, RoboCasa365
++# 12), no proprio input (PROPRIO_DIM is unused). Selected only through CVLA_OFT_PLATFORM: no command-line sniffing, so
++# a RoboMME or RoboCasa process can never fall back to the LIBERO defaults.
++CVLA_CONSTANTS = {
++    "CVLA_LIBERO": {
++        "NUM_ACTIONS_CHUNK": 10,
++        "ACTION_DIM": 7,
++        "PROPRIO_DIM": 8,
++        "ACTION_PROPRIO_NORMALIZATION_TYPE": NormalizationType.BOUNDS_Q99,
++    },
++    "CVLA_ROBOMME": {
++        "NUM_ACTIONS_CHUNK": 10,
++        "ACTION_DIM": 8,
++        "PROPRIO_DIM": 8,
++        "ACTION_PROPRIO_NORMALIZATION_TYPE": NormalizationType.BOUNDS_Q99,
++    },
++    "CVLA_ROBOCASA": {
++        "NUM_ACTIONS_CHUNK": 10,
++        "ACTION_DIM": 12,
++        "PROPRIO_DIM": 16,
++        "ACTION_PROPRIO_NORMALIZATION_TYPE": NormalizationType.BOUNDS,
++    },
++}
+ 
++
+ # Function to detect robot platform from command line arguments
+ def detect_robot_platform():
+     cmd_args = " ".join(sys.argv).lower()
+@@ -61,10 +88,18 @@
+ 
+ 
+ # Determine which robot platform to use
+-ROBOT_PLATFORM = detect_robot_platform()
++_CVLA_PLATFORM = os.environ.get("CVLA_OFT_PLATFORM")
++if _CVLA_PLATFORM is not None:
++    if _CVLA_PLATFORM not in CVLA_CONSTANTS:
++        raise ValueError(f"CVLA_OFT_PLATFORM={_CVLA_PLATFORM!r} is not one of {sorted(CVLA_CONSTANTS)}")
++    ROBOT_PLATFORM = _CVLA_PLATFORM
++else:
++    ROBOT_PLATFORM = detect_robot_platform()
+ 
+ # Set the appropriate constants based on the detected platform
+-if ROBOT_PLATFORM == "LIBERO":
++if ROBOT_PLATFORM in CVLA_CONSTANTS:
++    constants = CVLA_CONSTANTS[ROBOT_PLATFORM]
++elif ROBOT_PLATFORM == "LIBERO":
+     constants = LIBERO_CONSTANTS
+ elif ROBOT_PLATFORM == "ALOHA":
+     constants = ALOHA_CONSTANTS

@@ -1,0 +1,72 @@
+{
+  "status": "reviewed_template_candidates",
+  "writer": "gpt-6-astra",
+  "reviewed_at": "2026-11-11T02:43:04.186987+08:00",
+  "writer_input_sha256": "8c43aa834e9d912d441be7b419df80d5a90430e28dfde7243872bbb8a1bc4478",
+  "writer_response_sha256": "94c1a1f7f867f53adf0fa360d6a7a748700bac6890918416dc586229bf82d596",
+  "normalization": {
+    "operation": "strip boundary whitespace only",
+    "changes": [
+      {
+        "kind": "move2",
+        "variant": 7,
+        "before": "Make the displacement described by {D1} cm {A1} and {D2} cm {A2}, taking these as the two combined movement components, each with its respective amount and direction, so that both specifications together describe the movement being requested through the distances associated with the indicated directions. ",
+        "after": "Make the displacement described by {D1} cm {A1} and {D2} cm {A2}, taking these as the two combined movement components, each with its respective amount and direction, so that both specifications together describe the movement being requested through the distances associated with the indicated directions."
+      }
+    ],
+    "original_rejection_preserved": "397ed9c0d7e052bfd919a379d31b61a1702b8e71d11315a970b7f41f31f6916e"
+  },
+  "semantics": {
+    "all_32_reviewed": true,
+    "same_distance_direction_slots": true,
+    "no_new_objects_or_values": true,
+    "no_reference_frame_or_speed_added": true,
+    "no_ordering_added": true,
+    "omitted_axes_not_assumed_zero": true,
+    "original_empty_remains_empty": true,
+    "natural_component_explanations": true
+  },
+  "templates": {
+    "move1": [
+      "Move {A1} by a distance of {D1} cm, with that distance expressing the amount of movement in the indicated direction.",
+      "Make a movement of {D1} cm {A1}, where the stated measurement gives the distance to move in the direction indicated.",
+      "The movement to make is {D1} cm {A1}, with the amount of displacement given by that distance in the indicated direction.",
+      "Move in the direction indicated by {A1}, covering a distance of {D1} cm as the amount of movement in that direction.",
+      "A displacement of {D1} cm {A1} is the movement requested, with the stated distance specifying how much to move that way.",
+      "Make the indicated movement {A1} for {D1} cm, using that distance as the measure of the displacement in the stated direction.",
+      "The requested displacement is a movement {A1} of {D1} cm, which specifies both the direction and the distance of that movement.",
+      "Move by the stated amount of {D1} cm {A1}, with the measurement describing the extent of the displacement in the indicated direction."
+    ],
+    "move2": [
+      "Move {D1} cm {A1} and {D2} cm {A2} as components of the same displacement, with each stated distance giving the amount of movement in its associated direction and the two distance and direction pairs together describing the movement that is being requested here.",
+      "Make a movement combining {D1} cm {A1} with {D2} cm {A2}, so that the requested displacement comprises both indicated components, each expressed by its own distance and direction, and is described by those two amounts of movement taken together as the stated displacement.",
+      "The requested movement is {D1} cm {A1} together with {D2} cm {A2}, with both components belonging to the same displacement and each measurement specifying the amount for its accompanying direction, the two specifications jointly expressing the movement to make in terms of its components.",
+      "For the displacement, move {A1} by {D1} cm and {A2} by {D2} cm, combining the two stated components in the movement, with each distance describing its corresponding directional amount and both distance and direction specifications serving together as the description of the requested displacement.",
+      "A movement of {D1} cm {A1} combined with {D2} cm {A2} gives the requested displacement, whose two stated components each have an indicated distance and direction; make that movement with both components together expressing the displacement specified by these paired amounts and directions.",
+      "Move with the combined components of {D1} cm {A1} and {D2} cm {A2}, the distance in each component specifying the amount of movement for its associated direction, while the two components together constitute the description of the displacement that you are being asked to make.",
+      "The displacement to make combines movement {A1} of {D1} cm with movement {A2} of {D2} cm, each amount applying to its paired direction and both pairings describing components of the same requested movement, expressed together through the two stated distances and their corresponding directions.",
+      "Make the displacement described by {D1} cm {A1} and {D2} cm {A2}, taking these as the two combined movement components, each with its respective amount and direction, so that both specifications together describe the movement being requested through the distances associated with the indicated directions."
+    ],
+    "move3": [
+      "Move {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3} as combined components of the same displacement, with each distance giving the amount of movement in its accompanying direction. The three distance and direction pairs together describe the requested movement, each pair contributing its stated component to that description, and all three components jointly expressing the displacement to make through their respective amounts and directions.",
+      "Make a movement combining {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3}, with the three specified components belonging together in the requested displacement. Each measurement expresses the amount of movement associated with its paired direction, and the complete statement of the movement consists of those components taken together, with their distances and directions jointly describing the displacement that is being requested here.",
+      "The requested displacement is {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3}, combined in the movement to make. Each of these three components is expressed as a distance paired with a direction, with the measurement specifying the amount of that component. Together, the three pairings describe the movement in terms of its stated directional amounts, all belonging to the same requested displacement.",
+      "Move {A1} by {D1} cm, {A2} by {D2} cm, and {A3} by {D3} cm, combining these components as the specified displacement. The amount associated with each direction is given by its respective measurement, and the movement is described by the three components together. Each pairing states a component of that movement, while their combination expresses the displacement being requested through the indicated amounts and directions.",
+      "A displacement combining {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3} is the movement to make, with all three components forming the stated movement together. The individual distances describe the respective amounts for their associated directions, so each distance and direction pairing expresses its corresponding component, and the three pairings collectively give the description of the requested displacement in terms of those components.",
+      "For the requested movement, combine {D1} cm {A1} with {D2} cm {A2} and {D3} cm {A3} as components of the same displacement. These three specifications each supply a distance and its associated direction, describing how much movement belongs to each stated component. The displacement to make is expressed by their combination, with the respective measurements and directions together specifying the components of that requested movement.",
+      "Make the displacement whose components are {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3}, with those components combined in the requested movement. In each pairing, the distance gives the amount for the accompanying direction. The three pairings thus describe the movement together, expressing the displacement through its stated components and the respective amounts of movement associated with the directions given for those components.",
+      "The movement to make has the combined components {D1} cm {A1}, {D2} cm {A2}, and {D3} cm {A3}, each specifying an amount of displacement in its paired direction. All three distance and direction specifications belong to the same movement, which is described by those components together. Their respective measurements express the component amounts, and their combination gives the stated description of the displacement being requested."
+    ],
+    "stay": [
+      "Stay at the target, continuing to be at the target as stated.",
+      "Remain at the target; staying there is the instruction to carry out.",
+      "Keep staying at the target, remaining there as the requested instruction states.",
+      "At the target, remain there, continuing to stay at that same target.",
+      "The instruction is to stay at the target and to remain there.",
+      "Continue to be at the target, staying there as the instruction specifies.",
+      "Staying at the target is what is requested, so remain at the target.",
+      "Be at the target and remain there, continuing to stay at the target."
+    ]
+  },
+  "trainable_conditions": []
+}
