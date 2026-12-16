@@ -5,6 +5,8 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2612.23105"><img src="https://img.shields.io/badge/arXiv-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://choiszt.github.io/context-for-vla/"><img src="https://img.shields.io/badge/Project_Page-1D5FD0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://www.lmms-lab.com/posts/context-for-vla/"><img src="assets/blog.svg" alt="LMMs-Lab Blog"></a>
+  <a href="https://huggingface.co/collections/Choiszt/context-for-vla"><img src="https://img.shields.io/badge/HF_Collection-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="HF Collection"></a>
   <a href="https://wandb.ai/choiszt/context-for-vla-paper"><img src="https://img.shields.io/badge/W%26B-252830?style=for-the-badge&logo=weightsandbiases&logoColor=FFBE00" alt="W&amp;B"></a>
 </p>
 
