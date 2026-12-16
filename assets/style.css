@@ -1,4 +1,4 @@
-/* Shared light palette from choiszt.com. Use these colors for page elements. */
+/* Warm neutrals from choiszt.com. Set the accent colors to match each paper. */
 :root {
   --bg: #faf9f5;
   --soft: #f2f0e8;
@@ -8,10 +8,10 @@
   --muted: #6b6a64;
   --line: #e6e3da;
   --line-strong: #d6d3c8;
-  --accent: #a9492a;
-  --accent-mark: #d97757;
-  --accent-hover: #88391f;
-  --accent-soft: #f8ebe4;
+  --accent: #1d5fd0; /* cvlaaccent */
+  --accent-hover: #144499;
+  --accent-soft: #edf2fb; /* cvlafindingbg */
+  --selection: #dbe8fb;
   --shadow: 0 1px 2px rgba(20, 20, 19, .06), 0 1px 1px rgba(20, 20, 19, .03);
 }
 
@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 64px; -webkit-text-size-adju
 body { margin: 0; font: 17px/1.62 var(--sans); color: var(--ink); background: var(--bg); }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--accent); text-underline-offset: .19em; }
-::selection { color: var(--ink); background: #f6d8c9; }
+::selection { color: var(--ink); background: var(--selection); }
 sup { font-size: .68em; line-height: 0; }
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 section.wrap, section.band { padding-top: 72px; padding-bottom: 72px; }
@@ -178,8 +178,8 @@ table.loop tr.sub th { padding-left: 24px; }
 table.loop td.d { font-weight: 650; }
 table.loop td.d.pos { color: rgb(var(--pos)); } table.loop td.d.neg { color: rgb(var(--neg)); }
 
-.takeaway { margin: 36px 0 0; padding: 20px 24px; background: var(--accent-soft); border-left: 4px solid var(--accent-mark); border-radius: 0 12px 12px 0; }
-.band .takeaway { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent-mark); }
+.takeaway { margin: 36px 0 0; padding: 20px 24px; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; }
+.band .takeaway { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); }
 .takeaway .tk { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .takeaway p { margin: 6px 0 0; max-width: none; }
 .takeaway strong { font-weight: 650; }
