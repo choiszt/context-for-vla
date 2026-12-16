@@ -3,119 +3,128 @@ WEBVTT
 00:00:00.425 --> 00:00:02.754
 Keep an eye on the red cube.
 
-00:00:03.395 --> 00:00:06.365
-Now, which cover should the robot lift?
+00:00:03.485 --> 00:00:05.345
+Which cover would you lift?
 
-00:00:06.365 --> 00:00:08.374
-What should a planner tell it?
+00:00:06.005 --> 00:00:08.334
+Can the robot tell from this view?
 
 00:00:09.195 --> 00:00:11.435
 All three covers look alike.
 
-00:00:11.435 --> 00:00:13.855
+00:00:11.435 --> 00:00:13.875
 But you saw the red cube on the left.
 
-00:00:13.855 --> 00:00:17.085
-Clues added only at test time barely helped.
+00:00:13.875 --> 00:00:15.220
+Without images,
 
-00:00:17.085 --> 00:00:20.730
-After training, appearance added 2 points for one model.
+00:00:15.220 --> 00:00:17.900
+scene descriptions reduced prediction loss
 
-00:00:20.730 --> 00:00:22.925
+00:00:17.900 --> 00:00:20.315
+seven times as much as memory.
+
+00:00:20.315 --> 00:00:22.735
+The robot already sees the scene.
+
+00:00:22.735 --> 00:00:25.630
+For one model, that text added 0.5 points.
+
+00:00:25.630 --> 00:00:27.935
 Memory added 29.
 
-00:00:22.925 --> 00:00:25.100
+00:00:27.935 --> 00:00:30.110
 So give the robot the missing fact,
 
-00:00:25.100 --> 00:00:26.730
+00:00:30.110 --> 00:00:31.730
 and train it to use it.
 
-00:00:27.905 --> 00:00:30.575
-Who turns a memory into a move?
+00:00:32.845 --> 00:00:36.125
+Can every model turn that memory into a move?
 
-00:00:30.575 --> 00:00:32.580
-We probed the action head’s input
+00:00:36.125 --> 00:00:38.880
+We tested how well the inputs to the action head
 
-00:00:32.580 --> 00:00:34.345
-to predict motion.
+00:00:38.880 --> 00:00:40.405
+predicted motion.
 
-00:00:34.345 --> 00:00:36.070
-In five of six models,
+00:00:40.405 --> 00:00:41.980
+With identical memory,
 
-00:00:36.070 --> 00:00:39.295
-memory added little information about motion.
+00:00:41.980 --> 00:00:44.875
+only one model showed a strong signal.
 
-00:00:39.295 --> 00:00:40.940
-Spelling out the exact move
+00:00:44.875 --> 00:00:46.270
+Giving the exact move
 
-00:00:40.940 --> 00:00:43.295
+00:00:46.270 --> 00:00:48.315
 improved success for all six.
 
-00:00:43.295 --> 00:00:45.510
+00:00:48.315 --> 00:00:50.530
 Let the planner reason from memory
 
-00:00:45.510 --> 00:00:47.864
+00:00:50.530 --> 00:00:52.884
 and tell the robot the next step.
 
-00:00:48.755 --> 00:00:50.745
-How much should it say?
+00:00:53.835 --> 00:00:55.965
+Would a longer prompt help?
 
-00:00:50.745 --> 00:00:52.850
+00:00:55.965 --> 00:00:58.070
 At a fixed length, more facts
 
-00:00:52.850 --> 00:00:55.915
+00:00:58.070 --> 00:01:01.155
 raised success from 18% to 63%.
 
-00:00:55.915 --> 00:00:58.760
-Four times as many words for the same facts?
+00:01:01.155 --> 00:01:03.870
+What if we use four times as many words?
 
-00:00:58.760 --> 00:01:00.265
+00:01:03.870 --> 00:01:05.395
 No improvement.
 
-00:01:00.265 --> 00:01:02.010
+00:01:05.395 --> 00:01:07.140
 Yet switching formats hurt
 
-00:01:02.010 --> 00:01:04.445
+00:01:07.140 --> 00:01:09.575
 in 64 of 66 tests.
 
-00:01:04.445 --> 00:01:06.180
+00:01:09.575 --> 00:01:11.310
 Drop extra details.
 
-00:01:06.180 --> 00:01:08.030
+00:01:11.310 --> 00:01:13.030
 Keep the format consistent.
 
-00:01:09.125 --> 00:01:11.675
-But what if the planner makes mistakes?
+00:01:14.125 --> 00:01:16.675
+What if the planner gets something wrong?
 
-00:01:11.675 --> 00:01:13.190
+00:01:16.675 --> 00:01:18.190
 With full context,
 
-00:01:13.190 --> 00:01:15.090
+00:01:18.190 --> 00:01:20.090
 one model trained on perfect text
 
-00:01:15.090 --> 00:01:17.445
+00:01:20.090 --> 00:01:22.445
 scored just 15%.
 
-00:01:17.445 --> 00:01:19.450
+00:01:22.445 --> 00:01:24.450
 Training on the planner’s own words
 
-00:01:19.450 --> 00:01:21.875
+00:01:24.450 --> 00:01:26.875
 raised that to 52%.
 
-00:01:21.875 --> 00:01:24.525
+00:01:26.875 --> 00:01:29.525
 Match training to the planner you’ll use.
 
-00:01:24.525 --> 00:01:26.100
+00:01:29.525 --> 00:01:31.100
 For the next step alone,
 
-00:01:26.100 --> 00:01:28.130
+00:01:31.100 --> 00:01:33.130
 perfect examples still helped.
 
-00:01:29.195 --> 00:01:30.760
-So, back to our cube.
+00:01:34.125 --> 00:01:35.440
+Back to our cube.
 
-00:01:30.760 --> 00:01:32.164
-What would you say?
+00:01:35.440 --> 00:01:37.307
+What would you tell the robot?
 
-00:01:32.685 --> 00:01:34.737
+00:01:37.865 --> 00:01:39.917
 Lift the cover on the left.
