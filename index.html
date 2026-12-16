@@ -75,7 +75,7 @@ figure.wide .cv-viewport.zoomed{border:1px solid #a5b1be}
   <p class="subtitle">An Empirical Study of Context Conditioning in Vision-Language-Action Models</p>
   <p class="authors"><span class="author">Shuai Liu<sup>1</sup></span>, <span class="author">Jiawei Gu<sup>2</sup></span>, <span class="author">Li Siyao<sup>1</sup></span>, <span class="author">Lingdong Kong<sup>3</sup></span>, <span class="author">Jingkang Yang<sup>1</sup></span>, <span class="author">Ziwei Liu<sup>1,&thinsp;✉</sup></span></p>
   <p class="affil"><sup>1</sup>S-Lab, Nanyang Technological University &nbsp; <sup>2</sup>University of Washington &nbsp; <sup>3</sup>National University of Singapore</p>
-  <div class="links"><a class="btn" href="https://arxiv.org/pdf/2612.23105">Paper (PDF)</a><a class="btn" href="https://arxiv.org/abs/2612.23105">arXiv</a><a class="btn" href="https://github.com/choiszt/context-for-vla">Code</a><a class="btn" href="#rq1">Results</a><a class="btn" href="#logs">Training curves</a><a class="btn" href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B</a></div>
+  <div class="links"><a class="btn" href="https://arxiv.org/pdf/2612.23105">Paper (PDF)</a><a class="btn" href="https://arxiv.org/abs/2612.23105">arXiv</a><a class="btn" href="https://github.com/choiszt/context-for-vla">Code</a><a class="btn" href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B">Planner 9B</a><a class="btn" href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B">Planner 27B</a><a class="btn" href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">HF Data</a><a class="btn" href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B</a></div>
 </header>
 
 <main>
@@ -395,7 +395,7 @@ figure.wide .cv-viewport.zoomed{border:1px solid #a5b1be}
 <section class="band" id="logs">
   <div class="wrap">
   <h2>Training curves</h2>
-  <p>Training loss of the policies behind the main results table, one panel per level of context. Each coloured line is a policy trained with one kind of context, and the grey line is the instruction-only policy of the same family. Pick a benchmark and a model family. The <a href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B project</a> includes all 453 policies and their logged metrics. Compare losses within each model family because the loss definitions differ.</p>
+  <p>Training loss of the policies behind the main results table, one panel per level of context. Each coloured line is a policy trained with one kind of context, and the grey line is the instruction-only policy of the same family. Pick a benchmark and a model family. The <a href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B project</a> includes all 453 policies and their logged metrics. Download the <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">training curves and results</a> to compare policies by training step. Loss definitions differ across model families.</p>
   <div class="viz-root" id="curves">
     <div class="filters">
       <div class="seg" role="tablist" aria-label="Benchmark" id="cv-bench"></div>
