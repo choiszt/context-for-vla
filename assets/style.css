@@ -61,8 +61,8 @@ h1 { font: 600 clamp(34px, 5.2vw, 56px)/1.08 var(--serif); letter-spacing: -.024
 .subtitle { font-size: clamp(18px, 2.2vw, 22px); color: var(--muted); margin: 0 auto 28px; max-width: 760px; line-height: 1.4; }
 .authors { font-size: 18px; margin: 0 0 6px; }
 .author { white-space: nowrap; }
-.author a, .resources a { text-decoration: none; }
-.author a:hover, .resources a:hover { color: var(--accent-hover); text-decoration: underline; }
+.author a { text-decoration: none; }
+.author a:hover { color: var(--accent-hover); text-decoration: underline; }
 .author sup { color: var(--text-2); }
 .affil { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
@@ -71,9 +71,6 @@ h1 { font: 600 clamp(34px, 5.2vw, 56px)/1.08 var(--serif); letter-spacing: -.024
 .abstract-head h2 { margin-bottom: 0; }
 .abstract-head a { font-size: 14px; font-weight: 550; text-decoration: none; }
 .abstract-head a:hover { text-decoration: underline; }
-.resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 14px auto 0;
-  font-size: 15px; font-weight: 500; }
-.resources a { white-space: nowrap; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 17px; border-radius: 9px; font-size: 15px;
   font-weight: 550; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
   color: var(--text-2); text-decoration: none; transition: color .15s, background-color .15s, border-color .15s; }
