@@ -103,9 +103,8 @@ figure.zoomable { position: relative; }
 .clues { display:grid; gap:4px }
 .clue { width:100%; font:inherit; color:inherit; text-align:left; padding:7px 11px;
   border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer }
-.clue b, .clue span span { display:block }
+.clue b { display:block }
 .clue b { color:var(--ink); font-size:14px; line-height:1.35; font-weight:630 }
-.clue span span { margin-top:1px; font-size:13.5px; line-height:1.38 }
 .clue strong { color:var(--ink); font-size:17px; font-weight:610; font-variant-numeric:tabular-nums }
 .clue[aria-pressed=true],.clue:hover { border-color:var(--lab-blue) }
 .clue[aria-pressed=true] { background:var(--lab-tint) }
@@ -127,7 +126,6 @@ figure.zoomable { position: relative; }
   .lab-subhead { margin-top:0 }
   .clue-detail { margin:0; min-height:0 }
   .clue { padding:6px 10px }
-  .clue span span { font-size:13px }
   .lab-media figcaption { min-height:2.85em; margin-bottom:-5px }
   .lab-media .seg { display:flex }
   .lab-media .seg button { flex:auto; font-size:13px; padding:8px 5px }
@@ -155,6 +153,34 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
 }
 @media(max-width:370px) {
   .context-lab .replay .seg button { font-size:12px; padding-inline:2px }
+}
+[data-level="L1"] { --badge:#255989; --fill:#e3effb; --ring:#96d9ff }
+[data-level="L2"] { --badge:#226349; --fill:#ddf3e8; --ring:#91ffd1 }
+[data-level="L3"] { --badge:#825112; --fill:#ffefcd; --ring:#ffdf75 }
+[data-level="L4"] { --badge:#983623; --fill:#ffe7e1; --ring:#ffad93 }
+.context-lab .level { display:inline-block; box-sizing:border-box; border-radius:5px; padding:3px 6px;
+  color:var(--badge); background:var(--fill); font:650 12px/1.35 system-ui,sans-serif; white-space:nowrap }
+.clue { display:grid; grid-template-columns:104px 1fr auto; min-height:40px; padding:6px 10px; gap:10px }
+.clue .level { text-align:center }
+.clue strong { font-size:15px }
+.clue-detail { min-height:190px; margin-top:16px; border:0; padding:0 }
+.clue-detail .example-at { color:var(--lab-muted); font-size:13px; margin-top:6px }
+.clue-detail,.lab-media { scroll-margin-top:65px }
+.clue-detail .level { margin-right:4px; vertical-align:1px }
+.clue-detail b { font-size:15px }
+.clue-detail .example { font:600 20px/1.24 var(--serif); color:var(--ink); margin:9px 0 7px; text-wrap:pretty }
+.cue-frame { position:relative }
+.cue-guide { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16px) }
+@media (min-width:801px) and (max-width:940px), (max-width:410px) {
+  .clue { grid-template-columns:92px 1fr auto; gap:6px; padding:5px 7px }
+  .context-lab .level { font-size:11px; padding-inline:3px }
+  .clue b { font-size:13px }
+}
+@media(max-width:800px) {
+  .clue-detail { grid-row:3; margin:0; min-height:0 }
+  .lab-options { grid-row:4 }
+  .clue-detail .example { font-size:18px }
 }
 </style>
 </head>
@@ -209,26 +235,38 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
     <div class="lab-question">
       <p class="lab-label">RoboMME · ButtonUnmask</p>
       <h2 id="question">Is identifying the target enough?</h2>
-      <p>The robot must press a button, then lift the container hiding the red cube. What should the planner tell it?</p>
+      <p>The robot must press a button, then lift the container hiding the red cube. Select a field to see which part of the task it helps solve.</p>
 
     </div>
     <div class="lab-options">
-      <div class="lab-subhead"><span>Select a context field</span><span>Gain (pp)</span></div>
+      <div class="lab-subhead"><span>Context field</span><span>Gain (pp)</span></div>
       <div class="clues" role="group" aria-label="Context fields and success gains in percentage points">
-        <button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="The camera already shows the containers. Listing their positions still leaves three possible targets.">
-    <span><b>Scene and robot state</b><span>Three containers are on the table.</span></span><strong>+1.0</strong>
+        <button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="appearance" data-level="L1" data-example="The three containers are white." data-reason="All three look alike. Their color gives no clue about which one hides the red cube.">
+    <span class="level">L1 Perception</span><b>Appearance</b><strong>+2.0</strong>
   </button>
-<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="This memory tells the robot how far it has progressed. It gives no clue about which container hides the red cube.">
-    <span><b>Past actions</b><span>The robot pressed the button.</span></span><strong>+0.3</strong>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="state" data-level="L1" data-example="The gripper is over the button. Three containers sit on the table." data-reason="The current view shows where the gripper and containers are. The cubes are already out of sight.">
+    <span class="level">L1 Perception</span><b>Scene and robot state</b><strong>+1.0</strong>
   </button>
-<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="true" data-reason="The memory identifies the container. The VLA still has to locate it and plan a grasp. Giving the VLA the 3D offset to the grasp point instead raises the gain from 4.3 to 65.3 points.">
-    <span><b>Past observations</b><span>The left container covers the red cube.</span></span><strong>+4.3</strong>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="properties" data-level="L2" data-example="The button can be pressed." data-reason="This tells the robot how the button works. It gives no information about where the cube went.">
+    <span class="level">L2 Knowledge</span><b>Object properties</b><strong>−3.3</strong>
   </button>
-<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="This repeats the goal without identifying the container. On PatternLock, the next step tells the robot which move to make along a route and adds 60.3 points.">
-    <span><b>Next step</b><span>Lift the container hiding the red cube.</span></span><strong>+5.0</strong>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="actions" data-level="L3" data-example="I already pressed the button." data-reason="The robot knows it can move on to lifting a container. It still has three to choose from.">
+    <span class="level">L3 Memory</span><b>Past actions</b><strong>+0.3</strong>
   </button>
-<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="The planner has already selected and located the target. The offset tells the gripper how far to move in each direction. A real planner has to predict it accurately.">
-    <span><b>3D offset</b><span>The gripper’s 3D offset to the grasp point.</span></span><strong>+65.3</strong>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="true" data-key="observations" data-level="L3" data-example="The red cube is hidden under the left container." data-reason="Memory tells the robot which cover to lift. It still has to plan the reach. A 3D offset (+65.3 points) also tells the gripper how far to move.">
+    <span class="level">L3 Memory</span><b>Past observations</b><strong>+4.3</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="next" data-level="L4" data-example="Lift the container hiding the red cube." data-reason="This names the goal but leaves the choice of container open. On PatternLock, the next step specifies a move along a route and adds 60.3 points.">
+    <span class="level">L4 Prediction</span><b>Next step</b><strong>+5.0</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="remaining" data-level="L4" data-example="After pressing the button, lift the container hiding the red cube." data-reason="This is the plan at the start. Once the robot reaches the lifting step, no further steps remain and this field is empty.">
+    <span class="level">L4 Prediction</span><b>Remaining steps</b><strong>+0.3</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="motion" data-level="L4" data-example="Lift the gripper, then hold still." data-reason="The robot knows which way to move next. It still needs to work out where to stop and where to grasp.">
+    <span class="level">L4 Prediction</span><b>Motion direction</b><strong>+9.7</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-key="offset" data-level="L4" data-example="Move 8 cm forward, 14 cm right and 3 cm down." data-reason="The planner specifies how far to move along each axis. The distances come from a separate training example (ButtonUnmask-ep025, frame 100). The ring marks the target in this rollout.">
+    <span class="level">L4 Prediction</span><b>3D offset</b><strong>+65.3</strong>
   </button>
       </div>
     </div>
@@ -242,18 +280,20 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
         <button type="button" data-step="240" aria-pressed="false">Outcome</button>
       </div>
       <figure>
-        <img id="demo-frame" width="512" height="256" src="assets/qual/qual_ButtonUnmask_ep005_step100.png" alt="Three covered cubes as the gripper presses the button.">
+        <div class="cue-frame"><img id="demo-frame" width="512" height="256" src="assets/qual/qual_ButtonUnmask_ep005_step100.png" alt="Three covered cubes as the gripper presses the button."></div>
         <figcaption id="demo-caption" aria-live="polite">Step 100 · The cubes are hidden. Select Earlier to see them.</figcaption>
       </figure>
     </div>
 </div>
-    <div class="clue-detail" id="clue-detail" aria-live="polite" aria-atomic="true">
-      <b>Past observations · +4.3 points</b>
-      <p>The memory identifies the container. The VLA still has to locate it and plan a grasp. Giving the VLA the 3D offset to the grasp point instead raises the gain from 4.3 to 65.3 points.</p>
+    <div class="clue-detail" id="clue-detail" data-level="L3" aria-live="polite" aria-atomic="true">
+      <span class="level">L3 Memory</span> <b>Past observations · +4.3 points</b>
+      <div class="example-at" hidden></div>
+      <div class="example">“The red cube is hidden under the left container.”</div>
+      <p>Memory tells the robot which cover to lift. It still has to plan the reach. A 3D offset (+65.3 points) also tells the gripper how far to move.</p>
     </div>
   </div>
   <div class="lab-summary"><p><strong>Which memory helps depends on the decision.</strong> On ButtonUnmask, past actions add just 0.3 points. On PickXtimes, they tell the robot how many picks it has completed and add 22.7 points.</p>
-<p><em>The frames show one rollout. The examples paraphrase each field. Gains are percentage points over instruction alone for separately trained policies using ground-truth text, averaged across six VLA families with 50 episodes per family and condition.</em></p>
+<p><em>The frames show one recorded rollout. The examples simplify the text. Highlights are visual guides for readers. Gains are percentage points over instruction alone for separately trained policies using ground-truth text, averaged across six VLA families with 50 episodes per family and condition.</em></p>
 </div>
 </div>
   <figure class="video" id="video"><video controls playsinline preload="metadata" poster="assets/video/poster.jpg" aria-label="One-minute overview of the study: setting, pipeline and findings"><source src="assets/video/context-for-vla.mp4" type="video/mp4"></video><figcaption>The study in one minute: the setting, the pipeline and the four findings. No sound.</figcaption></figure>
@@ -692,6 +732,8 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
       copy.querySelectorAll('img').forEach(image => image.loading = 'eager');
       if (copy.tagName === 'IMG') copy.loading = 'eager';
       stage.replaceChildren(copy);
+      const guide = source.closest('.cue-frame')?.querySelector('.cue-guide');
+      if (guide) stage.append(guide.cloneNode(true));
     }
     const item = stage.firstElementChild;
     if (item.tagName === 'IMG') return; // object-fit handles the original raster.
@@ -749,16 +791,79 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
   new MutationObserver(wireFrames).observe(frames, {childList:true});
 })();
 
-// Compare separately trained context conditions, independent of the recorded frame.
+// The example describes the decision. The three frames trace the same rollout.
 (() => {
-  const fields = document.querySelectorAll('.context-lab .clue');
-  const detail = document.getElementById('clue-detail');
+  const lab = document.querySelector('.context-lab');
+  const fields = lab.querySelectorAll('.clue');
+  const detail = lab.querySelector('.clue-detail');
+  const tabs = [...lab.querySelectorAll('.lab-media button[aria-pressed]')];
+  const frame = lab.querySelector('.cue-frame, .frames');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 512 256');
+  svg.setAttribute('class', 'cue-guide');
+  svg.setAttribute('aria-hidden', 'true');
+  frame.append(svg);
+
+  // Coordinates in the original front camera. Rings are editorial guides only.
+  const button = [120,64,13];
+  const cube = [102,99,11];
+  const cover = [101,97,17];
+  const lifted = [100,92,17];
+  const covers = [cover,[154,94,16],[128,138,17]];
+  const gripper = [119,42,25];
+  const guide = {
+    appearance: [['Cubes still visible'], ['Three white covers',...covers], ['White covers',lifted,...covers.slice(1)]],
+    state: [['Button',button], ['Gripper over button',gripper,button], ['Gripper holds a cover',lifted]],
+    properties: [['Pressable button',button], ['Pressable button',button], ['Button behind gripper']],
+    actions: [['Before the press',button], ['Button pressed',button], ['Press complete']],
+    observations: [['Red cube',cube], ['Red cube hidden here',cover], ['Red cube revealed',[101,105,10]]],
+    next: [['Press the button',button], ['Which cover?',...covers], ['Cover lifted',lifted]],
+    remaining: [['Lift a cover later'], ['No step after this'], ['No steps left']],
+    motion: [['Approach button',button], ['Lift the gripper',gripper], ['Cover lifted',lifted]],
+    offset: [['First target',button], ['Grasp target',cover], ['Target reached',lifted]]
+  };
+  function draw() {
+    const field = lab.querySelector('.clue[aria-pressed=true]');
+    const step = tabs.findIndex(t => t.getAttribute('aria-pressed') === 'true');
+    const [label,...spots] = guide[field.dataset.key][step];
+    const when = detail.querySelector('.example-at');
+    const earlier = field.dataset.key === 'remaining';
+    when.hidden = step === 1 && !earlier;
+    when.textContent = earlier ? 'Example before the button press' : 'Example for the current view (step 100)';
+    svg.replaceChildren();
+    svg.dataset.level = field.dataset.level;
+    function shape(tag, attrs) {
+      const el = document.createElementNS(svg.namespaceURI, tag);
+      for (const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+      svg.append(el);
+      return el;
+    }
+    for (const [cx,cy,r] of spots) {
+      shape('circle',{cx,cy,r,fill:'none',stroke:'#172030','stroke-width':4.5});
+      shape('circle',{cx,cy,r,fill:'none',stroke:'var(--ring)','stroke-width':2.5});
+    }
+    const w = 20 + 8.1 * label.length;
+    shape('rect',{x:128-w/2,y:204,width:w,height:30,rx:8,fill:'#141b26','fill-opacity':0.94});
+    shape('text',{x:128,y:224,'text-anchor':'middle',fill:'white','font-size':15,'font-weight':600,'font-family':'Arial, sans-serif'}).textContent = label;
+  }
   fields.forEach(field => field.addEventListener('click', () => {
     fields.forEach(item => item.setAttribute('aria-pressed', String(field === item)));
+    detail.dataset.level = field.dataset.level;
+    detail.querySelector('.level').textContent = field.querySelector('.level').textContent;
     detail.querySelector('b').textContent =
       field.querySelector('b').textContent + ' · ' + field.querySelector('strong').textContent + ' points';
+    detail.querySelector('.example').textContent = '“' + field.dataset.example + '”';
     detail.querySelector('p').textContent = field.dataset.reason;
+    draw();
+    // On a phone the example can be out of sight above the last few rows.
+    const media = lab.querySelector('.lab-media');
+    if (matchMedia('(max-width:800px)').matches && media.getBoundingClientRect().top < 0) {
+      const target = innerHeight < media.offsetHeight + detail.offsetHeight + 90 ? detail : media;
+      target.scrollIntoView({block:'start', behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth'});
+    }
   }));
+  tabs.forEach(tab => tab.addEventListener('click', draw));
+  draw();
 })();
 </script>
 </body>
