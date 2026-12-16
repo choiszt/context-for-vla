@@ -3,14 +3,9 @@
 <h3 align="center">An Empirical Study of Context Conditioning in Vision-Language-Action Models</h3>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.23105"><img src="https://img.shields.io/badge/arXiv_2612.23105-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.23105"></a>
-  <a href="https://arxiv.org/pdf/2612.23105"><img src="https://img.shields.io/badge/Paper_PDF-A33C32?style=for-the-badge" alt="Paper PDF"></a>
+  <a href="https://arxiv.org/abs/2612.23105"><img src="https://img.shields.io/badge/arXiv-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://choiszt.github.io/context-for-vla/"><img src="https://img.shields.io/badge/Project_Page-1D5FD0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="https://wandb.ai/choiszt/context-for-vla-paper"><img src="https://img.shields.io/badge/W%26B-252830?style=for-the-badge&logo=weightsandbiases&logoColor=FFBE00" alt="W&amp;B"></a>
-</p>
-
-<p align="center">
-  🤗 <a href="https://huggingface.co/collections/Choiszt/context-for-vla-6b2260a3ec144a02458752b7">HF Collection</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B">Planner 9B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B">Planner 27B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Annotations">Annotations</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Planner-SFT">Planner SFT</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">Training curves &amp; results</a>
 </p>
 
 <p align="center">
