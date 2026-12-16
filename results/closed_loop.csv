@@ -1,0 +1,13 @@
+panel,system,episodes,pi05_pct,pi05_gain_pts,gr00t_pct,gr00t_gain_pts
+"(a) RoboMME, full context",Instruction only (9B batch),350,17.1,,9.7,
+"(a) RoboMME, full context","+ Qwen3.5-9B, trained on ground truth",350,15.4,-1.7,1.4,-8.3
+"(a) RoboMME, full context","+ Qwen3.5-9B, trained on its text",350,52.0,34.9,25.1,15.4
+"(a) RoboMME, full context",Instruction only (joint batch),350,15.7,,8.6,
+"(a) RoboMME, full context","+ Qwen3.5-27B, trained on its text",350,50.0,34.3,29.4,20.9
+"(b) RoboMME, next step only",Instruction-only policy,350,16.3,,8.3,
+"(b) RoboMME, next step only",+ Qwen3.5-9B,350,32.9,16.6,28.9,20.6
+"(b) RoboMME, next step only",+ Qwen3.5-27B,350,25.4,9.1,24.9,16.6
+"(b) RoboMME, next step only",+ ground-truth next step,350,45.7,29.4,46.9,38.6
+"(c) LIBERO-Plus, status in code format",Instruction-only policy,78,83.3,,70.5,
+"(c) LIBERO-Plus, status in code format",+ Qwen3.5-9B,78,98.7,15.4,82.1,11.6
+"(c) LIBERO-Plus, status in code format",+ Qwen3.5-27B,78,100.0,16.7,91.0,20.5

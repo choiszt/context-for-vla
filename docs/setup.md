@@ -1,14 +1,38 @@
 # Reading and running the code
 
-This is the research code as it was run for the paper, not a packaged library. [code-map.md](code-map.md) walks
-through the pipeline from simulator state to text to policy; this page says how the tree is laid out, what is left
-out, and which upstream code it expects.
+For a local check, run `python3 results/main_table.py` from the repository root. The script reads
+the bundled CSV with the Python standard library. It needs no model weights or simulator.
+
+For training and evaluation, [code-map.md](code-map.md) connects each part of the method to the source.
+These are selected research scripts. The full training and evaluation infrastructure is not included.
+
+## Render a RoboMME prompt
+
+Run this in the repository root with Python 3.9 or later. It combines the progress and memory fields
+from the same example, calls the original [prompt renderer](../scripts/w1/robomme_context.py) and
+checks its output against the stored default memory prompt. It starts from the recorded fields,
+so it does not need a simulator.
+
+```python
+import json
+from pathlib import Path
+from scripts.w1.robomme_context import render_prompt
+
+data = json.loads(Path("results/context_examples.json").read_text(encoding="utf-8"))
+example = data["benchmarks"]["RoboMME"]
+progress = example["rows"]["Past actions"]["context"].removeprefix("progress: ")
+memory = example["rows"]["Past observations"]["context"].removeprefix("memory: ")
+prompt = render_prompt("I+PM", example["instruction"], progress, memory)
+reference = next(x for x in data["formats"] if x["format"] == "Memory text, default")
+assert prompt == example["instruction"] + "\n" + reference["context"]
+print(prompt)
+```
 
 ## Paths
 
-Nothing is hard-wired to our machines. The project root is read from the environment variable `CVLA_ROOT`
-(`datasets/`, `runs/`, `weights/`, `envs/`, `cache/` and `third_party/` sit next to `scripts/`). Each Python module
-that needs it defines `CVLA_ROOT = os.environ.get('CVLA_ROOT', '/path/to/context-for-vla')`. Simulator and model
+Set the project root from the repository directory with `export CVLA_ROOT="$PWD"`.
+Place `datasets/`, `runs/`, `weights/`, `envs/`, `cache/` and `third_party/` next to `scripts/`.
+Simulator and model
 runtimes default to directories under `/tmp/context-vla-*`.
 
 ## Folders
@@ -31,18 +55,22 @@ the experiment round that introduced them (`w1`, `w8`, `s1j`, ...).
 | `scripts/info_probe/`, `scripts/info_metric/` | Information read-outs: input-side information of a text, feature-side and layer-wise probes. |
 | `scripts/part2/` | The planner: observation-only harness, the VLM that writes the context (schema, fine-tuning data format, generation, scoring), closed-loop runners. |
 
-The code part is 554 files.
+The `scripts/` directory contains 554 research files.
 
 ## Not included
 
 - Job submission, scheduling, per-job launch wrappers, evaluation bundles, the evaluation serving layer and
   monitoring are specific to our compute platform and are left out, together with scripts whose comments are still
   working notes. Comments in the remaining files still mention those scripts and our run-directory layout
-  (`run.json`, attempts, shards). As a result, about 81 of the 544 Python files import a module that is not here (5 of the 129 files listed in the code map among them).
+  (`run.json`, attempts, shards). A static scan found references to omitted local modules in 81 of 544 Python files in `scripts/`. Some references are in optional code paths. Among the 129 entries in the code map, the following 5 have such references.
+  - [`scripts/liberomem/lmem_eval_runner.py`](../scripts/liberomem/lmem_eval_runner.py)
+  - [`scripts/part2/harness_server.py`](../scripts/part2/harness_server.py)
+  - [`scripts/part2/run_p2_robocasa.py`](../scripts/part2/run_p2_robocasa.py)
+  - [`scripts/part2/vlm_frames.py`](../scripts/part2/vlm_frames.py)
+  - [`scripts/part2/vlm_sft_data.py`](../scripts/part2/vlm_sft_data.py)
 - Datasets, checkpoints, run directories and logs. The texts are regenerated from the benchmarks' demonstrations by
   the generators above.
-- The planner's fine-tuning scripts, which will come with the planner models, and the scripts behind the paper's
-  figures, which will follow.
+- Planner fine-tuning scripts and plotting scripts for the paper figures.
 
 ## Upstream code
 

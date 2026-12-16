@@ -3,11 +3,10 @@
 <h3 align="center">An Empirical Study of Context Conditioning in Vision-Language-Action Models</h3>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Paper-soon-8B949E?style=for-the-badge&logo=arxiv&logoColor=white" alt="Paper (coming soon)">
-  <a href="https://choiszt.github.io/context-for-vla"><img src="https://img.shields.io/badge/Project_Page-1D5FD0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
-  <a href="https://github.com/choiszt/context-for-vla/blob/project-page/assets/video/context-for-vla.mp4"><img src="https://img.shields.io/badge/Video-B8452F?style=for-the-badge" alt="Video"></a>
-  <img src="https://img.shields.io/badge/Training_Logs-soon-8B949E?style=for-the-badge&logo=weightsandbiases&logoColor=white" alt="Training Logs (coming soon)">
-  <img src="https://img.shields.io/badge/Planner_Models-soon-8B949E?style=for-the-badge&logo=huggingface&logoColor=white" alt="Planner Models (coming soon)">
+  <a href="https://arxiv.org/abs/2612.23105"><img src="https://img.shields.io/badge/arXiv_2612.23105-B31B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv 2612.23105"></a>
+  <a href="https://arxiv.org/pdf/2612.23105"><img src="https://img.shields.io/badge/Paper_PDF-A33C32?style=for-the-badge" alt="Paper PDF"></a>
+  <a href="https://choiszt.github.io/context-for-vla/"><img src="https://img.shields.io/badge/Project_Page-1D5FD0?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
+  <a href="https://wandb.ai/choiszt/context-for-vla-paper"><img src="https://img.shields.io/badge/W%26B-252830?style=for-the-badge&logo=weightsandbiases&logoColor=FFBE00" alt="W&amp;B"></a>
 </p>
 
 <p align="center">
@@ -16,15 +15,28 @@
   <sub>✉ Corresponding author</sub>
 </p>
 
-<p align="center">Tell the action model only what it cannot see or infer on its own, keep the text concise,<br>and train the policy on the planner's own text.</p>
+<p align="center">Tell the action model only what it cannot see or infer on its own, keep it concise,<br>and align training with the deployed planner’s distribution.</p>
 
-<p align="center"><a href="https://github.com/choiszt/context-for-vla/blob/project-page/assets/video/context-for-vla.mp4"><img src="assets/video_poster.jpg" width="100%" alt="One-minute overview video: the setting, the pipeline and the four findings. Click to play."></a></p>
+<p align="center"><img src="assets/overview.gif" width="100%" alt="Animated overview. The question: what should a planner tell an action model, among four levels of context (perception, knowledge, memory, prediction)? Finding 1: Visible details fail; only unobserved information helps. Text that restates the visible scene adds at most 3.8 points; hidden history adds up to 57.0 and next-action prediction up to 54.3. Finding 2: VLAs encode useless text anyway. Zero-gain perception text still reaches the action head, raw memory mostly does not, and explicit action guidance does. Finding 3: Redundant context is not free. Rewrites four times longer change success by −8.4 to +1 points, and 64 of 66 cross-format cells fall below their training format. Finding 4: Training on planner outputs helps with full context. With a Qwen3.5-9B providing full context on seven RoboMME tasks, a policy trained on the planner's own text reaches 52.0% (π0.5) and 25.1% (GR00T), against 17.1% and 9.7% for the instruction-only policy."></p>
+
+## Quick start
+
+From the repository root, display the main results with Python 3.8 or later.
+
+```sh
+python3 results/main_table.py
+python3 results/main_table.py --benchmark RoboMME
+```
+
+This reads the published numbers and checks that each expected entry appears once. It needs no GPU, simulator or additional packages. [Render a RoboMME prompt](docs/setup.md#render-a-robomme-prompt) with the original generator, or explore the [research pipeline](docs/code-map.md) and [dependencies](docs/setup.md). The release includes selected research scripts and omits some local helpers and launch infrastructure.
 
 ## 💡 The question
 
-In an agentic robotic system, a VLM planner observes the scene and calls a vision-language-action model (VLA) as its actor. Beyond the task instruction, the planner can pass down **context**: what it perceives, what it knows about the objects, what happened earlier, and what to do next. Which of these improves execution, how should the text be written, and how should the policy be trained on it?
+In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. **What should the VLM tell the VLA?**
 
-We answer with a controlled study. Rule-based generators write each kind of context for every frame from simulator state, stating only what has been observed so far. One policy is post-trained per kind of context from each family's robot-pretrained base, in up to six VLA families (π<sub>0.5</sub>, GR00T N1.6, Hy-VLA, X-VLA, OpenVLA-OFT, NEO-VLA) on LIBERO, RoboMME, RoboCasa365 and LIBERO-Mem. Probes measure how much of the text's action information reaches the action head, and a fine-tuned VLM planner finally replaces the generators in the closed loop.
+Consider a robot that must lift the container hiding a red cube. A description of the three visible containers leaves the choice unresolved. A planner that remembers the cube’s location can tell the robot which container to lift. [Try the example](https://choiszt.github.io/context-for-vla/#question).
+
+We vary the content and format of the text across six VLA families (π<sub>0.5</sub>, GR00T N1.6, Hy-VLA, X-VLA, OpenVLA-OFT and NEO-VLA). The main study uses LIBERO, RoboMME and RoboCasa365, with LIBERO-Mem as an additional test of hidden history. We compare policies within each family, probe how much action information reaches the action head, and test fine-tuned VLM planners in closed loop.
 
 <p align="center"><img src="assets/teaser.png" width="100%" alt="A VLM planner observes the scene and calls a VLA as the actor. Beyond the instruction it can pass down four levels of context: perception, knowledge, memory and prediction."></p>
 
@@ -42,7 +54,7 @@ We answer with a controlled study. Rule-based generators write each kind of cont
 |  | Motion Direction | `move above it` |
 |  | Displacement | `7 cm left and 12 cm down` |
 
-Each text can also be written differently with the content fixed: by **precision** (targets by name, ordinal, quadrant or coordinates), **length** (rewrites two and four times longer, or padding with task-unrelated text) and **structure** (natural language, JSON, code). [docs/examples.md](docs/examples.md) shows the full text of every kind on each benchmark.
+We vary **precision**, **length** and **structure** one factor at a time. Precision varies how specifically a target is identified, whereas length and structure express the same facts differently. [See example prompts and token counts](docs/examples.md).
 
 ## 🔑 Findings
 
@@ -58,17 +70,23 @@ Each text can also be written differently with the content fixed: by **precision
 
 > **Rule 3.** Write short, plain text and drop zero-gain fields; redundant context is a net liability.
 
-**4. VLAs must be trained on planner outputs.** Real VLM planners grow more error-prone as outputs become finer and include more fields, causing ground-truth-trained VLAs to fall below instruction-only baselines. Training the VLA on the planner's own sequential outputs flips this into large closed-loop gains across both 9B and 27B scales (up to +34.9 points).
+**4. Training on planner outputs helps with full context.** In our main comparison on seven RoboMME tasks, training on full outputs from 9B and 27B planners improves success by 15.4 to 34.9 points over instruction only. With just the current subgoal, policies trained on ground-truth subgoals already benefit from either planner.
 
-> **Rule 4.** Train the policy on the planner's own text, not on ground truth.
+> **Rule 4.** Match VLA training to the context the planner provides.
 
 ## 📊 Results
 
-### Which context helps
+### More information raises success, longer text does not
+
+On RoboMME, increasing the share of *L3 Memory* information from 0% to 100% at a fixed length of roughly 74 tokens raises success and lowers training loss. Holding content fixed, 2× and 4× meaning-preserving rewrites yield no consistent gain across all four benchmarks (−8.4 to +1 point at 4×). [Compare the two controls](https://choiszt.github.io/context-for-vla/#f1-length).
+
+### Which context helps?
+
+On LIBERO-Mem, both π<sub>0.5</sub> and GR00T gain more from past actions on put-back tasks and more from past observations on swap and rotation tasks. Among single-field contexts, <em>L4 - Displacement</em> has the broadest reach: on RoboMME's eight occlusion and video target-selection tasks, six-family mean success reaches 80.9% with <em>L4 - Displacement</em> versus only 22.2% with <em>L3 - Past Observations</em>. The same property defines its boundary: a single 3D offset cannot represent multi-waypoint routing (<code>PatternLock</code>, <code>RouteStick</code>), where symbolic <em>L4 - Next Step</em> dominates, or multi-stage contact (<code>InsertPeg</code>), which requires combined memory and prediction.
 
 <p align="center"><img src="assets/main_results.png" width="100%" alt="Main results: for each benchmark and model family, the success of the instruction-only policy and the gain in points of a policy post-trained with one kind of context. L1 Perception and L2 Knowledge stay near zero on all three benchmarks; L3 Memory and L4 Prediction add up to 54.3 points on RoboMME and up to 19.1 on RoboCasa365. The numbers follow as text below."></p>
 
-**Instr.**: success (%) of the instruction-only policy. Every other number is the change in success, in points, of a policy post-trained and evaluated with that one kind of context, against the instruction-only policy of the same family. Shading marks changes of 1–2×, 2–5× and ≥5× the benchmark's largest seed standard deviation (green: gain, red: loss).
+**Instr.** reports baseline success (%). Each other entry gives the change in percentage points for one context sub-type relative to the instruction-only policy of the same family. Shading marks changes of 1–2×, 2–5× and ≥5× the reference for training variability. We use the largest observed standard deviation of paired gains across seeds as a reference for training variability (2.6 points on LIBERO, 2.9 on RoboMME). For RoboCasa365 the 3.8-point reference comes from a separate 16-task evaluation. We look for effects that exceed this reference in multiple families.
 
 <details>
 <summary>The same numbers as text</summary>
@@ -98,26 +116,35 @@ Each text can also be written differently with the content fixed: by **precision
 </tbody>
 </table>
 
-Bold: at least twice the benchmark's largest seed standard deviation.
+Bold values mark changes of at least twice the reference for training variability.
 
 </details>
 
-Each policy is trained once and evaluated on 800 episodes on LIBERO and RoboMME and 640 on RoboCasa365. LIBERO is fully observable, RoboMME hides past events, and RoboCasa365 has 32 composite kitchen tasks.
+Unless specified, we use one training seed and evaluate 800 episodes on LIBERO and RoboMME, 200 on LIBERO-Mem and 640 on RoboCasa365. LIBERO-Mem is an additional test of hidden history and is reported separately from the main table.
 
-**The text has to be trained in.** Giving the same texts to an instruction-only policy at test time raises success by at most 3.1 points, and *L4 Displacement* lowers five of six families on LIBERO by up to 10.9 points.
+**Adding context at test time vs. during training.** When instruction-only policies receive extra context at test time, success rises by at most 3.1 points across all families and texts, and <em>L4 - Displacement</em> on LIBERO lowers success in five of six families by up to 10.9 points. Post-training with the same texts adds up to +57.0 points.
 
 <p align="center"><img src="assets/testtime_vs_trained.png" width="100%" alt="Six panels: success gain over the instruction-only baseline when the context is added at test time (hollow markers, near zero or negative) and when it is trained in (filled markers, up to 57 points)."></p>
 
+### How well does text-level information predict gains?
+
+The text-level readout estimates how much context improves motion prediction beyond the task, instruction and robot state. It does not see camera images. Before policy training, we can measure <i>I(C)</i> from text. Its rank correlation with success gain is 0.76 across 146 RoboMME policies and 0.53 on RoboCasa365. Excluding prediction content reduces the RoboMME correlation to 0.28 and reverses its sign on RoboCasa365.
+
 ### Closing the loop with a VLM planner
+
+**Full context on seven RoboMME tasks.** Each row covers 350 episodes. Each Δ gives the change in percentage points from the instruction-only baseline in the same evaluation batch.
 
 | System | π<sub>0.5</sub> | Δ | GR00T | Δ |
 |---|:---:|:---:|:---:|:---:|
-| Instruction-only policy | 17.1 |  | 9.7 |  |
+| Instruction only (9B batch) | 17.1 |  | 9.7 |  |
 | + Qwen3.5-9B, trained on ground truth | 15.4 | −1.7 | 1.4 | −8.3 |
 | + Qwen3.5-9B, trained on its text | 52.0 | +34.9 | 25.1 | +15.4 |
+| Instruction only (joint batch) | 15.7 |  | 8.6 |  |
 | + Qwen3.5-27B, trained on its text | 50.0 | +34.3 | 29.4 | +20.9 |
 
-Seven RoboMME tasks, 350 paired episodes per row; Δ is the change over the instruction-only policy of the same batch. A policy trained on ground-truth text falls below the instruction-only policy once a real planner writes the text; training it on the planner's own text turns the loss into gains of +15.4 to +34.9 points.
+Compare the 9B rows with the 9B baseline and the 27B row with the joint-batch baseline. Training on the deployed planner’s outputs raises success by 15.4 to 34.9 points over instruction only. On RoboCasa365, training on planner output closes most of a roughly 28-point deficit but gives no clear gain over instruction only.
+
+**Current subgoal only.** When the policy receives only the current subgoal and instruction, training on ground-truth subgoals already yields gains with either planner. Moving from 9B to 27B lowers success by 4.0 to 7.5 points in this setting. [View all closed-loop results](results/closed_loop.csv).
 
 <details>
 <summary>More closed-loop settings: the next step only on RoboMME, and LIBERO-Plus</summary>
@@ -131,7 +158,7 @@ Seven RoboMME tasks, 350 paired episodes per row; Δ is the change over the inst
 | + Qwen3.5-27B | 25.4 | +9.1 | 24.9 | +16.6 |
 | + ground-truth next step | 45.7 | +29.4 | 46.9 | +38.6 |
 
-**LIBERO-Plus, status text**
+**LIBERO-Plus, status in code format**
 
 | System | π<sub>0.5</sub> | Δ | GR00T | Δ |
 |---|:---:|:---:|:---:|:---:|
@@ -139,41 +166,43 @@ Seven RoboMME tasks, 350 paired episodes per row; Δ is the change over the inst
 | + Qwen3.5-9B | 98.7 | +15.4 | 82.1 | +11.6 |
 | + Qwen3.5-27B | 100.0 | +16.7 | 91.0 | +20.5 |
 
-350 paired episodes per row on RoboMME; 78 instruction-rephrasing cases on LIBERO-Plus. These rows use policies trained on ground-truth text.
+These policies train on ground-truth text. Each row covers 350 episodes on seven RoboMME tasks or 78 LIBERO-Plus rephrasings with code. On LIBERO-Plus, 27B matches or exceeds 9B with code, where structured predicates replace the rephrased instruction.
 
 </details>
 
-## 📦 Results, logs and models
+## 📦 Research materials
 
-- **Reported policies**: [results/policies.csv](results/policies.csv) has one row for each of the 453 policies reported in the paper: benchmark, model family, context, prompt tokens, success rate, and gain over the instruction-only policy.
-- **Context examples**: [docs/examples.md](docs/examples.md) and [results/context_examples.json](results/context_examples.json) hold the exact text of every kind of context, with token counts and the format variants.
-- **Training logs**: the loss curves of the same policies will be opened as a Weights & Biases project.
-- **Planner models**: the fine-tuned Qwen3.5 planners will be released on Hugging Face.
+- [Policy results](results/policies.csv) cover 453 policies. The [data guide](results/README.md) explains the evaluation batches and the gain columns.
+- [Planner results](results/closed_loop.csv) give the full-context, next-step and LIBERO-Plus comparisons.
+- [Context examples](docs/examples.md) include prompt lengths and format variants, also available as [JSON](results/context_examples.json).
+- [Interactive training curves](https://choiszt.github.io/context-for-vla/#logs) show loss by benchmark, model family and context. [W&B](https://wandb.ai/choiszt/context-for-vla-paper) has the recorded training metrics for all 453 policies. Loss definitions differ across model families.
 
 ## 🧭 Pointers
 
 | Where | What is there |
 |---|---|
 | [`docs/code-map.md`](docs/code-map.md) | **Start here.** The pipeline from simulator state to text to policy, with the file behind each step. |
-| [`docs/examples.md`](docs/examples.md) | Every kind of context on each benchmark: full text, token count, format variants. |
+| [`docs/examples.md`](docs/examples.md) | Example prompts, token counts and format variants by benchmark. |
 | [`docs/naming.md`](docs/naming.md) | How the code names a condition (`C[content]_F[format]_ENV_DATA_MODEL`) and how that maps to the paper's levels. |
-| [`results/`](results/README.md) | The reported policies, one row each, and the context examples as data. |
+| [`results/`](results/README.md) | Policy records, closed-loop comparisons and context examples. |
 | [`scripts/`](docs/setup.md#folders) | Context generators and the observability audit, the text path into each of the six model families, closed-loop runners, information probes, and the planner in the loop. |
 | [`docs/setup.md`](docs/setup.md) | What is and is not included, paths, upstream commits and pre-trained weights. |
-
-This is the research code as it was run for the paper, not a packaged library.
 
 **Questions:** please open a [GitHub issue](https://github.com/choiszt/context-for-vla/issues).
 
 ## 📝 Citation
 
 ```bibtex
-@article{liu2026planner,
-  title   = {What Should a Planner Tell an Action Model? An Empirical Study of
-             Context Conditioning in Vision-Language-Action Models},
-  author  = {Liu, Shuai and Gu, Jiawei and Siyao, Li and Kong, Lingdong and
-             Yang, Jingkang and Liu, Ziwei},
-  year    = {2026}
+@misc{liu2026plannertellactionmodel,
+  title         = {What Should a Planner Tell an Action Model? An Empirical Study of
+                   Context Conditioning in Vision-Language-Action Models},
+  author        = {Shuai Liu and Jiawei Gu and Li Siyao and Lingdong Kong and
+                   Jingkang Yang and Ziwei Liu},
+  year          = {2026},
+  eprint        = {2612.23105},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.23105}
 }
 ```
 
