@@ -46,15 +46,17 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
 .zoom-control, .viewer-close {
   display: grid; place-items: center; padding: 0; border-radius: 8px; cursor: pointer;
 }
+figure.zoomable { position: relative; }
 .zoom-control {
-  flex: none; width: 34px; height: 34px; margin: 0 0 7px auto;
-  background: var(--surface); color: var(--text-2); border: 1px solid var(--line-strong);
+  position: absolute; z-index: 1; top: 7px; right: 7px;
+  width: 31px; height: 31px; margin: 0;
+  background: rgb(255 255 255 / 93%); color: var(--text-2);
+  border: 1px solid rgb(20 20 19 / 15%); box-shadow: 0 1px 4px rgb(0 0 0 / 10%);
 }
-.zoom-control:hover, .zoom-control:focus-visible { color: var(--accent); border-color: var(--accent); }
-.replay-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-.replay-tools .seg, .replay-tools .zoom-control { margin: 0; }
-.replay-tools .seg { min-width: 0; }
-.frames .zoom-control { width: 30px; height: 30px; }
+.zoom-control svg { width: 16px; height: 16px; }
+.zoom-control:hover, .zoom-control:focus-visible { background: white; color: var(--accent); border-color: var(--accent); }
+.frames .zoom-control { width: 24px; height: 24px; top: 4px; right: 4px; border-radius: 6px; }
+.frames .zoom-control svg { width: 14px; height: 14px; }
 .viewing-figure, .viewing-figure body { overflow: hidden; overscroll-behavior: none; }
 #figure-viewer {
   position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
@@ -79,10 +81,80 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
 @media (max-width: 760px) {
   figure.wide .cv-viewport.has-panels { display: none; }
   figure.wide .cv-viewport.has-panels + .cv-panel-stack { display: grid; gap: 17px; }
-  .zoom-control { width: 36px; height: 36px; }
+  .zoom-control { top: 5px; right: 5px; width: 28px; height: 28px; }
 }
 @media (max-width: 375px) {
-  .experiment .replay-tools .seg button { font-size: 12px; padding-inline: 5px; }
+  .experiment .replay .seg button { font-size: 12px; padding-inline: 5px; }
+}
+/* The information comparison and replay have independent controls. */
+.context-lab {
+  --lab-blue:var(--accent,#1d5fd0); --lab-muted:var(--muted,#64635d);
+  --lab-tint:var(--accent-soft,#edf2fb); --lab-txt:var(--text-2,#3d3d3a);
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);
+  column-gap:clamp(26px,4vw,52px); row-gap:20px;
+  border-top:1px solid var(--line); padding:28px 0 30px;
+  font-size:16px; line-height:1.48; color:var(--lab-txt);
+}
+.context-lab p { margin:0 }
+.context-lab .lab-label { font-size:12px; font-weight:700; letter-spacing:.09em; color:var(--lab-blue); text-transform:uppercase; margin-bottom:8px }
+.context-lab h2 { font:600 clamp(25px,2.75vw,32px)/1.14 var(--serif); color:var(--ink); letter-spacing:-.02em; margin:0 0 10px; padding:0; text-wrap:balance }
+.lab-subhead,.clue { display:flex; justify-content:space-between; align-items:center; gap:12px }
+.lab-subhead { margin:19px 0 6px; padding:0 12px; color:var(--lab-muted); font-size:13px; font-weight:580 }
+.clues { display:grid; gap:4px }
+.clue { width:100%; font:inherit; color:inherit; text-align:left; padding:7px 11px;
+  border:1px solid var(--line); background:var(--surface); border-radius:8px; cursor:pointer }
+.clue b, .clue span span { display:block }
+.clue b { color:var(--ink); font-size:14px; line-height:1.35; font-weight:630 }
+.clue span span { margin-top:1px; font-size:13.5px; line-height:1.38 }
+.clue strong { color:var(--ink); font-size:17px; font-weight:610; font-variant-numeric:tabular-nums }
+.clue[aria-pressed=true],.clue:hover { border-color:var(--lab-blue) }
+.clue[aria-pressed=true] { background:var(--lab-tint) }
+.clue[aria-pressed=true] :is(b,strong),.clue-detail b { color:var(--lab-blue) }
+.clue:focus-visible { outline:2px solid var(--lab-blue); outline-offset:1px }
+.lab-evidence { align-self:center }
+.lab-media figcaption { margin:8px 0 0; font-size:13.5px; min-height:0 }
+.clue-detail { padding-left:15px; border-left:3px solid var(--lab-blue); margin-top:18px; min-height:134px; font-size:15px }
+.clue-detail b { font-size:16px; font-weight:650 }
+.clue-detail p { margin-top:4px }
+.lab-summary { grid-column:1/-1; border-block:1px solid var(--line); padding:16px 0 }
+.lab-summary p+p { margin-top:7px; color:var(--lab-muted); font-size:13.5px }
+.lab-summary em { font-style:normal }
+@media(max-width:800px) {
+  .context-lab { grid-template-columns:minmax(0,1fr); row-gap:14px; padding-top:24px }
+  .lab-copy, .lab-evidence { display:contents }
+  .lab-media { grid-row:2 }
+  .lab-options { grid-row:3 }
+  .lab-subhead { margin-top:0 }
+  .clue-detail { margin:0; min-height:0 }
+  .clue { padding:6px 10px }
+  .clue span span { font-size:13px }
+  .lab-media figcaption { min-height:2.85em; margin-bottom:-5px }
+  .lab-media .seg { display:flex }
+  .lab-media .seg button { flex:auto; font-size:13px; padding:8px 5px }
+}
+/* Leave the chart labels visible below the control, including stacked phone panels. */
+figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
+@media(max-width:1080px) {
+  figure.zoomable .cv-viewport img:is([data-plot="radar"],[data-plot="testtime"]) { padding-top:39px }
+}
+@media(max-width:760px) {
+  figure.zoomable .cv-viewport img:is([data-plot="strips"],[data-plot="scaling"]) { padding-top:34px }
+  figure.zoomable .cv-panel-stack { padding-top:34px }
+  .zoomable .dose-title { padding-inline:24px; text-wrap:balance }
+}
+@media(max-width:375px) {
+  #overview figure.zoomable .cv-viewport img { padding-top:16px }
+}
+.context-lab .replay figure { margin:0 }
+.context-lab .replay .seg { display:flex; width:100%; margin-bottom:10px }
+.context-lab .replay .seg button { flex:auto; padding-inline:5px }
+.context-lab .replay figcaption { min-height:0 }
+.context-lab .clue { box-sizing:border-box }
+@media(max-width:800px) {
+  .context-lab .replay figcaption { min-height:2.85em }
+}
+@media(max-width:370px) {
+  .context-lab .replay .seg button { font-size:12px; padding-inline:2px }
 }
 </style>
 </head>
@@ -132,13 +204,37 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
 
 <main>
 <section class="wrap" id="overview">
-  <div class="experiment" aria-labelledby="question">
-    <div>
-      <p class="rq">RoboMME · ButtonUnmask</p>
-      <h2 id="question">Which container hides the red cube?</h2>
-      <p>The robot has pressed the button. It can see all three containers, but the cubes underneath are hidden.</p>
-      <p><strong>Tell the action model what it cannot see or infer.</strong> A planner can look back at the earlier view and tell the robot which container to lift.</p>
+  <div class="context-lab" aria-label="Compare context on RoboMME ButtonUnmask" role="group">
+  <div class="lab-copy">
+    <div class="lab-question">
+      <p class="lab-label">RoboMME · ButtonUnmask</p>
+      <h2 id="question">Is identifying the target enough?</h2>
+      <p>The robot must press a button, then lift the container hiding the red cube. What should the planner tell it?</p>
+
     </div>
+    <div class="lab-options">
+      <div class="lab-subhead"><span>Select a context field</span><span>Gain (pp)</span></div>
+      <div class="clues" role="group" aria-label="Context fields and success gains in percentage points">
+        <button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="The camera already shows the containers. Listing their positions still leaves three possible targets.">
+    <span><b>Scene and robot state</b><span>Three containers are on the table.</span></span><strong>+1.0</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="This memory tells the robot how far it has progressed. It gives no clue about which container hides the red cube.">
+    <span><b>Past actions</b><span>The robot pressed the button.</span></span><strong>+0.3</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="true" data-reason="The memory identifies the container. The VLA still has to locate it and plan a grasp. Giving the VLA the 3D offset to the grasp point instead raises the gain from 4.3 to 65.3 points.">
+    <span><b>Past observations</b><span>The left container covers the red cube.</span></span><strong>+4.3</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="This repeats the goal without identifying the container. On PatternLock, the next step tells the robot which move to make along a route and adds 60.3 points.">
+    <span><b>Next step</b><span>Lift the container hiding the red cube.</span></span><strong>+5.0</strong>
+  </button>
+<button type="button" class="clue" aria-controls="clue-detail" aria-pressed="false" data-reason="The planner has already selected and located the target. The offset tells the gripper how far to move in each direction. A real planner has to predict it accurately.">
+    <span><b>3D offset</b><span>The gripper’s 3D offset to the grasp point.</span></span><strong>+65.3</strong>
+  </button>
+      </div>
+    </div>
+  </div>
+  <div class="lab-evidence">
+    <div class="lab-media">
     <div class="replay">
       <div class="seg" role="group" aria-label="View a step in the episode">
         <button type="button" data-step="0" aria-pressed="false">Earlier</button>
@@ -150,7 +246,16 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
         <figcaption id="demo-caption" aria-live="polite">Step 100 · The cubes are hidden. Select Earlier to see them.</figcaption>
       </figure>
     </div>
+</div>
+    <div class="clue-detail" id="clue-detail" aria-live="polite" aria-atomic="true">
+      <b>Past observations · +4.3 points</b>
+      <p>The memory identifies the container. The VLA still has to locate it and plan a grasp. Giving the VLA the 3D offset to the grasp point instead raises the gain from 4.3 to 65.3 points.</p>
+    </div>
   </div>
+  <div class="lab-summary"><p><strong>Which memory helps depends on the decision.</strong> On ButtonUnmask, past actions add just 0.3 points. On PickXtimes, they tell the robot how many picks it has completed and add 22.7 points.</p>
+<p><em>The frames show one rollout. The examples paraphrase each field. Gains are percentage points over instruction alone for separately trained policies using ground-truth text, averaged across six VLA families with 50 episodes per family and condition.</em></p>
+</div>
+</div>
   <figure class="video" id="video"><video controls playsinline preload="metadata" poster="assets/video/poster.jpg" aria-label="One-minute overview of the study: setting, pipeline and findings"><source src="assets/video/context-for-vla.mp4" type="video/mp4"></video><figcaption>The study in one minute: the setting, the pipeline and the four findings. No sound.</figcaption></figure>
   <div class="abstract-head">
     <h2>Abstract</h2>
@@ -594,7 +699,7 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
     item.style.transform = 'scale(' + Math.min(1, stage.clientHeight / item.offsetHeight) + ')';
   }
 
-  function attach(figure, visual, media, toolbar) {
+  function attach(figure, visual, media) {
     const button = control.content.firstElementChild.cloneNode(true);
     const open = () => {
       if (viewer.open) return;
@@ -604,8 +709,8 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
       viewer.showModal();
       fit();
     };
-    if (toolbar) toolbar.append(button);
-    else figure.prepend(button);
+    figure.classList.add('zoomable');
+    figure.prepend(button);
     button.addEventListener('click', open);
     media.forEach(el => el.addEventListener('click', open));
   }
@@ -628,12 +733,7 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
   attach(sheet.closest('figure'), sheet, [sheet]);
 
   const demo = document.getElementById('demo-frame');
-  const toolbar = document.createElement('div');
-  toolbar.className = 'replay-tools';
-  const steps = document.querySelector('.replay .seg');
-  steps.before(toolbar);
-  toolbar.append(steps);
-  attach(demo.closest('figure'), demo, [demo], toolbar);
+  attach(demo.closest('figure'), demo, [demo]);
 
   // A case switch creates a new set of frames.
   const frames = document.getElementById('case-frames');
@@ -647,6 +747,18 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
   }
   wireFrames();
   new MutationObserver(wireFrames).observe(frames, {childList:true});
+})();
+
+// Compare separately trained context conditions, independent of the recorded frame.
+(() => {
+  const fields = document.querySelectorAll('.context-lab .clue');
+  const detail = document.getElementById('clue-detail');
+  fields.forEach(field => field.addEventListener('click', () => {
+    fields.forEach(item => item.setAttribute('aria-pressed', String(field === item)));
+    detail.querySelector('b').textContent =
+      field.querySelector('b').textContent + ' · ' + field.querySelector('strong').textContent + ' points';
+    detail.querySelector('p').textContent = field.dataset.reason;
+  }));
 })();
 </script>
 </body>
