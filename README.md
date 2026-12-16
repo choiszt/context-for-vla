@@ -19,8 +19,6 @@
   <sub>✉ Corresponding author</sub>
 </p>
 
-<p align="center">Tell the action model only what it cannot see or infer on its own, keep it concise,<br>and align training with the deployed planner’s distribution.</p>
-
 <p align="center"><img src="assets/overview.gif" width="100%" alt="Animated overview. The question: what should a planner tell an action model, among four levels of context (perception, knowledge, memory, prediction)? Finding 1: Visible details fail; only unobserved information helps. Text that restates the visible scene adds at most 3.8 points; hidden history adds up to 57.0 and next-action prediction up to 54.3. Finding 2: VLAs encode useless text anyway. Zero-gain perception text still reaches the action head, raw memory mostly does not, and explicit action guidance does. Finding 3: Redundant context is not free. Rewrites four times longer change success by −8.4 to +1 points, and 64 of 66 cross-format cells fall below their training format. Finding 4: Training on planner outputs helps with full context. With a Qwen3.5-9B providing full context on seven RoboMME tasks, a policy trained on the planner's own text reaches 52.0% (π0.5) and 25.1% (GR00T), against 17.1% and 9.7% for the instruction-only policy."></p>
 
 ## Quick start
