@@ -178,7 +178,7 @@ These policies train on ground-truth text. Each row covers 350 episodes on seven
 
 - [Policy results](results/policies.csv) cover 453 policies. The [data guide](results/README.md) explains the evaluation batches and the gain columns.
 - [Planner 9B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B) and [Planner 27B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B) are the fine-tuned Qwen3.5 checkpoints. Each model card includes the RoboMME prompts.
-- [Training curves and results](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results) include 711,914 logged steps. Join the curves to the policy table by `policy_id`.
+- [Training curves and results](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results) include 711,914 logged steps. Use `policy_id` to join the curves to the [policy table on Hugging Face](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results/blob/main/data/policies.csv).
 - [Planner results](results/closed_loop.csv) give the full-context, next-step and LIBERO-Plus comparisons.
 - [Context examples](docs/examples.md) include prompt lengths and format variants, also available as [JSON](results/context_examples.json).
 - [Interactive training curves](https://choiszt.github.io/context-for-vla/#logs) show loss by benchmark, model family and context. [W&B](https://wandb.ai/choiszt/context-for-vla-paper) has the recorded training metrics for all 453 policies. Loss definitions differ across model families.
