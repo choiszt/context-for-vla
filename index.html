@@ -5,21 +5,67 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Should a Planner Tell an Action Model?</title>
 <meta name="description" content="An empirical study of context conditioning in vision-language-action models: six VLA families, three benchmarks, four levels of context.">
+<link rel="canonical" href="https://choiszt.github.io/context-for-vla/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://choiszt.github.io/context-for-vla/">
+<meta property="og:title" content="What Should a Planner Tell an Action Model?">
+<meta property="og:description" content="What should a VLM tell a VLA? Explore context conditioning across six VLA families and three benchmarks, and closed-loop results with two VLM planners.">
+<meta property="og:image" content="https://choiszt.github.io/context-for-vla/assets/video/poster.jpg">
+<meta property="og:image:alt" content="Study design for testing what a planner should tell a VLA.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/style.css">
+<style>/* Both pages use the same paper panels. Show the matched comparisons together. */
+.dose-sheet{background:#fff;color:#151d27;border:1px solid var(--rule,#dce1e7);border-radius:9px;padding:20px 16px 14px}
+.dose-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.dose-title{font:600 18px/1.35 var(--f-display,system-ui);text-align:center;margin-bottom:9px}
+.dose-axis{font:500 13px/1.35 var(--f-display,system-ui);color:#4e5763;margin-left:5px}
+.plot-window{position:relative;overflow:hidden;width:100%}
+.plot-window img,figure.wide .plot-window img{position:absolute;max-width:none;display:block;height:auto;border:0;padding:0;border-radius:0}
+.dose-legend{display:flex;max-width:714px;margin:12px auto 0}
+.dose-legend>div:first-child{flex:519}
+.dose-legend>div:last-child{flex:588}
+.cv-panel-stack{display:none;background:#fff;padding:10px;border:1px solid #dce1e7;border-radius:8px}
+.cv-viewport{overflow:auto;max-width:100%;background:white;border-radius:8px}
+.cv-expand{display:block;font:600 13px/1.4 var(--f-display,system-ui);border:1px solid var(--rule,#cdd5df);
+  background:var(--surface,#fff);color:var(--ink,#172535);border-radius:6px;padding:6px 12px;margin:9px 0 0 auto;cursor:pointer}
+.cv-expand:focus-visible,.cv-expand:hover{outline:2px solid currentColor;outline-offset:2px}
+figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto}
+figure.wide .cv-viewport.zoomed img{cursor:zoom-out;max-width:none;width:1450px;min-width:128%}
+figure.wide .cv-viewport.zoomed{border:1px solid #a5b1be}
+.cv-full{margin:20px 0}
+.cv-full>summary{font:600 16px/1.5 var(--f-display,system-ui);cursor:pointer;padding:11px 0;color:var(--ink,#16273d)}
+.cv-full>summary:hover{text-decoration:underline}
+.cv-full>figure{margin-top:8px}
+@media(max-width:760px){
+  .dose-plots{grid-template-columns:1fr;gap:21px}
+  .dose-sheet{padding:16px 7px 10px}
+  .dose-title{font-size:16px}
+  .dose-legend{flex-direction:column;align-items:center;gap:4px;margin-top:10px}
+  .dose-legend>div:first-child{flex:none;width:84.7%}
+  .dose-legend>div:last-child{flex:none;width:96%}
+  figure.wide .cv-viewport.has-panels:not(.zoomed){display:none}
+  figure.wide .cv-viewport.has-panels:not(.zoomed)+.cv-panel-stack{display:grid;gap:17px}
+  .cv-legend{display:grid;gap:5px;width:94%;margin:0 auto}
+  .cv-expand{padding:9px 12px}
+  .cv-viewport.zoomed{max-height:560px}
+}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="Sections">
-  <a class="brand" href="#top">Context for VLA</a>
-  <div class="navlinks">
-    <a href="#takeaways">Take-aways</a>
+  <a class="brand" href="#top"><i aria-hidden="true"></i>Context for VLA</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="sections">Sections <span aria-hidden="true">☰</span></button>
+  <div class="navlinks" id="sections">
+    <a href="#video">Video</a>
+    <a href="#takeaways">Findings</a>
     <a href="#context">Context</a>
     <a href="#design">Study design</a>
-    <a href="#rq1">What helps</a>
+    <a href="#rq1">Results</a>
     <a href="#rq2">Inside the VLA</a>
-    <a href="#rq3">Format and reliance</a>
+    <a href="#rq3">Format</a>
     <a href="#loop">Closed loop</a>
     <a href="#cases">Case studies</a>
-    <a href="#logs">Training logs</a>
+    <a href="#logs">Training curves</a>
     <a href="#cite">Cite</a>
   </div>
 </nav>
@@ -29,16 +75,35 @@
   <p class="subtitle">An Empirical Study of Context Conditioning in Vision-Language-Action Models</p>
   <p class="authors"><span class="author">Shuai Liu<sup>1</sup></span>, <span class="author">Jiawei Gu<sup>2</sup></span>, <span class="author">Li Siyao<sup>1</sup></span>, <span class="author">Lingdong Kong<sup>3</sup></span>, <span class="author">Jingkang Yang<sup>1</sup></span>, <span class="author">Ziwei Liu<sup>1,&thinsp;✉</sup></span></p>
   <p class="affil"><sup>1</sup>S-Lab, Nanyang Technological University &nbsp; <sup>2</sup>University of Washington &nbsp; <sup>3</sup>National University of Singapore</p>
-  <div class="links"><span class="btn soon" title="not public yet">Paper <small>soon</small></span><span class="btn soon" title="not public yet">arXiv <small>soon</small></span><a class="btn" href="https://github.com/choiszt/context-for-vla">Code</a><span class="btn soon" title="not public yet">Training logs <small>soon</small></span><span class="btn soon" title="not public yet">Planner models <small>soon</small></span></div>
+  <div class="links"><a class="btn" href="https://arxiv.org/pdf/2612.23105">Paper (PDF)</a><a class="btn" href="https://arxiv.org/abs/2612.23105">arXiv</a><a class="btn" href="https://github.com/choiszt/context-for-vla">Code</a><a class="btn" href="#rq1">Results</a><a class="btn" href="#logs">Training curves</a><a class="btn" href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B</a></div>
 </header>
 
 <main>
 <section class="wrap" id="overview">
+  <div class="experiment" aria-labelledby="question">
+    <div>
+      <p class="rq">RoboMME · ButtonUnmask</p>
+      <h2 id="question">Which container hides the red cube?</h2>
+      <p>The robot has pressed the button. It can see all three containers, but the cubes underneath are hidden.</p>
+      <p><strong>Tell the action model what it cannot see or infer.</strong> A planner can look back at the earlier view and tell the robot which container to lift.</p>
+    </div>
+    <div class="replay">
+      <div class="seg" role="group" aria-label="View a step in the episode">
+        <button type="button" data-step="0" aria-pressed="false">Earlier</button>
+        <button type="button" data-step="100" aria-pressed="true">Current view</button>
+        <button type="button" data-step="240" aria-pressed="false">Outcome</button>
+      </div>
+      <figure>
+        <img id="demo-frame" width="512" height="256" src="assets/qual/qual_ButtonUnmask_ep005_step100.png" alt="Three covered cubes as the gripper presses the button.">
+        <figcaption id="demo-caption" aria-live="polite">Step 100 · The cubes are hidden. Select Earlier to see them.</figcaption>
+      </figure>
+    </div>
+  </div>
   <figure class="video" id="video"><video controls playsinline preload="metadata" poster="assets/video/poster.jpg" aria-label="One-minute overview of the study: setting, pipeline and findings"><source src="assets/video/context-for-vla.mp4" type="video/mp4"></video><figcaption>The study in one minute: the setting, the pipeline and the four findings. No sound.</figcaption></figure>
   <h2>Abstract</h2>
-  <p class="abstract">In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in; (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction; (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed; and (4) VLAs must be trained on planner outputs, turning closed-loop regressions under oracle-trained policies into gains of up to 35 points across 9B and 27B planners. Together, these findings guide planner-to-VLA interface design: pass only action-relevant information the policy cannot see or infer, avoid redundant or unnecessarily long text, and train VLAs on the deployed planner's own outputs.</p>
+  <p class="abstract">In agentic robotic systems, a vision-language model (VLM) planner can call a vision-language-action (VLA) model as a tool to execute instructions. This division of labor raises a natural question: what should the VLM tell the VLA? Existing work shows that added text can help, but bundles text cues, phrasings, and training recipes together without isolating what actually matters. To uncover the properties of context conditioning in VLAs, we decompose context into four levels (perception, knowledge, memory, and prediction) and vary one factor at a time across six VLA families and three benchmarks through controlled experiments. Across the tested settings, we find that (1) visible details fail and only unobserved information helps when trained in, (2) VLAs encode useless text anyway, with layer-wise probing showing even zero-gain text carried into action prediction, (3) redundant context is not free, as longer rewrites and alternative formats add no consistent gain, yet success can still drop by up to 91 points when it is removed, and (4) in our main comparison on seven RoboMME tasks, training VLAs on full outputs from 9B and 27B planners improves success by 15 to 35 points over instruction only. When only the current subgoal is passed, VLAs trained on ground-truth subgoals also benefit from both planners. These findings suggest passing concise, action-relevant information the policy cannot see or infer and matching training to the context provided at deployment.</p>
   <figure class="wide">
-    <img src="assets/fig/fig_teaser.png" width="2200" height="800" alt="A VLM planner observes the scene and calls a VLA as the actor. Beyond the instruction it can pass down four levels of context: perception, knowledge, memory and prediction.">
+    <img src="assets/fig/fig_teaser.png" width="2200" height="800" data-plot="teaser" alt="A VLM planner observes the scene and calls a VLA as the actor. Beyond the instruction it can pass down four levels of context: perception, knowledge, memory and prediction.">
     <figcaption>In an agentic robotic system, a VLM planner observes the scene and calls a VLA as the actor, which outputs the action. Beyond the task instruction, the planner can pass down four levels of context: perception, knowledge, memory and prediction. We study which of them improves execution.</figcaption>
   </figure>
 </section>
@@ -50,7 +115,7 @@
       <li><a href="#rq1"><span class="n">1</span><strong>Tell the action model what it cannot see or infer, and train it in.</strong><em>Visible details fail; only unobserved information helps.</em></a></li>
       <li><a href="#rq2"><span class="n">2</span><strong>Complete the reasoning in the planner; pass explicit action guidance rather than raw memory.</strong><em>VLAs encode useless text anyway.</em></a></li>
       <li><a href="#rq3"><span class="n">3</span><strong>Write short, plain text and drop zero-gain fields; redundant context is a net liability.</strong><em>Redundant context is not free.</em></a></li>
-      <li><a href="#loop"><span class="n">4</span><strong>Train the policy on the planner's own text, not on ground truth.</strong><em>VLAs must be trained on planner outputs.</em></a></li>
+      <li><a href="#loop"><span class="n">4</span><strong>Match VLA training to the context the planner provides.</strong><em>Training on planner outputs helps with full context.</em></a></li>
     </ol>
   </div>
 </section>
@@ -78,10 +143,10 @@
         </dl>
       </div>
     </div>
-    <p class="note">Rule-based generators write the text for every frame from the simulator state, and a text contains only what has been observed up to the current frame. Angle brackets are pixel coordinates. <i>I(C)</i> is the information a text carries about the upcoming motion, measured from the text alone before any policy is trained (nats per decision point).</p>
+    <p class="note">Rule-based generators write the text for every frame from the simulator state, and a text contains only what has been observed up to the current frame. Angle brackets are pixel coordinates. <i>I(C)</i> is the reduction in motion prediction loss when a readout gets the text in addition to the task, instruction and robot state (nats per decision point). The readout does not see images.</p>
   </div>
 
-  <h3>The same content, written differently</h3>
+  <h3>How the planner phrases a prompt</h3>
   <p>Three format axes are varied one at a time with the content fixed: precision (referring to targets by name, ordinal, quadrant or coordinates), length (rewrites two and four times longer, or padding with task-unrelated text) and structure (natural language, JSON, code). Shown on the RoboMME frame above.</p>
   <div class="explorer formats" id="formats">
     <div class="seg wrapseg" role="tablist" aria-label="Format variant" id="fm-tabs"></div>
@@ -95,12 +160,12 @@
 <section class="band" id="design">
   <div class="wrap">
   <h2>How the study is run</h2>
-  <p>Holding the training recipe of each model family fixed, we vary content and format one factor at a time and post-train one policy per condition, across six VLA families and three benchmarks.</p>
+  <p>We vary content or format one factor at a time. Our three main benchmarks cover up to six VLA families. We also use LIBERO-Mem to study tasks with hidden history.</p>
   <ol class="steps">
     <li><span class="n">1</span><div><strong>Write the context.</strong> From each benchmark's fixed demonstration trajectories, rule-based generators produce the textual context for every frame from simulator state.</div></li>
-    <li><span class="n">2</span><div><strong>Post-train one policy per condition.</strong> Each policy starts from the family's robot-pretrained base model and is trained with action-prediction supervision only; the context is strictly an input, and within a family every condition shares the same recipe.</div></li>
+    <li><span class="n">2</span><div><strong>Post-train one policy per condition.</strong> Each policy starts from the family's robot-pretrained base model and is trained with the action loss alone. We match recipes within a family, with text budget adjustments documented in the paper.</div></li>
     <li><span class="n">3</span><div><strong>Evaluate and probe.</strong> The final checkpoint is evaluated in closed loop with its own context and compared with the instruction-only policy; text-level and feature-level probes measure how much the text tells about the upcoming motion.</div></li>
-    <li><span class="n">4</span><div><strong>Close the loop.</strong> Fine-tuned VLM planners write the context from the camera views instead of the simulator, and the policy is post-trained on the planner's own text.</div></li>
+    <li><span class="n">4</span><div><strong>Close the loop.</strong> A VLM planner supplies context from camera views. We evaluate policies trained on ground-truth text and policies trained on the planner’s own outputs.</div></li>
   </ol>
   <div class="setup">
     <div>
@@ -117,24 +182,43 @@
       </ul>
     </div>
   </div>
-  <figure class="wide">
-    <img src="assets/fig/fig_vla_architectures_wide.png" width="2200" height="679" loading="lazy" alt="Three ways the action expert reads the VLM backbone: layer-wise attention, single-layer conditioning, direct VLM readout.">
-    <figcaption><b>Three ways to read the VLM backbone:</b> (a) layer-wise attention, (b) single-layer conditioning, (c) direct VLM readout. Dashed Context boxes mark the part we vary.</figcaption>
-  </figure>
   </div>
 </section>
 
 <section class="wrap" id="rq1">
   <p class="rq">Finding 1</p>
   <h2>Does context help, and what content matters most?</h2>
-  <p>The most direct way to use planner context is to add it at inference without retraining the policy. When instruction-only policies receive extra context at test time, success rises by at most 3.1 points across all families and texts, and <em>L4 &ndash; Displacement</em> on LIBERO lowers success in five of six families by up to 10.9 points. Post-training with the same texts adds up to 57.0 points.</p>
+<h3 id="f1-length">More information raises success, longer text does not</h3>
+<p>Adding content step by step on RoboMME lifts success across all families while lowering training loss. Does the gain come from the information or the length of the prompt?</p>
+<figure class="dose-figure">
+  <div class="dose-sheet">
+    <div class="dose-plots">
+      <div>
+        <div class="dose-title">Same length, more information</div>
+        <div class="dose-axis">Success (%)</div>
+        <div class="plot-window" style="aspect-ratio:634/347"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:315.45741%;left:-110.72555%;top:-34.87032%" alt="RoboMME success at 0%, 25%, 50% and 100% of memory information."></div>
+      </div>
+      <div>
+        <div class="dose-title">Same information, more length</div>
+        <div class="dose-axis">Success (%)</div>
+        <div class="plot-window" style="aspect-ratio:634/347"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:315.45741%;left:-215.45741%;top:-34.87032%" alt="RoboMME success with the original, 2× and 4× memory text."></div>
+      </div>
+    </div>
+    <div class="dose-legend"><div class="plot-window" style="aspect-ratio:519/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:385.35645%;left:-85.54913%;top:-28.20513%" alt="π0.5, GR00T N1.6, Hy-VLA"></div><div class="plot-window" style="aspect-ratio:588/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:340.13605%;left:-163.77551%;top:-28.20513%" alt="X-VLA, OpenVLA-OFT, NEO-VLA"></div></div>
+  </div>
+  <figcaption><b>Two matched controls on RoboMME.</b> At a fixed length of roughly 74 tokens, we vary the share of <em>L3 Memory</em> information from 0% to 100%. Holding content fixed, we rewrite the same text at 2× and 4× its original length.</figcaption>
+</figure>
+
+<p>At fixed length, increasing the share of memory information raises success and lowers training loss. Holding content fixed, 2× and 4× meaning-preserving rewrites yield no consistent gain across all four benchmarks (−8.4 to +1 point at 4×).</p>
+  <h3>Adding context at test time vs. during training</h3>
+  <p>When instruction-only policies receive extra context at test time, success rises by at most 3.1 points across all families and texts, and <em>L4 - Displacement</em> on LIBERO lowers success in five of six families by up to 10.9 points. Post-training with the same texts adds up to +57.0 points.</p>
   <figure class="wide">
-    <img src="assets/fig/fig_testtime_vs_trained_wide.png" width="2200" height="1016" loading="lazy" alt="Six panels: success gain over the instruction-only baseline when the context is added at test time (hollow markers, near zero or negative) and when it is trained in (filled markers, up to 57 points).">
+    <img src="assets/fig/fig_testtime_vs_trained_wide.png" width="2200" height="1016" data-plot="testtime" loading="lazy" alt="Six panels: success gain over the instruction-only baseline when the context is added at test time (hollow markers, near zero or negative) and when it is trained in (filled markers, up to 57 points).">
     <figcaption><b>Adding context at test time vs. during training.</b> Success gain in points over each family's instruction-only baseline for context added at test time (hollow) versus trained in (filled).</figcaption>
   </figure>
 
   <h3>Gain of each kind of context, trained in</h3>
-  <p>Gains come from hidden history or unresolved actions, not from visible details. Restating the visible scene (<em>L1 Perception</em> and <em>L2 Knowledge</em>) adds at most 3.8 points on every benchmark, including RoboMME and RoboCasa365 where the baselines are far from saturated. <em>L3 Memory</em> helps where past events are hidden from the current frame (up to 29.4 points on RoboMME and 57.0 on LIBERO-Mem) and barely moves where completed changes stay visible. <em>L4 Prediction</em> lifts five families by up to 54.3 points on RoboMME and up to 19.1 on RoboCasa365.</p>
+  <p>The largest gains come from hidden history or unresolved actions. Restating the visible scene (<em>L1 Perception</em> and <em>L2 Knowledge</em>) adds at most 3.8 points on every benchmark, including RoboMME and RoboCasa365 where the baselines are far from saturated. <em>L3 Memory</em> helps where past events are hidden from the current frame (up to 29.4 points on RoboMME and 57.0 on LIBERO-Mem) and barely moves where completed changes stay visible. <em>L4 Prediction</em> adds up to 54.3 points on RoboMME and 19.1 on RoboCasa365.</p>
   <div class="table-scroll">
   <table class="heat main">
     <thead>
@@ -161,14 +245,19 @@
     </tbody>
   </table>
   </div>
-  <p class="caption"><b>Main results across content sub-types.</b> Success gain in points of post-training with a single sub-type over the instruction-only policy of the same family; Instr. is the baseline success in percent. Shading marks changes of 1&ndash;2&times;, 2&ndash;5&times; and &ge;5&times; the benchmark's largest seed standard deviation (2.6, 2.9 and 3.8 points on LIBERO, RoboMME and RoboCasa365).</p>
-
+  <p class="caption"><b>Main results across content sub-types.</b> Instr. reports instruction-only success (%). The other columns report changes in percentage points within each family. Shading marks 1–2×, 2–5× and ≥5× the reference for training variability. We use the largest observed standard deviation of paired gains across seeds as a reference for training variability (2.6 points on LIBERO, 2.9 on RoboMME). For RoboCasa365 the 3.8-point reference comes from a separate 16-task evaluation. We look for effects that exceed this reference in multiple families.</p>
+  <p>Unless specified, we use one training seed and evaluate 800 episodes on LIBERO and RoboMME, 200 on LIBERO-Mem and 640 on RoboCasa365.</p>
   <h3>Which field helps depends on what the task hides</h3>
-  <p>Gains are not simply larger on tasks with a low baseline. Each effective sub-type supplies a variable that is missing from the current frame: <em>L3 &ndash; Past Actions</em> acts as an event counter that unlocks put-back tasks on LIBERO-Mem and counting tasks on RoboMME, whereas <em>L3 &ndash; Past Observations</em> restores hidden object identity and layout. Explicit action guidance has the broadest reach: on RoboMME's eight occlusion and video target-selection tasks, six-family mean success reaches 80.9% with <em>L4 &ndash; Displacement</em> versus 22.2% with <em>L3 &ndash; Past Observations</em>.</p>
+  <p>On LIBERO-Mem, both π0.5 and GR00T gain more from past actions on put-back tasks and more from past observations on swap and rotation tasks. On RoboMME, past actions act as an event counter, while past observations recover hidden object identity and layout.</p>
   <figure class="wide">
-    <img src="assets/fig/fig_subtask_radar_wide.png" width="2200" height="745" loading="lazy" alt="Three radar charts of per-subtask gains for the four levels of context on LIBERO-Mem, RoboMME and RoboCasa365; memory and prediction contexts reach far outside the zero-gain circle on different subtasks, perception and knowledge stay on it.">
+    <img src="assets/fig/fig_subtask_radar_wide.png" width="2200" height="745" data-plot="radar" loading="lazy" alt="Three radar charts of per-subtask gains for the four levels of context on LIBERO-Mem, RoboMME and RoboCasa365; memory and prediction contexts reach far outside the zero-gain circle on different subtasks, perception and knowledge stay on it.">
     <figcaption><b>Per-subtask gain profiles across L1&ndash;L4 contexts.</b> Dashed inner circle: instruction-only baseline (0 gain); polygons: all-family mean post-training gain in points on (a) all 10 LIBERO-Mem subtasks (3-family mean), (b) all 16 RoboMME subtasks (6-family mean; the displacement curve breaks where it is omitted) and (c) the 12 highest-gain RoboCasa365 subtasks (4-family mean).</figcaption>
   </figure>
+  <p>Among single-field contexts, <em>L4 - Displacement</em> has the broadest reach: on RoboMME's eight occlusion and video target-selection tasks, six-family mean success reaches 80.9% with <em>L4 - Displacement</em> versus only 22.2% with <em>L3 - Past Observations</em>. The same property defines its boundary: a single 3D offset cannot represent multi-waypoint routing (<code>PatternLock</code>, <code>RouteStick</code>), where symbolic <em>L4 - Next Step</em> dominates, or multi-stage contact (<code>InsertPeg</code>), which requires combined memory and prediction.</p>
+<h3 id="information">How well does text-level information predict gains?</h3>
+<p><i>I(C)</i> measures the reduction in motion prediction loss when a readout receives the context in addition to the task, instruction and robot state. The readout does not see the camera images.</p>
+<p>Before policy training, we can measure <i>I(C)</i> from text. Its rank correlation with success gain is 0.76 across 146 RoboMME policies and 0.53 on RoboCasa365. Excluding prediction content reduces the RoboMME correlation to 0.28 and reverses its sign on RoboCasa365.</p>
+<p>On RoboMME, <em>L1 – State, Layout, Robot</em> carries 0.63 nats in text by listing visible object locations yet adds almost no gain once the cameras are present. <em>L3 – Past Observations</em> carries only 0.09 nats on its own, yet unlocks large gains when the policy can combine the recalled events with the current image.</p>
 
   <aside class="takeaway"><span class="tk">Take-away 1</span><p><strong>Tell the action model what it cannot see or infer, and train it in.</strong> Text that restates the visible scene adds at most 3.8 points, whereas hidden history adds up to 57.0 and next-action prediction up to 54.3; which field helps depends on the variable each task hides, and only once the policy is trained with the text.</p></aside>
 </section>
@@ -177,12 +266,18 @@
   <div class="wrap">
   <p class="rq">Finding 2</p>
   <h2>Where does context go inside a VLA?</h2>
-  <p>Feature-level probing compares how well the upcoming motion can be decoded from the features of a context-trained policy and of the instruction-only policy of the same family. Every backbone encodes trained context, including perception text that brings no gain: with <em>L4 &ndash; Displacement</em> on RoboMME, first-layer text tokens carry 0.32 to 0.51 nats across all six families, and <em>L1 &ndash; State, Layout, Robot</em> reaches the GR00T action-head input at 0.25 nats although no family gains more than 3.0 points from it. Perception text fails not because the model misses it, but because the camera images already provide the same decision information.</p>
   <figure class="wide">
-    <img src="assets/fig/fig_whitebox_strips.png" width="2200" height="645" loading="lazy" alt="For each of six VLA families, strips of feature-level action information over four depths of the backbone, for image tokens and text tokens, and one value at the action-head input.">
+    <img src="assets/fig/fig_vla_architectures_wide.png" width="2200" height="679" data-plot="architectures" loading="lazy" alt="Three ways the action expert reads the VLM backbone: layer-wise attention, single-layer conditioning, direct VLM readout.">
+    <figcaption><b>Three ways to read the VLM backbone:</b> (a) layer-wise attention, (b) single-layer conditioning, (c) direct VLM readout. Dashed Context boxes mark the part we vary.</figcaption>
+  </figure>
+<p>Feature-level probing compares how well the upcoming motion can be decoded from the features of a context-trained policy and those of the instruction-only policy of the same family. We report the difference in prediction loss, <i>I</i><sub>feat</sub>, in nats per decision point.</p>
+<p>With <em>L4 – Displacement</em> on RoboMME, first-layer text tokens carry 0.32 to 0.51 nats across all six families. Even <em>L1 – State, Layout, Robot</em> reaches the GR00T action-head input at 0.25 nats, yet no family gains more than 3.0 points from it.</p>
+  <figure class="wide">
+    <img src="assets/fig/fig_whitebox_strips.png" width="2200" height="645" data-plot="strips" loading="lazy" alt="For each of six VLA families, strips of feature-level action information over four depths of the backbone, for image tokens and text tokens, and one value at the action-head input.">
     <figcaption><b>Feature-level readouts.</b> For each family, two strips over four depths of the backbone (image tokens above, text tokens below) and a square for the action-head input; every cell carries its value. Groups: <em>L4 &ndash; Displacement</em> on three benchmarks and <em>L3 &ndash; Past Observations</em> on RoboMME. A value in grey has an interval that includes 0; n/a: no usable policy.</figcaption>
   </figure>
-  <p>Gains across families track how much context survives to the action head. Under <em>L4 &ndash; Displacement</em>, the four families with dedicated flow or diffusion action experts (π0.5, GR00T, X-VLA and NEO-VLA) decode 0.59 to 0.98 nats at the action-head input, matching their gains of 46.8 to 54.3 points, whereas OpenVLA-OFT retains 0.33 nats there and receives roughly half the gain. Under <em>L3 &ndash; Past Observations</em>, where the VLA itself must reason from recalled facts and the current view to the next action, five of six families stay at or below 0.14 nats at the action head (gains of 1.4 to 12.6 points), and only π0.5 reaches 0.74 nats (29.4 points).</p>
+<p>Under <em>L4 – Displacement</em> on RoboMME, the four families with dedicated flow or diffusion action experts (π0.5, GR00T, X-VLA and NEO-VLA) decode 0.59 to 0.98 nats at the action-head input, with gains of 46.8 to 54.3 points. OpenVLA-OFT retains 0.33 nats at its action-head input and gains 22.9 points. Hy-VLA already carries action information in early visual features from six frames. Its action-head readout adds only 0.11 nats despite a 54.3-point gain.</p>
+<p>Under <em>L3 - Past Observations</em>, where the VLA itself must reason from recalled facts and the current view to infer the next action, five of six families, spanning both single-layer interfaces and causally masked layer-wise models (Hy-VLA, NEO-VLA), stay at or below 0.14 nats at the action head (+1.4 to +12.6 points), whereas only π0.5 reaches 0.74 nats (+29.4).</p>
 
   <aside class="takeaway"><span class="tk">Take-away 2</span><p><strong>Complete the reasoning in the planner; pass explicit action guidance rather than raw memory.</strong> Every VLA's backbone reads trained text early, confirming that visible text fails from redundancy rather than neglect, yet most VLAs struggle to reason internally from descriptive history (<em>L3 Memory</em>) to actions, losing the signal before the action head (≤ 0.14 nats in five of six families, versus 0.74 in π0.5). Translating memory into explicit next-action guidance (<em>L4 Prediction</em>) in the planner preserves signal to the action head across architectures.</p></aside>
   </div>
@@ -191,14 +286,14 @@
 <section class="wrap" id="rq3">
   <p class="rq">Finding 3</p>
   <h2>How do format, data scale, and training matter?</h2>
-  <p>More information raises success; longer text does not. Adding content step by step on RoboMME lifts success across all families while lowering training loss. Two matched controls separate information from length: at a fixed length of roughly 74 tokens, raising the share of <em>L3 Memory</em> information from 0% to 100% steadily lifts success, whereas rewrites two and four times longer with the same content yield no consistent gain on any of the four benchmarks (&minus;8.4 to +1 point at 4&times;), and their training-loss curves coincide. More demonstrations do not replace unobserved information either: on RoboMME the gain from <em>L3 Memory</em> widens with more data (up to 51.6 points at 100%), and the context-trained policy matches the full-data instruction-only baseline with 2&times; to 7&times; fewer demonstrations.</p>
+  <p>On RoboMME, the gain from <em>L3 Memory</em> widens rather than shrinks with more data (up to 51.6 points at 100%), matching the full-data instruction-only baseline with 2× to 7× fewer demonstrations. On fully observable LIBERO, <em>L3 - Past Actions</em> adds nothing at any data share, whereas on RoboCasa365, <em>L4 - Displacement</em> maintains a steady advantage across all data shares.</p>
   <figure class="wide">
-    <img src="assets/fig/fig_info_data_3x3.png" width="2200" height="1396" loading="lazy" alt="A grid of plots on RoboMME: success rises as content is added, rises with the share of memory information at fixed length, and stays flat when the same text is rewritten two and four times longer; training loss follows the same order. A last row plots success against the share of demonstrations with and without context on three benchmarks.">
+    <img src="assets/fig/fig_info_data_3x3.png" width="2200" height="1396" data-plot="scaling" loading="lazy" alt="A grid of plots on RoboMME: success rises as content is added, rises with the share of memory information at fixed length, and stays flat when the same text is rewritten two and four times longer; training loss follows the same order. A last row plots success against the share of demonstrations with and without context on three benchmarks.">
     <figcaption><b>Scaling information, text length, and training demonstrations.</b> (a&ndash;c) RoboMME success across six families and π0.5 training loss (instruction-only in grey) for (a) cumulative content labelled with <i>I(C)</i>, (b) 0 to 100% of <em>L3 Memory</em> at fixed length, and (c) <em>L3 Memory</em> at 1&times;, 2&times; and 4&times; length. (d) Success across demonstration shares, trained with context (solid) versus instruction only (dashed), on RoboMME (<em>L3 Memory</em>), LIBERO (<em>L3 &ndash; Past Actions</em>) and RoboCasa365 (<em>L4 &ndash; Displacement</em>).</figcaption>
   </figure>
 
   <h3>Format, trained in</h3>
-  <p>When training and evaluation share the same structure, JSON and code offer no consistent advantage over plain natural language. Format matters only along precision, which changes the information in the text: for <em>L4 &ndash; Next Step</em> on RoboMME, ordinals beat object names in all six families and coordinates add further gains in five.</p>
+  <p>When training and evaluation share the same structure, JSON and code offer no consistent advantage over plain natural language on either RoboMME or RoboCasa365 (within 1.3 points). Format matters only along precision, which changes task information: for <em>L4 - Next Step</em> on RoboMME, ordinals beat object names across all six families and coordinates add further gains in five.</p>
   <div class="table-scroll">
   <table class="heat">
     <thead>
@@ -218,7 +313,8 @@
   <p class="caption"><b>Format effects by family.</b> Change in points on RoboMME over the default format. Precision is for <em>L4 &ndash; Next Step</em>, over object names; Length and Structure are for <em>L3 Memory</em>, over natural language; &ndash; marks variants not trained.</p>
 
   <h3>What a trained policy comes to rely on</h3>
-  <p>Trained policies follow helpful context, so it must be right at deployment: when trained <em>L3 Memory</em> is replaced at test time by a counterfactual prompt naming another valid target, the first step of π0.5 follows the prompt in 88% of decidable episodes, pulling success 15.0 points below the instruction-only baseline, and removing the text costs 1.10 to 1.39 times its training gain in all six families. Text that brings no gain still creates reliance: on LIBERO the status text adds nothing, yet removing it at test time drops OpenVLA-OFT by 90.7 points and both Hy-VLA and GR00T by nearly 20 points. Across natural language, JSON and code, 64 of 66 cross-format cells fall below their training format.</p>
+  <p>When counterfactual memory names another valid target, π0.5 follows it on 88% of decidable first choices. On the same 280 episodes, success falls 15.9 points below instruction only. With memory removed, π0.5 and GR00T fall 9.9 and 4.0 points below instruction only on 320 paired episodes.</p>
+  <p>On LIBERO, status text brings zero in-distribution gain, yet removing it at test time drops OpenVLA-OFT by 90.7 points and both Hy-VLA and GR00T by nearly 20 points. Evaluated across natural language, JSON, and code, 64 of 66 cross-format cells fall below their training format, losing 5.5 to 42.3 points on average.</p>
   <div class="table-scroll">
   <table class="heat">
     <thead>
@@ -235,7 +331,7 @@
     </tbody>
   </table>
   </div>
-  <p class="caption"><b>Test-time reliance by family.</b> RoboMME, <em>L3 Memory</em>: Gain is the gain in points from training with it; Removed is the change in points after removing it at test time, relative to instruction-only; Follows is the percentage of decidable episodes whose first step follows counterfactual text. LIBERO: change in points, relative to matched-text evaluation, when the zero-gain status text is removed or given in another format (Cross-format); No images is the percentage of the success lost without images that <em>L4 &ndash; Displacement</em> recovers (0 for OpenVLA-OFT).</p>
+  <p class="caption"><b>Test-time reliance by family.</b> On RoboMME, <em>Gain</em> compares memory and instruction only on 800 episodes. <em>Removed</em> compares 320 episodes without memory to all 800 baseline episodes. <em>Follows</em> is the percentage of decidable first choices following a counterfactual. On LIBERO, we remove status text or change its format relative to matched text. <em>No images</em> gives the share of the vision loss recovered by displacement (0 for OFT).</p>
 
   <aside class="takeaway"><span class="tk">Take-away 3</span><p><strong>Write short, plain text and drop zero-gain fields; redundant context is a net liability.</strong> Gains follow new action-relevant information rather than 2–4× rewrites, JSON or code formatting, or data scaling, and higher precision helps only where it disambiguates targets. Yet even zero-gain text locks policies into strong format reliance (64 of 66 cross-format cells drop, and removal costs over 17 points in three families) while raising planner error rates at deployment.</p></aside>
 </section>
@@ -244,57 +340,62 @@
   <div class="wrap">
   <p class="rq">Finding 4</p>
   <h2>Closing the loop with a VLM planner</h2>
-  <p>In practice the context comes from a learned VLM planner rather than simulator ground truth. We annotate the training demonstrations with the rule-based generators and fine-tune Qwen3.5-9B and Qwen3.5-27B as planners. Each planner is then rolled out over the training demonstrations from its own preceding output, and the VLA is post-trained on the resulting text. At deployment, the planner periodically updates the context from the task instruction, recent camera views and its own prior output.</p>
+<p>We fine-tune Qwen3.5-9B and Qwen3.5-27B as planners on rule-based annotations of the training demonstrations. At deployment, the planner periodically updates context from the task instruction, recent camera views and its own prior output.</p>
+<p><b>Planners follow the format but often repeat content errors.</b> With a ground-truth previous block, both planners follow the training format on all 200 held-out samples. When 9B instead reads its own previous output on RoboMME, it matches the current subgoal and progress fields in 76% to 92% of calls, memory in 43% and displacement in 28%. After an incorrect next-step prediction, 9B and 27B remain wrong at the next call in 95% and 96% of cases, respectively.</p>
+<p class="note">Field accuracy uses exact matches. Even a small coordinate error counts as a mismatch.</p>
   <div class="table-scroll narrow">
   <table class="loop">
     <thead><tr><th>System</th><th>π0.5</th><th>&Delta;</th><th>GR00T</th><th>&Delta;</th></tr></thead>
     <tbody>
 <tr class="grp"><th colspan="5">(a) RoboMME, full context</th></tr>
-<tr><th>Instruction-only policy</th><td>17.1</td><td></td><td>9.7</td><td></td></tr>
+<tr><th>Instruction only (9B batch)</th><td>17.1</td><td></td><td>9.7</td><td></td></tr>
 <tr class="sub"><th>+ Qwen3.5-9B, trained on ground truth</th><td>15.4</td><td class="d neg">−1.7</td><td>1.4</td><td class="d neg">−8.3</td></tr>
 <tr class="sub"><th>+ Qwen3.5-9B, trained on its text</th><td>52.0</td><td class="d pos">+34.9</td><td>25.1</td><td class="d pos">+15.4</td></tr>
+<tr><th>Instruction only (joint batch)</th><td>15.7</td><td></td><td>8.6</td><td></td></tr>
 <tr class="sub"><th>+ Qwen3.5-27B, trained on its text</th><td>50.0</td><td class="d pos">+34.3</td><td>29.4</td><td class="d pos">+20.9</td></tr>
 <tr class="grp"><th colspan="5">(b) RoboMME, next step only</th></tr>
 <tr><th>Instruction-only policy</th><td>16.3</td><td></td><td>8.3</td><td></td></tr>
 <tr class="sub"><th>+ Qwen3.5-9B</th><td>32.9</td><td class="d pos">+16.6</td><td>28.9</td><td class="d pos">+20.6</td></tr>
 <tr class="sub"><th>+ Qwen3.5-27B</th><td>25.4</td><td class="d pos">+9.1</td><td>24.9</td><td class="d pos">+16.6</td></tr>
 <tr class="sub"><th>+ ground-truth next step</th><td>45.7</td><td class="d pos">+29.4</td><td>46.9</td><td class="d pos">+38.6</td></tr>
-<tr class="grp"><th colspan="5">(c) LIBERO-Plus, status text</th></tr>
+<tr class="grp"><th colspan="5">(c) LIBERO-Plus, status in code format</th></tr>
 <tr><th>Instruction-only policy</th><td>83.3</td><td></td><td>70.5</td><td></td></tr>
 <tr class="sub"><th>+ Qwen3.5-9B</th><td>98.7</td><td class="d pos">+15.4</td><td>82.1</td><td class="d pos">+11.6</td></tr>
 <tr class="sub"><th>+ Qwen3.5-27B</th><td>100.0</td><td class="d pos">+16.7</td><td>91.0</td><td class="d pos">+20.5</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="caption"><b>Closed-loop evaluation with a VLM planner.</b> Success in percent; &Delta; is the change over the instruction-only policy of the same batch. (a, b) Seven RoboMME tasks, 350 paired episodes per row. (c) 78 LIBERO-Plus instruction-rephrasing cases. Policies in (b) and (c) are trained on ground-truth text.</p>
-  <p>Planners follow the format cleanly, but finer and more numerous fields raise content errors. Continuing from their own prior outputs on RoboMME, the concise subgoal and progress lines match the ground truth in 76% to 92% of calls, whereas memory drops to 43%, centimeter-level displacement to 28% and pixel-coordinate perception lines to 0%&ndash;17%. Policies trained on ground-truth text turn these errors into failures and fall below the instruction-only baseline; post-training the VLA on each planner's own rollouts reverses this into gains of 15.4 to 34.9 points with both planners. Scaling the planner alone does not help: with next-step-only context, moving from Qwen3.5-9B to Qwen3.5-27B lowers success by 4.0 to 7.5 points.</p>
-
-  <aside class="takeaway"><span class="tk">Take-away 4</span><p><strong>Train the policy on the planner's own text, not on ground truth.</strong> Aligning VLA post-training with the deployed planner's sequential outputs turns closed-loop regressions into +15.4 to +34.9 point gains across 9B and 27B planners, whereas scaling the planner alone cannot fix autoregressive drift.</p></aside>
+  <p class="caption"><b>Closed-loop evaluation with a VLM planner.</b> Success (%) and change Δ in points from the instruction-only baseline in each batch. Panels (a) and (b) cover seven RoboMME tasks, 350 episodes per row. Panel (c) covers 78 LIBERO-Plus rephrasings with code. Policies in (b) and (c) train on ground truth.</p>
+<p class="note">In (a), compare the 9B rows with the 9B batch baseline and the 27B row with the joint batch baseline. The paper’s appendix reports a same-batch comparison of both planners.</p>
+<p><b>Full context.</b> Each planner is rolled out sequentially over the training demonstrations from its own preceding output. We post-train the VLA on the resulting context, reusing the demonstrations and action labels. On seven RoboMME tasks (a), both policies trained on ground truth score below instruction only with 9B. Training on the deployed planner's outputs raises success by 15.4 to 34.9 points over instruction only. On RoboCasa365, training on planner output closes most of a roughly 28-point deficit but gives no clear gain over instruction only.</p>
+<p><b>Current subgoal only.</b> When the policy receives only the current subgoal and instruction, training on ground-truth subgoals already yields gains with either planner (b). Moving from 9B to 27B lowers success by 4.0 to 7.5 points in this setting. On LIBERO-Plus, 27B matches or exceeds 9B with code (c), where structured predicates replace the rephrased instruction.</p>
+  <aside class="takeaway"><span class="tk">Take-away 4</span><p><strong>Match VLA training to the context the planner provides.</strong> On seven RoboMME tasks, both policies benefit from training on full planner outputs with either planner. When the policy receives just the current subgoal, it can benefit from either planner even after training on ground-truth subgoals.</p></aside>
   </div>
 </section>
 
 <section class="wrap" id="cases">
-  <h2>Case studies: the planner in the loop</h2>
-  <p>Three solved closed-loop episodes. In each, the policy is trained on the text of Qwen3.5-9B, and the same planner writes the context at test time from the camera images, every ten control steps. Below the frames, the block the planner wrote at one call is set beside the rule-based ground truth, line by line.</p>
+  <h2>When does the planner lose track?</h2>
+  <p>On ButtonUnmask, π0.5 trained and tested with Qwen3.5-9B solved 27 of 50 episodes. Compare one success with two failures. The planner updates every ten control steps. The frames below come from the episode recordings. The table compares the highlighted call with the simulator reference.</p>
   <div class="explorer" id="casebox">
     <div class="seg wrapseg" role="tablist" aria-label="Episode" id="case-tabs"></div>
     <p class="case-head"><span id="case-outcome"></span></p>
     <p class="epi-inst" id="case-inst"></p>
     <div class="frames" id="case-frames"></div>
+    <p class="diagnosis" id="case-note" aria-live="polite"></p>
     <div class="table-scroll flat">
     <table class="lines">
       <thead><tr><th>Line</th><th id="case-ph"></th><th id="case-th"></th><th></th></tr></thead>
       <tbody id="case-rows"></tbody>
     </table>
     </div>
-    <p class="note">Marks compare whole lines: <b class="eqk">=</b> equal, <b class="eqk">&asymp;</b> numbers within 5 pixels or centimetres, <b class="nek">&times;</b> different. Words of the planner that differ from the ground truth are in red, and the words of the ground truth in their place in green. The frame of the call shown is outlined.</p>
+    <p class="note">Layout and robot fields are omitted. Marks compare whole lines. <b class="eqk">=</b> equal, <b class="eqk">&asymp;</b> numbers within 5 pixels or centimetres, <b class="nek">&times;</b> different. Words of the planner that differ from the ground truth are in red, and the words of the ground truth in their place in green. The frame of the call shown is outlined.</p>
   </div>
 </section>
 
 <section class="band" id="logs">
   <div class="wrap">
-  <h2>Training logs</h2>
-  <p>Training loss of the policies behind the main results table, one panel per level of context. Each coloured line is a policy trained with one kind of context, and the grey line is the instruction-only policy of the same family. Pick a benchmark and a model family.</p>
+  <h2>Training curves</h2>
+  <p>Training loss of the policies behind the main results table, one panel per level of context. Each coloured line is a policy trained with one kind of context, and the grey line is the instruction-only policy of the same family. Pick a benchmark and a model family. The <a href="https://wandb.ai/choiszt/context-for-vla-paper">W&amp;B project</a> includes all 453 policies and their logged metrics. Compare losses within each model family because the loss definitions differ.</p>
   <div class="viz-root" id="curves">
     <div class="filters">
       <div class="seg" role="tablist" aria-label="Benchmark" id="cv-bench"></div>
@@ -315,21 +416,112 @@
   <h2>BibTeX</h2>
   <div class="bib">
     <button type="button" id="copybib" aria-label="Copy BibTeX">Copy</button>
-<pre id="bibtex">@article{liu2026planner,
-  title   = {What Should a Planner Tell an Action Model? An Empirical Study of Context Conditioning in Vision-Language-Action Models},
-  author  = {Liu, Shuai and Gu, Jiawei and Siyao, Li and Kong, Lingdong and Yang, Jingkang and Liu, Ziwei},
-  year    = {2026}
+<pre id="bibtex">@misc{liu2026plannertellactionmodel,
+  title         = {What Should a Planner Tell an Action Model? An Empirical Study of
+                   Context Conditioning in Vision-Language-Action Models},
+  author        = {Shuai Liu and Jiawei Gu and Li Siyao and Lingdong Kong and
+                   Jingkang Yang and Ziwei Liu},
+  year          = {2026},
+  eprint        = {2612.23105},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.23105}
 }</pre>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>✉ Corresponding author: Ziwei Liu, S-Lab, Nanyang Technological University.</p>
+  <p>Corresponding author · Ziwei Liu, S-Lab, Nanyang Technological University</p>
 </footer>
 
-<script type="application/json" id="examples">{"benchmarks": [{"name": "LIBERO", "instruction": "pick up the black bowl on the cookie box and place it on the plate", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 15, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "Objects: a white and black bowl; a white and red plate.", "tokens": 30, "info": 0.02}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "layout: the black bowl is right of the plate\nrobot: the gripper is closed, holding the black bowl", "tokens": 39, "info": null}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "Properties: the bowl can hold food, can be filled and emptied; the plate holds food for eating, can be loaded and emptied.", "tokens": 43, "info": 0.01}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: picked up the black bowl\nmemory: none", "tokens": 27, "info": 0.11}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "Past: the black bowl was at <188, 118>.", "tokens": 33, "info": 0.09}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "Current step: place the black bowl on the plate.", "tokens": 27, "info": 0.1}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "Remaining plan: the black bowl on the plate.", "tokens": 26, "info": 0.1}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "action: move to the plate: left, down", "tokens": 26, "info": 0.17}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "action: move to the plate: 13 cm left, 6 cm down", "tokens": 33, "info": 0.22}]}, {"name": "RoboMME", "instruction": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 27, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "objects: two white and gray buttons; three white containers; a blue cube; a green cube; a red cube", "tokens": 51, "info": 0.02}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "status: the button at <63, 105> is not pressed; the button at <65, 146> is not pressed; the containers at <93, 92>, <95, 130> and <90, 166> are on the table\nlayout: the buttons are at <63, 105> and <65, 146>; the containers are at <93, 92>, <95, 130> and <90, 166>\nrobot: the gripper is open; the gripper is at x=0.55, y=0.12, z=0.19 m", "tokens": 188, "info": 0.63}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "properties: the button is a pressable mechanical control that can be pressed to trigger an action; the container is a hollow vessel that can hold or cover objects; the cube is a rigid solid block that can be grasped and stacked", "tokens": 73, "info": 0.03}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: pressed 2 buttons", "tokens": 34, "info": 0.36}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>", "tokens": 86, "info": 0.09}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "subgoal: pick up the container that hides the blue cube", "tokens": 40, "info": 0.57}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "next: put down the container, then pick up the container that hides the green cube", "tokens": 45, "info": 0.39}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "motion: move above it, then lower the gripper", "tokens": 39, "info": 1.12}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "displacement: move 4 cm forward and 14 cm down", "tokens": 41, "info": 1.69}]}, {"name": "RoboCasa365", "instruction": "Pick up the kebab skewer and baguette bread, and place them inside the toaster oven. Close the toaster oven door and start by setting the timer.", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 30, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "Objects: the white plate; the red and green kebab skewer; the brown and yellow baguette; the beige toaster oven.", "tokens": 55, "info": null}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "status: the toaster oven door is closed; the toaster oven rack is in; the toaster oven is off\nlayout: the plate is on the counter, at the bottom left\nrobot: the gripper is open", "tokens": 74, "info": 0.01}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "Object properties: the plate is washable and microwavable; the kebab skewer is not washable and microwavable; the baguette is not washable and not microwavable.", "tokens": 65, "info": 0.0}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: slid toaster oven rack out; put baguette in toaster oven; put kebab skewer in toaster oven; slid toaster oven rack in; closed toaster oven", "tokens": 62, "info": 0.09}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: kebab skewer in toaster oven (closed); baguette in toaster oven (closed)", "tokens": 49, "info": 0.0}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "subtask: set the toaster oven timer", "tokens": 39, "info": 0.19}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "remaining plan: start the toaster oven by setting the timer", "tokens": 42, "info": 0.11}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "displacement: move forward, right and down", "tokens": 39, "info": 0.38}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "displacement: move 20 cm forward, 15 cm right and 15 cm down", "tokens": 51, "info": 0.78}]}, {"name": "LIBERO-Mem", "instruction": "pick up the bowl and place it back on the plate", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 11, "info": null}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: picked up the bowl 1 time", "tokens": 21, "info": 0.14}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: the bowl came from the plate now at <170, 133>", "tokens": 32, "info": 0.16}, {"name": "Past actions and observations", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions; what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "progress: picked up the bowl 1 time\nmemory: the bowl came from the plate now at <170, 133>", "tokens": 42, "info": 0.23}]}], "formats": [{"name": "Memory text, default", "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>", "tokens": 93}, {"name": "Memory text, ×2", "context": "", "tokens": 160}, {"name": "Memory text, ×4", "context": "", "tokens": 257}, {"name": "Memory text, padded", "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130> ; the robot model is the panda with a wrist camera from the maniskill library; the episode is part of the robomme benchmark; the camera images are sharp and free of blur; the scene contains no liquids; the robot arm is mounted at a fixed height; the simulator advances in small fixed steps; [...] the table is a static object; the physics engine of the simulator is sapien; the objects do not deform when touched; the objects in the scene are simulated as rigid bodies; the table stands on a large flat ground plane; the scene is simulated with the maniskill framework; the simulator advances in small fixed steps; [...] gravity pulls loose objects toward the ground; the gripper fingers are rigid links; the arm is a", "tokens": 1009}, {"name": "Memory text, JSON", "context": "{\"progress\":\"pressed 2 buttons\",\"memory\":\"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\"}", "tokens": 95}, {"name": "Memory text, code", "context": "(:progress \"pressed 2 buttons\") (:memory \"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\")", "tokens": 95}, {"name": "Next step, by name", "context": "subgoal: pick up the container that hides the blue cube", "tokens": 40}, {"name": "Next step, by ordinal", "context": "subgoal: pick up the container 3rd from the left that hides the blue cube", "tokens": 46}, {"name": "Next step, by coordinates", "context": "subgoal: pick up the container at <90, 166> that hides the blue cube", "tokens": 50}], "cases": [{"title": "RoboMME · ButtonUnmask", "policy": "π0.5", "outcome": "solved in 249 steps and 25 calls", "instruction": "first press the button, then pick up the container hiding the red cube", "frames": [{"src": "assets/qual/qual_ButtonUnmask_ep005_step000.png", "step": 0, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step040.png", "step": 40, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step100.png", "step": 100, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step240.png", "step": 240, "shown": true}], "planner_head": "Planner, step 240", "truth_head": "Ground truth, step 240", "rows": [{"line": "subgoal", "planner": "pick up the container that hides the red cube", "truth": "pick up the container that hides the red cube", "mark": "="}, {"line": "motion", "planner": "lift, then carry it", "truth": "lift, then carry it", "mark": "="}, {"line": "displacement", "planner": "stay at the target", "truth": "stay at the target", "mark": "="}, {"line": "progress", "planner": "pressed the button", "truth": "pressed the button", "mark": "="}, {"line": "memory", "planner": "the blue cube was hidden under the container now at &lt;135, 130&gt;; the green cube was hidden under the container now at &lt;89, 158&gt;; the red cube was hidden under the container now at &lt;86, 98&gt;", "truth": "the blue cube was hidden under the container now at &lt;135, 129&gt;; the green cube was hidden under the container now at &lt;89, 154&gt;; the red cube was hidden under the container now at &lt;86, 99&gt;", "mark": "≈"}, {"line": "status", "planner": "<span class=\"wrong\">the button at &lt;64, 122&gt; is not pressed;<\/span> the container at &lt;86, 98&gt; is lifted; the containers at &lt;135, 130&gt; and &lt;89, 158&gt; are on the table", "truth": "the container at &lt;86, 99&gt; is lifted; the containers at &lt;135, 129&gt; and &lt;89, 154&gt; are on the table", "mark": "×"}]}, {"title": "RoboMME · PickXtimes", "policy": "GR00T N1.6", "outcome": "solved in 405 steps and 41 calls", "instruction": "pick up the red cube and place it on the target, repeating this action two times, then press the button to stop", "frames": [{"src": "assets/qual/qual_RoboMME_PickXtimes_ep005_step110.png", "step": 110, "shown": false}, {"src": "assets/qual/qual_RoboMME_PickXtimes_ep005_step170.png", "step": 170, "shown": false}, {"src": "assets/qual/qual_RoboMME_PickXtimes_ep005_step250.png", "step": 250, "shown": true}, {"src": "assets/qual/qual_RoboMME_PickXtimes_ep005_step320.png", "step": 320, "shown": false}], "planner_head": "Planner, step 250", "truth_head": "Ground truth, step 256", "rows": [{"line": "subgoal", "planner": "place the red cube onto the target", "truth": "place the red cube onto the target", "mark": "="}, {"line": "next", "planner": "press the button to stop", "truth": "press the button to stop", "mark": "="}, {"line": "motion", "planner": "lift, then carry it", "truth": "lift, then carry it", "mark": "="}, {"line": "displacement", "planner": "move 9 cm down", "truth": "move 13 cm down", "mark": "≈"}, {"line": "progress", "planner": "picked up the cube 2 times; placed it on the target 1 time", "truth": "picked up the cube 2 times; placed it on the target 1 time", "mark": "="}, {"line": "memory", "planner": "none", "truth": "none", "mark": "="}, {"line": "status", "planner": "the button at &lt;66, 119&gt; is not pressed", "truth": "the button at &lt;65, 122&gt; is not pressed", "mark": "≈"}]}, {"title": "RoboCasa365 · WashFruitColander", "policy": "π0.5", "outcome": "solved at step 943 with 32 calls", "instruction": "Put the colander in the sink, put the tangerine in the colander, and turn on the sink faucet and pour water over the colander.", "frames": [{"src": "assets/qual/qual_RoboCasa365_WashFruitColander_ep005_step150.png", "step": 150, "shown": false}, {"src": "assets/qual/qual_RoboCasa365_WashFruitColander_ep005_step510.png", "step": 510, "shown": false}, {"src": "assets/qual/qual_RoboCasa365_WashFruitColander_ep005_step660.png", "step": 660, "shown": true}, {"src": "assets/qual/qual_RoboCasa365_WashFruitColander_ep005_step930.png", "step": 930, "shown": false}], "planner_head": "Planner, step 660", "truth_head": "Ground truth, step 660", "rows": [{"line": "subtask", "planner": "turn on the sink faucet", "truth": "turn on the sink faucet", "mark": "="}, {"line": "remaining plan", "planner": "turn on the sink faucet; pour water over the colander", "truth": "turn on the sink faucet; pour water over the colander", "mark": "="}, {"line": "displacement", "planner": "move 28 cm forward, 3 cm left and 10 cm up", "truth": "move 31 cm forward, 5 cm left and 14 cm up", "mark": "≈"}, {"line": "progress", "planner": "put colander in sink; put tangerine in colander", "truth": "put colander in sink; put tangerine in colander", "mark": "="}, {"line": "memory", "planner": "none", "truth": "none", "mark": "="}, {"line": "status", "planner": "the sink faucet is off", "truth": "the sink faucet is off", "mark": "="}, {"line": "layout", "planner": "the tangerine is in the colander, at the bottom right; the colander is in the sink, at the bottom right", "truth": "the tangerine is in the colander, at the bottom right; the colander is in the sink, at the bottom right", "mark": "="}, {"line": "robot", "planner": "the gripper is <span class=\"wrong\">open<\/span>", "truth": "the gripper is <span class=\"right\">closed<\/span>", "mark": "×"}]}]}</script>
+<script type="application/json" id="examples">{"benchmarks": [{"name": "LIBERO", "instruction": "pick up the black bowl on the cookie box and place it on the plate", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 15, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "Objects: a white and black bowl; a white and red plate.", "tokens": 30, "info": 0.02}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "layout: the black bowl is right of the plate\nrobot: the gripper is closed, holding the black bowl", "tokens": 39, "info": null}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "Properties: the bowl can hold food, can be filled and emptied; the plate holds food for eating, can be loaded and emptied.", "tokens": 43, "info": 0.01}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: picked up the black bowl\nmemory: none", "tokens": 27, "info": 0.11}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "Past: the black bowl was at <188, 118>.", "tokens": 33, "info": 0.09}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "Current step: place the black bowl on the plate.", "tokens": 27, "info": 0.1}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "Remaining plan: the black bowl on the plate.", "tokens": 26, "info": 0.1}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "action: move to the plate: left, down", "tokens": 26, "info": 0.17}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "action: move to the plate: 13 cm left, 6 cm down", "tokens": 33, "info": 0.22}]}, {"name": "RoboMME", "instruction": "first press both buttons on the table, then pick up the container hiding the blue cube, finally pick up another container hiding the green cube", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 27, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "objects: two white and gray buttons; three white containers; a blue cube; a green cube; a red cube", "tokens": 51, "info": 0.02}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "status: the button at <63, 105> is not pressed; the button at <65, 146> is not pressed; the containers at <93, 92>, <95, 130> and <90, 166> are on the table\nlayout: the buttons are at <63, 105> and <65, 146>; the containers are at <93, 92>, <95, 130> and <90, 166>\nrobot: the gripper is open; the gripper is at x=0.55, y=0.12, z=0.19 m", "tokens": 188, "info": 0.63}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "properties: the button is a pressable mechanical control that can be pressed to trigger an action; the container is a hollow vessel that can hold or cover objects; the cube is a rigid solid block that can be grasped and stacked", "tokens": 73, "info": 0.03}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: pressed 2 buttons", "tokens": 34, "info": 0.36}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>", "tokens": 86, "info": 0.09}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "subgoal: pick up the container that hides the blue cube", "tokens": 40, "info": 0.57}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "next: put down the container, then pick up the container that hides the green cube", "tokens": 45, "info": 0.39}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "motion: move above it, then lower the gripper", "tokens": 39, "info": 1.12}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "displacement: move 4 cm forward and 14 cm down", "tokens": 41, "info": 1.69}]}, {"name": "RoboCasa365", "instruction": "Pick up the kebab skewer and baguette bread, and place them inside the toaster oven. Close the toaster oven door and start by setting the timer.", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 30, "info": null}, {"name": "Appearance", "level": "L1 Perception", "says": "what each object looks like (color; plus shape and material; plus pose and state)", "context": "Objects: the white plate; the red and green kebab skewer; the brown and yellow baguette; the beige toaster oven.", "tokens": 55, "info": null}, {"name": "State, layout, robot", "level": "L1 Perception", "says": "the current state of objects (pressed or not, open or closed, held or not); where the objects are (names, image quadrants or coordinates); the robot itself (gripper position, open or closed)", "context": "status: the toaster oven door is closed; the toaster oven rack is in; the toaster oven is off\nlayout: the plate is on the counter, at the bottom left\nrobot: the gripper is open", "tokens": 74, "info": 0.01}, {"name": "Object properties", "level": "L2 Knowledge", "says": "commonsense properties of a visible object (e.g. whether it can go in the microwave)", "context": "Object properties: the plate is washable and microwavable; the kebab skewer is not washable and microwavable; the baguette is not washable and not microwavable.", "tokens": 65, "info": 0.0}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: slid toaster oven rack out; put baguette in toaster oven; put kebab skewer in toaster oven; slid toaster oven rack in; closed toaster oven", "tokens": 62, "info": 0.09}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: kebab skewer in toaster oven (closed); baguette in toaster oven (closed)", "tokens": 49, "info": 0.0}, {"name": "Next step", "level": "L4 Prediction", "says": "the sub-task to carry out now (object by name, ordinal or coordinates)", "context": "subtask: set the toaster oven timer", "tokens": 39, "info": 0.19}, {"name": "Remaining steps", "level": "L4 Prediction", "says": "the sub-tasks that follow", "context": "remaining plan: start the toaster oven by setting the timer", "tokens": 42, "info": 0.11}, {"name": "Motion direction", "level": "L4 Prediction", "says": "the direction of the next motion", "context": "displacement: move forward, right and down", "tokens": 39, "info": 0.38}, {"name": "Displacement", "level": "L4 Prediction", "says": "the offset to the next grasp or release point (centimetres, or coarse directions)", "context": "displacement: move 20 cm forward, 15 cm right and 15 cm down", "tokens": 51, "info": 0.78}]}, {"name": "LIBERO-Mem", "instruction": "pick up the bowl and place it back on the plate", "items": [{"name": "Instruction only", "level": "", "says": "nothing is added: the policy reads the task instruction alone", "context": "", "tokens": 11, "info": null}, {"name": "Past actions", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions", "context": "progress: picked up the bowl 1 time", "tokens": 21, "info": 0.14}, {"name": "Past observations", "level": "L3 Memory", "says": "what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "memory: the bowl came from the plate now at <170, 133>", "tokens": 32, "info": 0.16}, {"name": "Past actions and observations", "level": "L3 Memory", "says": "how far the task has got: which steps are done, how many repetitions; what was seen earlier and is no longer visible (where an object was hidden, which object was highlighted)", "context": "progress: picked up the bowl 1 time\nmemory: the bowl came from the plate now at <170, 133>", "tokens": 42, "info": 0.23}]}], "formats": [{"name": "Memory text, default", "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>", "tokens": 93}, {"name": "Memory text, ×2", "context": "", "tokens": 160}, {"name": "Memory text, ×4", "context": "", "tokens": 257}, {"name": "Memory text, padded", "context": "progress: pressed 2 buttons\nmemory: the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130> ; the robot model is the panda with a wrist camera from the maniskill library; the episode is part of the robomme benchmark; the camera images are sharp and free of blur; the scene contains no liquids; the robot arm is mounted at a fixed height; the simulator advances in small fixed steps; [...] the table is a static object; the physics engine of the simulator is sapien; the objects do not deform when touched; the objects in the scene are simulated as rigid bodies; the table stands on a large flat ground plane; the scene is simulated with the maniskill framework; the simulator advances in small fixed steps; [...] gravity pulls loose objects toward the ground; the gripper fingers are rigid links; the arm is a", "tokens": 1009}, {"name": "Memory text, JSON", "context": "{\"progress\":\"pressed 2 buttons\",\"memory\":\"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\"}", "tokens": 95}, {"name": "Memory text, code", "context": "(:progress \"pressed 2 buttons\") (:memory \"the blue cube was hidden under the container now at <90, 166>; the green cube was hidden under the container now at <93, 92>; the red cube was hidden under the container now at <95, 130>\")", "tokens": 95}, {"name": "Next step, by name", "context": "subgoal: pick up the container that hides the blue cube", "tokens": 40}, {"name": "Next step, by ordinal", "context": "subgoal: pick up the container 3rd from the left that hides the blue cube", "tokens": 46}, {"name": "Next step, by coordinates", "context": "subgoal: pick up the container at <90, 166> that hides the blue cube", "tokens": 50}], "cases": [{"title": "Correct target", "policy": "π0.5", "outcome": "Solved in 249 steps and 25 calls", "instruction": "first press the button, then pick up the container hiding the red cube", "frames": [{"src": "assets/qual/qual_ButtonUnmask_ep005_step000.png", "step": 0, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step040.png", "step": 40, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step100.png", "step": 100, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep005_step240.png", "step": 240, "shown": true}], "planner_head": "Planner, step 240", "truth_head": "Ground truth, step 240", "rows": [{"line": "subgoal", "planner": "pick up the container that hides the red cube", "truth": "pick up the container that hides the red cube", "mark": "="}, {"line": "motion", "planner": "lift, then carry it", "truth": "lift, then carry it", "mark": "="}, {"line": "displacement", "planner": "stay at the target", "truth": "stay at the target", "mark": "="}, {"line": "progress", "planner": "pressed the button", "truth": "pressed the button", "mark": "="}, {"line": "memory", "planner": "the blue cube was hidden under the container now at &lt;135, 130&gt;; the green cube was hidden under the container now at &lt;89, 158&gt;; the red cube was hidden under the container now at &lt;86, 98&gt;", "truth": "the blue cube was hidden under the container now at &lt;135, 129&gt;; the green cube was hidden under the container now at &lt;89, 154&gt;; the red cube was hidden under the container now at &lt;86, 99&gt;", "mark": "≈"}, {"line": "status", "planner": "<span class=\"wrong\">the button at &lt;64, 122&gt; is not pressed;<\/span> the container at &lt;86, 98&gt; is lifted; the containers at &lt;135, 130&gt; and &lt;89, 158&gt; are on the table", "truth": "the container at &lt;86, 99&gt; is lifted; the containers at &lt;135, 129&gt; and &lt;89, 154&gt; are on the table", "mark": "×"}]}, {"title": "Premature completion", "policy": "π0.5", "outcome": "Failed after 652 steps and 66 calls", "instruction": "first press the button, then pick up the container hiding the green cube", "frames": [{"src": "assets/qual/qual_ButtonUnmask_ep010_step000.png", "step": 0, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep010_step100.png", "step": 100, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep010_step540.png", "step": 540, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep010_step550.png", "step": 550, "shown": true}, {"src": "assets/qual/qual_ButtonUnmask_ep010_step650.png", "step": 650, "shown": false}], "planner_head": "Planner, step 550", "truth_head": "Ground truth, step 550", "rows": [{"line": "subgoal", "planner": "<span class=\"wrong\">All tasks completed<\/span>", "truth": "<span class=\"right\">pick up the container that hides the green cube<\/span>", "mark": "×"}, {"line": "motion", "planner": "<span class=\"wrong\">stay still<\/span>", "truth": "<span class=\"right\">open the gripper, then move above it<\/span>", "mark": "×"}, {"line": "displacement", "planner": "<span class=\"wrong\"><i>(not written)<\/i><\/span>", "truth": "<span class=\"right\">move 17 cm back, 14 cm right and 14 cm down<\/span>", "mark": "×"}, {"line": "progress", "planner": "pressed the button; <span class=\"wrong\">lifted 1 container<\/span>", "truth": "pressed the button", "mark": "×"}, {"line": "memory", "planner": "the blue cube was hidden under the container now at <span class=\"wrong\">&lt;81, 153&gt;;<\/span> the green cube was hidden under the container now at &lt;93, 98&gt;; the red cube was hidden under the container now at &lt;67, 171&gt;", "truth": "the blue cube was hidden under the container now at <span class=\"right\">&lt;126, 143&gt;;<\/span> the green cube was hidden under the container now at &lt;94, 100&gt;; the red cube was hidden under the container now at &lt;66, 170&gt;", "mark": "×"}, {"line": "status", "planner": "<span class=\"wrong\">the button at &lt;63, 119&gt; is not pressed; the container at &lt;81, 153&gt; is lifted;<\/span> the containers at <span class=\"wrong\">&lt;93, 98&gt;<\/span> and &lt;116, 181&gt; are on the table", "truth": "the containers at <span class=\"right\">&lt;94, 100&gt;, &lt;126, 143&gt;<\/span> and &lt;115, 182&gt; are on the table", "mark": "×"}]}, {"title": "Wrong container", "policy": "π0.5", "outcome": "Failed after 262 steps and 27 calls", "instruction": "first press the button, then pick up the container hiding the red cube, finally pick up another container hiding the blue cube", "frames": [{"src": "assets/qual/qual_ButtonUnmask_ep035_step000.png", "step": 0, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep035_step090.png", "step": 90, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep035_step250.png", "step": 250, "shown": false}, {"src": "assets/qual/qual_ButtonUnmask_ep035_step260.png", "step": 260, "shown": true}], "planner_head": "Planner, step 260", "truth_head": "Ground truth, step 260", "rows": [{"line": "subgoal", "planner": "<span class=\"wrong\">put down<\/span> the container", "truth": "<span class=\"right\">pick up<\/span> the container <span class=\"right\">that hides the red cube<\/span>", "mark": "×"}, {"line": "next", "planner": "pick up the container that hides the blue cube", "truth": "<span class=\"right\">put down the container, then<\/span> pick up the container that hides the blue cube", "mark": "×"}, {"line": "motion", "planner": "<span class=\"wrong\">lift, then carry it<\/span>", "truth": "<span class=\"right\">stay still<\/span>", "mark": "×"}, {"line": "displacement", "planner": "<span class=\"wrong\"><i>(not written)<\/i><\/span>", "truth": "<span class=\"right\">move 4 cm back, 20 cm right and 10 cm down<\/span>", "mark": "×"}, {"line": "progress", "planner": "pressed the button; <span class=\"wrong\">lifted 1 container<\/span>", "truth": "pressed the button", "mark": "×"}, {"line": "memory", "planner": "the blue cube was hidden under the container now at &lt;64, 160&gt;; the green cube was hidden under the container now at <span class=\"wrong\">&lt;84, 192&gt;;<\/span> the red cube was hidden under the container now at &lt;100, 112&gt;", "truth": "the blue cube was hidden under the container now at &lt;63, 160&gt;; the green cube was hidden under the container now at <span class=\"right\">&lt;92, 187&gt;;<\/span> the red cube was hidden under the container now at &lt;100, 113&gt;", "mark": "×"}, {"line": "status", "planner": "the button at &lt;70, 122&gt; is not pressed; the container at <span class=\"wrong\">&lt;84, 192&gt;<\/span> is lifted; the containers at &lt;130, 70&gt;, &lt;67, 85&gt;, &lt;100, 112&gt; and <span class=\"wrong\">&lt;135, 132&gt;<\/span> are on the table", "truth": "the button at &lt;70, 121&gt; is not pressed; the container at <span class=\"right\">&lt;92, 187&gt;<\/span> is lifted; the containers at &lt;131, 72&gt;, &lt;67, 87&gt;, &lt;100, 113&gt;, <span class=\"right\">&lt;137, 135&gt;<\/span> and <span class=\"right\">&lt;63, 160&gt;<\/span> are on the table", "mark": "×"}]}]}</script>
 <script src="assets/curves.js"></script>
 <script src="assets/page.js"></script>
+<script>// Keep zoom inside the article. A fixed-position overlay would open far off screen in a tall embedded post.
+(() => {
+  function crop(img,x,y,w,h) {
+    const wrap=document.createElement('div'), copy=img.cloneNode(false);
+    wrap.className='plot-window';
+    wrap.style.aspectRatio=(w*Number(img.getAttribute("width")))/(h*Number(img.getAttribute("height")));
+    copy.removeAttribute('id');
+    copy.removeAttribute('data-plot');
+    copy.alt='';
+    Object.assign(copy.style,{width:10000/w+'%',left:-100*x/w+'%',top:-100*y/h+'%'});
+    wrap.append(copy);
+    return wrap;
+  }
+  const panels={
+    architectures:[[0,0,35.5,100],[38.1,0,35.5,100],[75,0,25,100]],
+    radar:[[0,0,32.2,91],[32.2,0,32.7,91],[64.9,0,35.1,91]],
+    testtime:[[0,10,35.2,90],[35.2,10,32.5,90],[67.7,10,32.3,90]]
+  };
+  const legends={
+    radar:[[15.5,91,38.5,9],[54,91,29,9]],
+    testtime:[[9.7,3,38,5.1],[47.7,3,48.2,5.1]]
+  };
+  document.querySelectorAll('figure.wide img[data-plot]').forEach((img,i)=>{
+    const kind=img.dataset.plot;
+    let viewport=img.closest('.img-wrap');
+    if (!viewport) {
+      viewport=document.createElement('div');
+      img.before(viewport);
+      viewport.append(img);
+    }
+    viewport.classList.add('cv-viewport');
+    viewport.id='chart-'+i;
+    let end=viewport;
+    if (panels[kind]) {
+      const stack=document.createElement('div');
+      stack.className='cv-panel-stack';
+      stack.setAttribute('role','img');
+      stack.setAttribute('aria-label',img.alt);
+      for (const coords of panels[kind]) stack.append(crop(img,...coords));
+      if (legends[kind]) {
+        const key=document.createElement('div');
+        key.className='cv-legend';
+        const width=Math.max(...legends[kind].map(c=>c[2]));
+        for (const coords of legends[kind]) {
+          const line=crop(img,...coords);
+          line.style.width=100*coords[2]/width+'%';
+          line.style.margin='auto';
+          key.append(line);
+        }
+        stack.append(key);
+      }
+      viewport.classList.add('has-panels');
+      viewport.after(stack);
+      if (kind==='architectures') {
+        stack.lastChild.style.width='71%';
+        stack.lastChild.style.margin='auto';
+      }
+      end=stack;
+      stack.addEventListener('click',()=>toggle(true));
+    }
+    const button=document.createElement('button');
+    button.type='button';
+    button.className='cv-expand';
+    button.textContent='Enlarge figure';
+    button.setAttribute('aria-controls',viewport.id);
+    button.setAttribute('aria-expanded','false');
+    end.after(button);
+    function toggle(expanded) {
+      const before=button.getBoundingClientRect().top;
+      viewport.classList.toggle('zoomed',expanded);
+      viewport.scrollLeft=0;
+      viewport.scrollTop=0;
+      viewport.tabIndex=expanded?0:-1;
+      button.textContent=expanded?'Fit figure':'Enlarge figure';
+      button.setAttribute('aria-expanded',String(expanded));
+      if (expanded) viewport.scrollIntoView({block:'nearest',behavior:'instant'});
+      else if(window.self===window.top) window.scrollBy({top:button.getBoundingClientRect().top-before,behavior:'instant'});
+    }
+    function flip(){toggle(!viewport.classList.contains('zoomed'))}
+    button.addEventListener('click',flip);
+    img.addEventListener('click',flip);
+    viewport.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);button.focus()}});
+  });
+})();
+</script>
 </body>
 </html>

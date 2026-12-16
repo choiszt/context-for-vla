@@ -16,6 +16,17 @@
     });
   }
 
+  var menu = document.querySelector('.menu');
+  function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
+  menu.addEventListener('click', function () {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  $('sections').addEventListener('click', closeMenu);
+  document.addEventListener('click', function (ev) { if (!ev.target.closest('nav.top')) closeMenu(); });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { closeMenu(); menu.focus(); }
+  });
+
   // which kind of context each benchmark opens on: the one its largest gains come from
   var START = { 'LIBERO': 'Displacement', 'RoboMME': 'Past observations', 'RoboCasa365': 'Displacement',
                 'LIBERO-Mem': 'Past actions and observations' };
@@ -77,6 +88,24 @@
     if (i === 0) { showFormat(f, b); }
   });
 
+  // The three views come from the same successful episode shown in the appendix.
+  var captions = {
+    0: 'The red cube is on the left in the front camera.',
+    100: 'The cubes are hidden. Select Earlier to see them.',
+    240: 'The gripper lifts the left container, revealing the red cube.'
+  };
+  var views = document.querySelectorAll('.replay button');
+  views.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var step = Number(button.dataset.step);
+      var frame = data.cases[0].frames.find(function (f) { return f.step === step; });
+      views.forEach(function (b) { b.setAttribute('aria-pressed', String(b === button)); });
+      $('demo-frame').src = frame.src;
+      $('demo-frame').alt = captions[step];
+      $('demo-caption').textContent = 'Step ' + step + ' · ' + captions[step];
+    });
+  });
+
   // ---- case studies: closed-loop episodes ----------------------------------------------------------------
   var caseTabs = $('case-tabs');
   function showCase(c, button) {
@@ -87,6 +116,13 @@
     head.appendChild(b); head.appendChild(document.createTextNode(' · ' + c.outcome));
     $('case-inst').textContent = '“' + c.instruction + '”';
     var frames = $('case-frames'); frames.textContent = '';
+    var notes = {
+      'Correct target': 'The planner remembers the locations to within four pixels. The robot lifts the container hiding the red cube.',
+      'Premature completion': 'At step 550 the planner declares completion while the target is still on the table. The robot later lifts the container hiding the blue cube.',
+      'Wrong container': 'The robot lifts the container hiding the green cube first. At step 260 the planner moves on to putting it down, although the red cube is still hidden.'
+    };
+    $('case-note').textContent = notes[c.title];
+    frames.style.setProperty('--count', c.frames.length);
     c.frames.forEach(function (f) {
       var fig = document.createElement('figure'), img = document.createElement('img'), cap = document.createElement('figcaption');
       if (f.shown) { fig.className = 'shown'; }
@@ -282,11 +318,15 @@
   copy.addEventListener('click', function () {
     var text = $('bibtex').textContent;
     var done = function () { copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done); }
-    else {
+    function selectCitation() {
       var r = document.createRange(); r.selectNodeContents($('bibtex'));
       var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-      try { document.execCommand('copy'); done(); } catch (e) { /* selection stays for a manual copy */ }
+      try { if (document.execCommand('copy')) { done(); return; } } catch (e) { /* keep selection */ }
+      copy.textContent = 'Selected';
+      setTimeout(function () { copy.textContent = 'Copy'; }, 1600);
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, selectCitation);
+    } else { selectCitation(); }
   });
 })();
