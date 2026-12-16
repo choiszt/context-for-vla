@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  🤗 Hugging Face &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B">Planner 9B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B">Planner 27B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">Training curves &amp; results</a>
+  🤗 <a href="https://huggingface.co/collections/Choiszt/context-for-vla-6b2260a3ec144a02458752b7">HF Collection</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B">Planner 9B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B">Planner 27B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Annotations">Annotations</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Planner-SFT">Planner SFT</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">Training curves &amp; results</a>
 </p>
 
 <p align="center">
@@ -176,6 +176,8 @@ These policies train on ground-truth text. Each row covers 350 episodes on seven
 
 - [Policy results](results/policies.csv) cover 453 policies. The [data guide](results/README.md) explains the evaluation batches and the gain columns.
 - [Planner 9B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B) and [Planner 27B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B) are the fine-tuned Qwen3.5 checkpoints. Each model card includes the RoboMME prompts.
+- [Frame annotations](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Annotations) provide reference context for 13,597,684 frames from 19,917 demonstrations across all four benchmarks.
+- [Planner SFT](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Planner-SFT) provides the prompts, targets and image indices for 34,338 training calls and 1,791 validation calls. Each call has a natural-language and a code-style example. The data cards explain how to align frames with the original demonstrations.
 - [Training curves and results](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results) include 711,914 logged steps. Use `policy_id` to join the curves to the [policy table on Hugging Face](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results/blob/main/data/policies.csv).
 - [Planner results](results/closed_loop.csv) give the full-context, next-step and LIBERO-Plus comparisons.
 - [Context examples](docs/examples.md) include prompt lengths and format variants, also available as [JSON](results/context_examples.json).
