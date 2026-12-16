@@ -66,10 +66,15 @@ h1 { font: 600 clamp(34px, 5.2vw, 56px)/1.08 var(--serif); letter-spacing: -.024
 .author sup { color: var(--text-2); }
 .affil { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.links svg { flex: none; display: block; }
+.abstract-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 18px; }
+.abstract-head h2 { margin-bottom: 0; }
+.abstract-head a { font-size: 14px; font-weight: 550; text-decoration: none; }
+.abstract-head a:hover { text-decoration: underline; }
 .resources { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; margin: 14px auto 0;
   font-size: 15px; font-weight: 500; }
 .resources a { white-space: nowrap; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 17px; border-radius: 9px; font-size: 15px;
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 17px; border-radius: 9px; font-size: 15px;
   font-weight: 550; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
   color: var(--text-2); text-decoration: none; transition: color .15s, background-color .15s, border-color .15s; }
 .btn:hover { border-color: var(--line-strong); color: var(--accent); }
@@ -266,6 +271,10 @@ footer { border-top: 1px solid var(--line); padding: 28px 24px 48px; text-align:
   .navlinks { margin-left: 0; }
   figure.wide img, figure.mid img { padding: 8px; }
 }
+@media (max-width: 630px) {
+  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 344px; margin-inline: auto; }
+  .links .btn { padding-inline: 4px; gap: 6px; white-space: nowrap; }
+}
 @media (max-width: 560px) {
   .wrap { padding-inline: 18px; }
   nav.top { padding-inline: 18px; }
@@ -273,12 +282,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 24px 48px; text-align:
   .subtitle { font-size: 16px; margin-bottom: 18px; text-wrap: balance; }
   .authors { font-size: 15px; }
   .affil { font-size: 13px; margin-bottom: 20px; text-wrap: balance; }
-  .links { max-width: 290px; margin-inline: auto; }
+
   .experiment { padding: 24px 0; margin-bottom: 30px; gap: 14px; }
   .experiment p { margin-bottom: 10px; }
   .experiment h2 { margin-bottom: 12px; }
   .experiment .replay .seg button { padding: 8px; font-size: 13px; }
-  .experiment .replay .seg { display: flex; width: max-content; margin-inline: auto; }
+  .experiment .replay .seg { display: flex; }
   .explorer, .viz-root { padding: 12px; }
   .frames figure:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; }
   .bib pre { font-size: 12px; padding: 48px 12px 16px; }
