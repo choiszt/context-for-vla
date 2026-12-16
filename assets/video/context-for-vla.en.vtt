@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.415 --> 00:00:02.337 line:1.4%
+Keep an eye on the red cube.
+
+00:00:03.625 --> 00:00:04.740 line:1.4%
+Now, which cover
+
+00:00:04.740 --> 00:00:06.059 line:1.4%
+should the robot lift?
+
+00:00:06.755 --> 00:00:08.570 line:1.4%
+All three covers are white.
+
+00:00:08.715 --> 00:00:10.765 line:1.4%
+The button gives us no clue, either.
+
+00:00:10.955 --> 00:00:13.090 line:1.4%
+But you saw the red cube on the left.
+
+00:00:13.315 --> 00:00:14.510 line:1.4%
+Now tell the gripper
+
+00:00:14.510 --> 00:00:15.983 line:1.4%
+exactly how to move.
+
+00:00:16.085 --> 00:00:17.160 line:1.4%
+Success jumps
+
+00:00:17.160 --> 00:00:19.457 line:1.4%
+by over 65 percentage points.
+
+00:00:19.765 --> 00:00:21.452 line:1.4%
+Would a longer message help?
+
+00:00:21.585 --> 00:00:23.650 line:1.4%
+At a fixed length, more facts
+
+00:00:23.650 --> 00:00:26.387 line:1.4%
+raised success from 18% to 63%.
+
+00:00:26.885 --> 00:00:28.810 line:1.4%
+Using four times as many words
+
+00:00:28.810 --> 00:00:30.748 line:1.4%
+for the same facts didn't help.
+
+00:00:31.235 --> 00:00:32.300 line:1.4%
+A planner could just
+
+00:00:32.300 --> 00:00:33.391 line:1.4%
+name the target.
+
+00:00:34.425 --> 00:00:35.890 line:1.4%
+But saying “leftmost”
+
+00:00:35.890 --> 00:00:37.776 line:1.4%
+helped all six model families.
+
+00:00:38.495 --> 00:00:39.940 line:1.4%
+Across sixteen tasks,
+
+00:00:39.940 --> 00:00:41.960 line:1.4%
+five of the six did even better
+
+00:00:41.960 --> 00:00:43.937 line:1.4%
+with exact pixel coordinates.
+
+00:00:44.685 --> 00:00:45.980 line:1.4%
+What happens when we use
+
+00:00:45.980 --> 00:00:47.140 line:1.4%
+a real planner?
+
+00:00:47.465 --> 00:00:48.620 line:1.4%
+Both models struggled
+
+00:00:48.620 --> 00:00:50.517 line:1.4%
+when trained on perfect text.
+
+00:00:50.835 --> 00:00:52.600 line:1.4%
+Training on the planner's own text
+
+00:00:52.600 --> 00:00:53.567 line:1.4%
+worked better.
+
+00:00:53.685 --> 00:00:57.143 line:1.4%
+For π₀.₅, success more than tripled.
+
+00:00:57.935 --> 00:00:59.217 line:1.4%
+There's the cube.
+
+00:00:59.295 --> 00:01:01.601 line:1.4%
+Let the planner identify the target.
+
+00:01:01.745 --> 00:01:02.900 line:1.4%
+Train the robot
+
+00:01:02.900 --> 00:01:04.840 line:1.4%
+on what the planner actually says.
