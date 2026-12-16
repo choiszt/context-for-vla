@@ -74,13 +74,21 @@
     }
   });
 
+  // A direct link to the study should reveal it even if the user folded it before.
+  function openStudy(hash) {
+    if (hash === '#design' || hash === '#formats') $(hash.slice(1)).open = true;
+  }
+  openStudy(location.hash);
+  window.addEventListener('hashchange', function () { openStudy(location.hash); });
+  document.querySelector('a[href="#design"]').addEventListener('click', function () { openStudy('#design'); });
+
   var fmBox = $('fm-tabs');
+  $('fm-inst').textContent = data.benchmarks.find(function (b) { return b.name === 'RoboMME'; }).instruction;
   function showFormat(f, button) {
     select(fmBox, button);
-    var ctx = $('fm-ctx');
-    if (f.context) { ctx.textContent = f.context; ctx.className = 'ctx plain'; }
-    else { ctx.textContent = 'the same facts as the default text, in longer sentences'; ctx.className = 'ctx plain empty'; }
-    $('fm-tok').innerHTML = '<b>' + f.tokens + '</b> tokens';
+    $('fm-ctx').textContent = f.context;
+    $('fm-tok').textContent = f.tokens + ' tokens including the instruction.' +
+      (f.context.includes('[...]') ? ' The paper shows three excerpts. Brackets mark omitted padding.' : '');
   }
   data.formats.forEach(function (f, i) {
     var b = tab(f.name, function () { showFormat(f, b); });

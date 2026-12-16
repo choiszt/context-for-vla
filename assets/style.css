@@ -146,7 +146,21 @@ figure.wide img, figure.mid img { border: 1px solid var(--line); border-radius: 
 .prompt .ctx.empty { color: var(--muted); font-family: var(--sans); font-style: italic; background: transparent; border-left-color: var(--line); }
 .prompt .ctx.plain { margin-top: 0; }
 .ex-meta { display: grid; grid-template-columns: 1.7fr 1fr 1fr; gap: 14px; margin: 14px 0 0; }
-.formats .ex-meta { grid-template-columns: 1fr; }
+#context { padding-bottom: 0; }
+.study-fold { border-top: 1px solid var(--line-strong); scroll-margin-top: 64px; }
+.study-fold:last-child { border-bottom: 1px solid var(--line-strong); }
+#explorer + .study-fold { margin-top: 32px; }
+.study-fold summary { display: flex; align-items: center; gap: 14px; padding: 18px 0; cursor: pointer;
+  list-style: none; font: 600 clamp(17px, 2.1vw, 20px)/1.35 var(--sans); color: var(--ink); }
+.study-fold summary::-webkit-details-marker { display: none; }
+.study-fold summary::before { content: ""; width: 8px; height: 8px; flex: none; margin-left: 3px;
+  border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+.study-fold[open] summary::before { transform: translateY(-2px) rotate(45deg); }
+.study-fold summary:hover { color: var(--accent); }
+.study-fold summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.study-fold > p { max-width: 810px; margin-top: 0; }
+.study-fold[open] { padding-bottom: 22px; }
+.formats .note { margin-top: 12px; }
 .ex-meta dt { font-size: 12.5px; color: var(--muted); margin-bottom: 2px; }
 .ex-meta dd { margin: 0; font-size: 15px; }
 .ex-meta dd b { font: 600 22px var(--serif); }

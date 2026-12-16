@@ -1,100 +1,157 @@
 WEBVTT
 
-00:00:00.415 --> 00:00:02.337 line:1.4%
+00:00:00.465 --> 00:00:02.429 line:1.4%
 Keep an eye on the red cube.
 
-00:00:03.625 --> 00:00:04.740 line:1.4%
+00:00:03.535 --> 00:00:04.670 line:1.4%
 Now, which cover
 
-00:00:04.740 --> 00:00:06.059 line:1.4%
+00:00:04.670 --> 00:00:06.011 line:1.4%
 should the robot lift?
 
-00:00:06.755 --> 00:00:08.570 line:1.4%
+00:00:06.445 --> 00:00:08.089 line:1.4%
+What should a planner tell it?
+
+00:00:09.435 --> 00:00:11.190 line:1.4%
 All three covers are white.
 
-00:00:08.715 --> 00:00:10.765 line:1.4%
-The button gives us no clue, either.
+00:00:11.190 --> 00:00:13.085 line:1.4%
+That hardly narrows it down.
 
-00:00:10.955 --> 00:00:13.090 line:1.4%
-But you saw the red cube on the left.
+00:00:13.535 --> 00:00:14.870 line:1.4%
+But you remember the cube
 
-00:00:13.315 --> 00:00:14.510 line:1.4%
-Now tell the gripper
+00:00:14.870 --> 00:00:15.990 line:1.4%
+was on the left.
 
-00:00:14.510 --> 00:00:15.983 line:1.4%
-exactly how to move.
+00:00:16.585 --> 00:00:18.140 line:1.4%
+Adding clues only at test time
 
-00:00:16.085 --> 00:00:17.160 line:1.4%
-Success jumps
+00:00:18.140 --> 00:00:19.275 line:1.4%
+did little.
 
-00:00:17.160 --> 00:00:19.457 line:1.4%
-by over 65 percentage points.
+00:00:19.725 --> 00:00:20.760 line:1.4%
+After training,
 
-00:00:19.765 --> 00:00:21.452 line:1.4%
-Would a longer message help?
+00:00:20.760 --> 00:00:22.060 line:1.4%
+appearance cues
 
-00:00:21.585 --> 00:00:23.650 line:1.4%
+00:00:22.060 --> 00:00:23.695 line:1.4%
+added two points for one model.
+
+00:00:23.985 --> 00:00:25.250 line:1.4%
+Past observations
+
+00:00:25.250 --> 00:00:26.504 line:1.4%
+added twenty-nine.
+
+00:00:28.015 --> 00:00:29.490 line:1.4%
+Did the models just ignore
+
+00:00:29.490 --> 00:00:30.705 line:1.4%
+the descriptions?
+
+00:00:31.015 --> 00:00:32.250 line:1.4%
+We trained a probe
+
+00:00:32.250 --> 00:00:33.340 line:1.4%
+to predict motion
+
+00:00:33.340 --> 00:00:34.835 line:1.4%
+from inside each model.
+
+00:00:35.165 --> 00:00:36.740 line:1.4%
+Even scene descriptions
+
+00:00:36.740 --> 00:00:38.388 line:1.4%
+left a measurable signal.
+
+00:00:38.925 --> 00:00:40.630 line:1.4%
+But for five of six models,
+
+00:00:40.630 --> 00:00:42.230 line:1.4%
+memory added little information
+
+00:00:42.230 --> 00:00:43.535 line:1.4%
+about motion.
+
+00:00:43.935 --> 00:00:45.530 line:1.4%
+Give them the move itself,
+
+00:00:45.530 --> 00:00:46.881 line:1.4%
+and all six improve.
+
+00:00:48.435 --> 00:00:49.480 line:1.4%
+So, how much should
+
+00:00:49.480 --> 00:00:50.613 line:1.4%
+the planner say?
+
+00:00:51.085 --> 00:00:53.050 line:1.4%
 At a fixed length, more facts
 
-00:00:23.650 --> 00:00:26.387 line:1.4%
-raised success from 18% to 63%.
+00:00:53.050 --> 00:00:53.990 line:1.4%
+raised success
 
-00:00:26.885 --> 00:00:28.810 line:1.4%
-Using four times as many words
+00:00:53.990 --> 00:00:55.951 line:1.4%
+from 18% to 63%.
 
-00:00:28.810 --> 00:00:30.748 line:1.4%
-for the same facts didn't help.
+00:00:56.385 --> 00:00:58.080 line:1.4%
+Four times as many words
 
-00:00:31.235 --> 00:00:32.300 line:1.4%
-A planner could just
+00:00:58.080 --> 00:00:59.260 line:1.4%
+for the same facts?
 
-00:00:32.300 --> 00:00:33.391 line:1.4%
-name the target.
+00:00:59.260 --> 00:01:00.504 line:1.4%
+No improvement.
 
-00:00:34.425 --> 00:00:35.890 line:1.4%
-But saying “leftmost”
+00:01:00.935 --> 00:01:02.650 line:1.4%
+Yet switching formats hurt
 
-00:00:35.890 --> 00:00:37.776 line:1.4%
-helped all six model families.
+00:01:02.650 --> 00:01:04.755 line:1.4%
+in 64 of 66 tests.
 
-00:00:38.495 --> 00:00:39.940 line:1.4%
-Across sixteen tasks,
+00:01:05.125 --> 00:01:07.132 line:1.4%
+Keep it short and consistent.
 
-00:00:39.940 --> 00:00:41.960 line:1.4%
-five of the six did even better
+00:01:08.545 --> 00:01:09.680 line:1.4%
+Those clues came from
 
-00:00:41.960 --> 00:00:43.937 line:1.4%
-with exact pixel coordinates.
+00:01:09.680 --> 00:01:11.030 line:1.4%
+the simulator.
 
-00:00:44.685 --> 00:00:45.980 line:1.4%
-What happens when we use
+00:01:11.030 --> 00:01:12.941 line:1.4%
+A real planner makes mistakes.
 
-00:00:45.980 --> 00:00:47.140 line:1.4%
-a real planner?
+00:01:13.415 --> 00:01:14.750 line:1.4%
+So we trained on what
 
-00:00:47.465 --> 00:00:48.620 line:1.4%
-Both models struggled
+00:01:14.750 --> 00:01:16.211 line:1.4%
+the planner actually wrote.
 
-00:00:48.620 --> 00:00:50.517 line:1.4%
-when trained on perfect text.
+00:01:16.495 --> 00:01:17.740 line:1.4%
+With full context,
 
-00:00:50.835 --> 00:00:52.600 line:1.4%
-Training on the planner's own text
+00:01:17.740 --> 00:01:19.560 line:1.4%
+that beat instructions alone
 
-00:00:52.600 --> 00:00:53.567 line:1.4%
-worked better.
+00:01:19.560 --> 00:01:21.745 line:1.4%
+by 15 to 35 points.
 
-00:00:53.685 --> 00:00:57.143 line:1.4%
-For π₀.₅, success more than tripled.
+00:01:22.115 --> 00:01:23.500 line:1.4%
+For just the next step,
 
-00:00:57.935 --> 00:00:59.217 line:1.4%
-There's the cube.
+00:01:23.500 --> 00:01:24.910 line:1.4%
+even training on perfect
 
-00:00:59.295 --> 00:01:01.601 line:1.4%
-Let the planner identify the target.
+00:01:24.910 --> 00:01:26.170 line:1.4%
+examples helped.
 
-00:01:01.745 --> 00:01:02.900 line:1.4%
-Train the robot
+00:01:27.575 --> 00:01:28.970 line:1.4%
+So, back to our cube.
 
-00:01:02.900 --> 00:01:04.840 line:1.4%
-on what the planner actually says.
+00:01:28.970 --> 00:01:30.265 line:1.4%
+What would you say?
+
+00:01:31.055 --> 00:01:32.955 line:1.4%
+Lift the cover on the left.
