@@ -16,6 +16,34 @@
     });
   }
 
+  // Keep the caption clear of the controls on small screens and when paused.
+  // Only replace the embedded caption strip once the timed text has loaded.
+  function showVideoSubtitles(figure) {
+    var video = figure.querySelector('video');
+    var source = video.querySelector('track[kind="metadata"]');
+    var line = figure.querySelector('.video-subtitle');
+    if (!source || !source.track || !line || !window.CSS ||
+        !CSS.supports('aspect-ratio', '1920 / 974') || !CSS.supports('object-fit', 'cover')) return;
+    var track = source.track;
+    function update() {
+      var cue = track.activeCues && track.activeCues[0];
+      line.textContent = cue ? cue.text : (video.ended || (!video.currentTime && video.paused)
+        ? 'What Should a Planner Tell an Action Model?' : '');
+    }
+    function ready() {
+      if (!track.cues || !track.cues.length) return;
+      figure.classList.add('with-subtitles');
+      line.hidden = false;
+      update();
+    }
+    source.addEventListener('load', ready);
+    track.addEventListener('cuechange', update);
+    ['play', 'seeked', 'ended'].forEach(function (event) { video.addEventListener(event, update); });
+    track.mode = 'hidden';
+    if (source.readyState === 2) ready();
+  }
+  if ($('video')) showVideoSubtitles($('video'));
+
   var menu = document.querySelector('.menu');
   function closeMenu() { menu.setAttribute('aria-expanded', 'false'); }
   menu.addEventListener('click', function () {
