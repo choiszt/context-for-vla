@@ -1,127 +1,127 @@
 WEBVTT
 
-00:00:00.175 --> 00:00:01.570
-The planner sets a goal.
+00:00:00.165 --> 00:00:01.760
+A planner sets the goal,
 
-00:00:01.570 --> 00:00:04.047
-The VLA controls the robot.
+00:00:01.760 --> 00:00:04.370
+and a VLA controls the robot.
 
-00:00:04.047 --> 00:00:05.946
-What should the planner tell it?
+00:00:04.370 --> 00:00:06.185
+So what should the planner tell it?
 
-00:00:06.491 --> 00:00:07.826
-Watch the red cube.
+00:00:06.490 --> 00:00:08.655
+See that red cube? Now it's hidden.
 
-00:00:07.826 --> 00:00:09.029
-Now it's hidden.
+00:00:08.655 --> 00:00:10.275
+Imagine you're the planner.
 
-00:00:09.029 --> 00:00:11.227
-Consider four kinds of context.
+00:00:10.275 --> 00:00:12.150
+You could describe the white covers,
 
-00:00:11.227 --> 00:00:13.526
-Perception. All three covers are white.
+00:00:12.150 --> 00:00:14.520
+or explain that they can be lifted.
 
-00:00:13.526 --> 00:00:15.707
-Knowledge. Each cover can be lifted.
+00:00:14.520 --> 00:00:16.570
+You could recall where the cube was,
 
-00:00:15.707 --> 00:00:18.014
-Memory. The red cube was on the left.
+00:00:16.570 --> 00:00:18.770
+or just say, “Lift the left cover.”
 
-00:00:18.014 --> 00:00:20.126
-Prediction. Lift the left cover.
+00:00:19.165 --> 00:00:20.880
+To compare those messages,
 
-00:00:20.691 --> 00:00:22.866
-Two probes measure how much context
+00:00:20.880 --> 00:00:22.850
+we measure how much each one helps us
 
-00:00:22.866 --> 00:00:25.488
-reduces errors in predicting motion.
+00:00:22.850 --> 00:00:24.968
+predict the robot's next move.
 
-00:00:25.488 --> 00:00:27.303
-The text probe compares predictions
+00:00:24.968 --> 00:00:26.363
+First, we add the text
 
-00:00:27.303 --> 00:00:28.863
-with and without the message.
+00:00:26.363 --> 00:00:28.703
+without showing the probe any images.
 
-00:00:28.863 --> 00:00:30.325
-No images.
+00:00:28.703 --> 00:00:31.183
+Then we look inside two policies.
 
-00:00:30.325 --> 00:00:32.490
-The feature probe compares two policies
+00:00:31.183 --> 00:00:32.983
+Is motion easier to predict
 
-00:00:32.490 --> 00:00:33.847
-from the same family.
+00:00:32.983 --> 00:00:35.916
+from the features of the one trained with context?
 
-00:00:33.847 --> 00:00:35.442
-Does training with context
+00:00:36.291 --> 00:00:38.736
+To see if that translates into success,
 
-00:00:35.442 --> 00:00:38.455
-make motion easier to predict from the features?
+00:00:38.736 --> 00:00:42.176
+we added past observations, then past actions,
 
-00:00:39.070 --> 00:00:41.967
-More useful information improved performance.
+00:00:42.176 --> 00:00:44.973
+and finally, guidance on what to do next.
 
-00:00:41.967 --> 00:00:44.972
-We added past observations, past actions,
+00:00:44.973 --> 00:00:47.018
+As useful information increased,
 
-00:00:44.972 --> 00:00:47.109
-then guidance on what to do next.
+00:00:47.018 --> 00:00:51.038
+all six model families did better on RoboMME.
 
-00:00:47.109 --> 00:00:48.774
-On RoboMME,
+00:00:51.038 --> 00:00:54.620
+Training loss fell for π0.5, too.
 
-00:00:48.774 --> 00:00:51.966
-success rose across all six model families.
+00:00:54.975 --> 00:00:57.010
+So which details were worth adding?
 
-00:00:51.966 --> 00:00:55.060
-Training loss fell for π0.5.
+00:00:57.010 --> 00:00:58.730
+Think back to the red cube.
 
-00:00:55.615 --> 00:00:57.904
-What if the camera already shows it?
+00:00:58.730 --> 00:01:01.520
+The camera already shows where the covers are.
 
-00:00:57.904 --> 00:01:00.939
-Scene descriptions scored higher on the text probe.
+00:01:01.520 --> 00:01:04.180
+What's missing is which one hides the cube.
 
-00:01:00.939 --> 00:01:03.429
-With cameras, memory helped more.
+00:01:04.180 --> 00:01:05.834
+That's where memory helps.
 
-00:01:03.429 --> 00:01:05.734
-It revealed the hidden location.
+00:01:06.114 --> 00:01:07.519
+You might think the robot
 
-00:01:06.339 --> 00:01:09.192
-Can the robot ignore redundant details?
+00:01:07.519 --> 00:01:09.919
+would just ignore the extra description.
 
-00:01:09.192 --> 00:01:11.199
-Look just before the action head.
+00:01:09.919 --> 00:01:12.769
+But look at the features going into the action head.
 
-00:01:11.199 --> 00:01:12.584
-With scene descriptions,
+00:01:12.769 --> 00:01:15.159
+We could predict motion better from them,
 
-00:01:12.584 --> 00:01:14.707
-the probe predicted motion better.
+00:01:15.159 --> 00:01:18.022
+even though task success barely changed.
 
-00:01:14.707 --> 00:01:17.011
-Yet task success barely changed.
+00:01:18.417 --> 00:01:20.242
+What if the message goes missing?
 
-00:01:17.596 --> 00:01:19.311
-In a separate test on LIBERO,
+00:01:20.242 --> 00:01:22.262
+We tested that on LIBERO.
 
-00:01:19.311 --> 00:01:21.139
-status text helped little.
+00:01:22.262 --> 00:01:24.292
+Status text barely helped,
 
-00:01:21.139 --> 00:01:24.195
-Removing it at test time hurt several models.
+00:01:24.292 --> 00:01:26.062
+yet several models did much worse
 
-00:01:24.195 --> 00:01:27.353
-A policy can depend on text that barely helped it.
+00:01:26.062 --> 00:01:27.509
+when we took it away.
 
-00:01:27.968 --> 00:01:29.213
-Test each field.
+00:01:27.864 --> 00:01:30.149
+So test each field before you keep it.
 
-00:01:29.213 --> 00:01:31.537
-Keep what the robot can't infer.
+00:01:30.149 --> 00:01:31.729
+Let the planner reason.
 
-00:01:31.537 --> 00:01:33.788
-Let the planner do the reasoning.
+00:01:31.729 --> 00:01:34.369
+For our red cube, it can simply say,
 
-00:01:33.788 --> 00:01:35.666
+00:01:34.369 --> 00:01:36.144
 Lift the cover on the left.
