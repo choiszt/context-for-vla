@@ -10,6 +10,10 @@
 </p>
 
 <p align="center">
+  🤗 Hugging Face &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B">Planner 9B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B">Planner 27B</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results">Training curves &amp; results</a>
+</p>
+
+<p align="center">
   Shuai&nbsp;Liu<sup>1</sup>, Jiawei&nbsp;Gu<sup>2</sup>, Li&nbsp;Siyao<sup>1</sup>, Lingdong&nbsp;Kong<sup>3</sup>, Jingkang&nbsp;Yang<sup>1</sup>, Ziwei&nbsp;Liu<sup>1,✉</sup><br>
   <sup>1</sup>S-Lab,&nbsp;Nanyang&nbsp;Technological&nbsp;University &nbsp; <sup>2</sup>University&nbsp;of&nbsp;Washington &nbsp; <sup>3</sup>National&nbsp;University&nbsp;of&nbsp;Singapore<br>
   <sub>✉ Corresponding author</sub>
@@ -173,6 +177,8 @@ These policies train on ground-truth text. Each row covers 350 episodes on seven
 ## 📦 Research materials
 
 - [Policy results](results/policies.csv) cover 453 policies. The [data guide](results/README.md) explains the evaluation batches and the gain columns.
+- [Planner 9B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-9B) and [Planner 27B](https://huggingface.co/Choiszt/Context-for-VLA-Planner-27B) are the fine-tuned Qwen3.5 checkpoints. Each model card includes the RoboMME prompts.
+- [Training curves and results](https://huggingface.co/datasets/Choiszt/Context-for-VLA-Results) include 711,914 logged steps. Join the curves to the policy table by `policy_id`.
 - [Planner results](results/closed_loop.csv) give the full-context, next-step and LIBERO-Plus comparisons.
 - [Context examples](docs/examples.md) include prompt lengths and format variants, also available as [JSON](results/context_examples.json).
 - [Interactive training curves](https://choiszt.github.io/context-for-vla/#logs) show loss by benchmark, model family and context. [W&B](https://wandb.ai/choiszt/context-for-vla-paper) has the recorded training metrics for all 453 policies. Loss definitions differ across model families.
