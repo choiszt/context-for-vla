@@ -165,29 +165,35 @@ For π0.5, success jumped
 00:01:48.462 --> 00:01:51.645
 from fifteen percent to fifty-two percent.
 
-00:01:52.075 --> 00:01:53.437
-So, what did we learn?
+00:01:52.075 --> 00:01:53.145
+So, how should we build
 
-00:01:53.577 --> 00:01:55.757
-Useful context fills in what the VLA
+00:01:53.145 --> 00:01:55.186
+an agentic robotic system?
 
-00:01:55.757 --> 00:01:58.139
-can’t see or infer on its own.
+00:01:55.416 --> 00:01:57.621
+Give the VLA the information it needs
 
-00:01:58.229 --> 00:02:00.299
-Having the planner spell out the next step
+00:01:57.621 --> 00:01:59.978
+but can’t see or infer on its own.
 
-00:02:00.299 --> 00:02:02.556
-helped more than sharing raw memory.
+00:02:00.078 --> 00:02:01.608
+Let the planner do the reasoning
 
-00:02:02.686 --> 00:02:04.601
-A VLA can come to rely on text
+00:02:01.608 --> 00:02:03.211
+and spell out the next step.
 
-00:02:04.601 --> 00:02:05.883
+00:02:03.341 --> 00:02:04.581
+Keep prompts short.
+
+00:02:04.581 --> 00:02:06.721
+A VLA can learn to rely on text
+
+00:02:06.721 --> 00:02:08.010
 that barely helps.
 
-00:02:06.003 --> 00:02:08.583
-And both models improved when we trained them
+00:02:08.150 --> 00:02:10.235
+And train the VLA on the messages
 
-00:02:08.583 --> 00:02:10.245
-on the planner’s own messages.
+00:02:10.235 --> 00:02:12.093
+the planner will actually send.

@@ -22,9 +22,14 @@
     var video = figure.querySelector('video');
     var source = video.querySelector('track[kind="metadata"]');
     var line = figure.querySelector('.video-subtitle');
+    var links = figure.querySelector('.end-links');
     if (!source || !source.track || !line || !window.CSS ||
         !CSS.supports('aspect-ratio', '1920 / 974') || !CSS.supports('object-fit', 'cover')) return;
     var track = source.track;
+    function updateLinks() {
+      // Wait for the printed URLs to appear after the closing narration.
+      if (links) links.hidden = video.currentTime < 133 || figure.classList.contains('with-subtitles');
+    }
     function update() {
       var cue = track.activeCues && track.activeCues[0];
       // Show the full title card after the last line, including on replay and seek.
@@ -32,9 +37,34 @@
       var credits = !cue && video.currentTime >= track.cues[track.cues.length - 1].endTime - 0.01;
       figure.classList.toggle('with-subtitles', !credits);
       line.hidden = credits;
+      updateLinks();
       line.textContent = cue ? cue.text : (!video.currentTime && video.paused
         ? 'What Should a Planner Tell an Action Model?' : '');
     }
+    // Keep browser controls off the authors' names on the stopped frame.
+    var replay = document.createElement('button');
+    replay.type = 'button';
+    replay.className = 'replay-film';
+    replay.textContent = 'Replay';
+    replay.hidden = true;
+    figure.after(replay);
+    function resetReplay() {
+      if (replay.hidden) return;
+      video.controls = true;
+      if (document.activeElement === replay) video.focus({preventScroll: true});
+      replay.hidden = true;
+    }
+    replay.addEventListener('click', function () {
+      video.currentTime = 0;
+      video.play().catch(resetReplay);
+    });
+    video.addEventListener('ended', function () {
+      if (document.fullscreenElement === video) return;
+      video.controls = false;
+      replay.hidden = false;
+    });
+    video.addEventListener('play', resetReplay);
+    video.addEventListener('seeking', resetReplay);
     var initialized = false;
     function ready() {
       if (initialized || !track.cues || !track.cues.length) return;
@@ -46,7 +76,7 @@
       var start = document.createElement('button');
       start.type = 'button';
       start.className = 'start-film';
-      start.textContent = 'Play overview · 2:15';
+      start.textContent = 'Play overview · 2:18';
       function restoreControls() {
         video.controls = true;
         if (document.activeElement === start) video.focus({preventScroll: true});
@@ -61,6 +91,7 @@
     }
     source.addEventListener('load', ready);
     track.addEventListener('cuechange', update);
+    video.addEventListener('timeupdate', updateLinks);
     ['play', 'seeked', 'ended'].forEach(function (event) { video.addEventListener(event, update); });
     track.mode = 'hidden';
     if (source.readyState === 2) ready();
