@@ -1,127 +1,187 @@
 WEBVTT
 
-00:00:00.165 --> 00:00:01.760
-A planner sets the goal,
+00:00:00.155 --> 00:00:01.655
+The planner sets the goal.
 
-00:00:01.760 --> 00:00:04.370
-and a VLA controls the robot.
+00:00:01.655 --> 00:00:03.629
+The VLA moves the robot.
 
-00:00:04.370 --> 00:00:06.185
-So what should the planner tell it?
+00:00:03.669 --> 00:00:05.884
+So what should the planner actually say?
 
-00:00:06.490 --> 00:00:08.655
-See that red cube? Now it's hidden.
+00:00:06.104 --> 00:00:07.304
+See that red cube?
 
-00:00:08.655 --> 00:00:10.275
-Imagine you're the planner.
+00:00:07.304 --> 00:00:08.527
+Now it’s hidden.
 
-00:00:10.275 --> 00:00:12.150
+00:00:08.607 --> 00:00:10.947
+Imagine you’re the high-level planner.
+
+00:00:10.947 --> 00:00:13.227
+What would you tell the low-level policy
+
+00:00:13.227 --> 00:00:14.684
+to help it find the cube?
+
+00:00:14.854 --> 00:00:16.596
 You could describe the white covers,
 
-00:00:12.150 --> 00:00:14.520
-or explain that they can be lifted.
+00:00:16.598 --> 00:00:18.472
+or explain that you can lift them.
 
-00:00:14.520 --> 00:00:16.570
-You could recall where the cube was,
+00:00:18.542 --> 00:00:20.239
+You could tell it where the cube was,
 
-00:00:16.570 --> 00:00:18.770
-or just say, “Lift the left cover.”
+00:00:20.241 --> 00:00:21.252
+or just say,
 
-00:00:19.165 --> 00:00:20.880
-To compare those messages,
+00:00:21.254 --> 00:00:22.659
+“Lift the left cover.”
 
-00:00:20.880 --> 00:00:22.850
-we measure how much each one helps us
+00:00:22.959 --> 00:00:25.217
+Which of those messages actually helps?
 
-00:00:22.850 --> 00:00:24.968
-predict the robot's next move.
+00:00:25.297 --> 00:00:27.207
+We measured how much easier it was
 
-00:00:24.968 --> 00:00:26.363
-First, we add the text
+00:00:27.207 --> 00:00:29.027
+to predict the gripper’s next move
 
-00:00:26.363 --> 00:00:28.703
-without showing the probe any images.
+00:00:29.027 --> 00:00:30.648
+with the text than without it.
 
-00:00:28.703 --> 00:00:31.183
-Then we look inside two policies.
+00:00:30.673 --> 00:00:33.393
+Then we ran the same test inside the VLA,
 
-00:00:31.183 --> 00:00:32.983
-Is motion easier to predict
+00:00:33.393 --> 00:00:35.150
+just before the action head.
 
-00:00:32.983 --> 00:00:35.916
-from the features of the one trained with context?
+00:00:35.400 --> 00:00:37.570
+We trained separate policies as we added
 
-00:00:36.291 --> 00:00:38.736
-To see if that translates into success,
+00:00:37.570 --> 00:00:39.980
+past observations, past actions,
 
-00:00:38.736 --> 00:00:42.176
-we added past observations, then past actions,
+00:00:39.980 --> 00:00:41.946
+and guidance on what to do next.
 
-00:00:42.176 --> 00:00:44.973
-and finally, guidance on what to do next.
+00:00:41.976 --> 00:00:44.396
+As the text revealed more about the next move,
 
-00:00:44.973 --> 00:00:47.018
-As useful information increased,
+00:00:44.396 --> 00:00:46.026
+success rates rose.
 
-00:00:47.018 --> 00:00:51.038
-all six model families did better on RoboMME.
+00:00:46.156 --> 00:00:48.350
+But remember, the robot has cameras.
 
-00:00:51.038 --> 00:00:54.620
-Training loss fell for π0.5, too.
+00:00:48.390 --> 00:00:50.480
+Describing the scene barely helped.
 
-00:00:54.975 --> 00:00:57.010
-So which details were worth adding?
+00:00:50.480 --> 00:00:52.952
+What mattered was knowing where the cube had been.
 
-00:00:57.010 --> 00:00:58.730
-Think back to the red cube.
+00:00:53.262 --> 00:00:54.901
+So who should do the reasoning?
 
-00:00:58.730 --> 00:01:01.520
-The camera already shows where the covers are.
+00:00:55.031 --> 00:00:57.051
+Should the planner say where the cube was,
 
-00:01:01.520 --> 00:01:04.180
-What's missing is which one hides the cube.
+00:00:57.051 --> 00:00:59.508
+or tell the robot which cover to lift?
 
-00:01:04.180 --> 00:01:05.834
-That's where memory helps.
+00:00:59.738 --> 00:01:00.803
+We tried both.
 
-00:01:06.114 --> 00:01:07.519
-You might think the robot
+00:01:00.803 --> 00:01:02.863
+The VLA did better when the planner
 
-00:01:07.519 --> 00:01:09.919
-would just ignore the extra description.
+00:01:02.863 --> 00:01:04.278
+spelled out the next step.
 
-00:01:09.919 --> 00:01:12.769
-But look at the features going into the action head.
+00:01:04.308 --> 00:01:06.289
+For GR00T, the gain more than tripled.
 
-00:01:12.769 --> 00:01:15.159
-We could predict motion better from them,
+00:01:06.349 --> 00:01:08.778
+So let the planner work out what to do next.
 
-00:01:15.159 --> 00:01:18.022
-even though task success barely changed.
+00:01:09.058 --> 00:01:10.697
+Then why not send everything?
 
-00:01:18.417 --> 00:01:20.242
-What if the message goes missing?
+00:01:10.847 --> 00:01:13.177
+Doubling or even quadrupling the length
 
-00:01:20.242 --> 00:01:22.262
-We tested that on LIBERO.
+00:01:13.177 --> 00:01:16.049
+of the same message didn’t consistently help.
 
-00:01:22.262 --> 00:01:24.292
-Status text barely helped,
+00:01:16.259 --> 00:01:17.759
+And there’s no free lunch here.
 
-00:01:24.292 --> 00:01:26.062
-yet several models did much worse
+00:01:17.759 --> 00:01:20.394
+On LIBERO, status text barely helped.
 
-00:01:26.062 --> 00:01:27.509
-when we took it away.
+00:01:20.464 --> 00:01:22.212
+Take it away at test time, though,
 
-00:01:27.864 --> 00:01:30.149
-So test each field before you keep it.
+00:01:22.214 --> 00:01:24.238
+and several models do much worse.
 
-00:01:30.149 --> 00:01:31.729
-Let the planner reason.
+00:01:24.568 --> 00:01:26.506
+But real planners make mistakes.
 
-00:01:31.729 --> 00:01:34.369
-For our red cube, it can simply say,
+00:01:26.666 --> 00:01:28.706
+Here, the planner says the job is done.
 
-00:01:34.369 --> 00:01:36.144
-Lift the cover on the left.
+00:01:28.706 --> 00:01:30.460
+The cover’s still on the table.
+
+00:01:30.750 --> 00:01:32.490
+What if we train on the messages
+
+00:01:32.490 --> 00:01:34.181
+the planner actually sends?
+
+00:01:34.231 --> 00:01:37.071
+On seven tasks, both models trained on perfect text
+
+00:01:37.071 --> 00:01:39.732
+did worse than with instructions alone.
+
+00:01:39.922 --> 00:01:41.932
+So we kept the same demonstrations,
+
+00:01:41.932 --> 00:01:44.228
+but trained on the planner’s own words.
+
+00:01:44.338 --> 00:01:46.058
+For π0.5, success jumped
+
+00:01:46.058 --> 00:01:49.241
+from fifteen percent to fifty-two percent.
+
+00:01:49.581 --> 00:01:51.201
+Give the VLA what it needs
+
+00:01:51.201 --> 00:01:52.906
+but can’t infer on its own.
+
+00:01:52.946 --> 00:01:54.496
+Let the planner do the reasoning
+
+00:01:54.496 --> 00:01:56.078
+and spell out the next step.
+
+00:01:56.138 --> 00:01:57.658
+Use short, plain text.
+
+00:01:57.658 --> 00:01:59.356
+Drop fields that don’t help.
+
+00:01:59.396 --> 00:02:01.376
+Train the VLA on the messages
+
+00:02:01.376 --> 00:02:03.105
+the planner actually sends.
+
+00:02:03.315 --> 00:02:04.933
+“Lift the cover on the left.”
