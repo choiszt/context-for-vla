@@ -108,7 +108,6 @@
   }
   openStudy(location.hash);
   window.addEventListener('hashchange', function () { openStudy(location.hash); });
-  document.querySelector('a[href="#design"]').addEventListener('click', function () { openStudy('#design'); });
 
   var fmBox = $('fm-tabs');
   $('fm-inst').textContent = data.benchmarks.find(function (b) { return b.name === 'RoboMME'; }).instruction;

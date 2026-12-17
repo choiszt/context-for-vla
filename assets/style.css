@@ -46,7 +46,7 @@ nav.top .brand { font-weight: 650; color: var(--ink); text-decoration: none; whi
 .navlinks a { color: var(--muted); text-decoration: none; white-space: nowrap; }
 .navlinks a:hover, nav.top .brand:hover { color: var(--accent); }
 .menu { display: none; }
-@media (max-width: 1160px) {
+@media (max-width: 760px) {
   .menu { display: flex; align-items: center; gap: 10px; margin-left: auto; border: 0; background: none; padding: 10px 0;
     color: var(--ink); font: 600 14px var(--sans); cursor: pointer; }
   .navlinks { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg); padding: 14px 24px 20px;
@@ -99,13 +99,12 @@ figure.wide img, figure.mid img { border: 1px solid var(--line); border-radius: 
 #overview figure.wide img { border: 0; padding: 0; border-radius: 0; }
 
 .cards { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.cards a { display: grid; grid-template-columns: 40px 1fr; column-gap: 14px; height: 100%; padding: 20px 22px;
+.cards a { display: grid; align-items: center; grid-template-columns: 40px 1fr; column-gap: 14px; height: 100%; padding: 20px 22px;
   background: #fff; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); }
 .cards a:hover { border-color: var(--accent); }
-.cards .n { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
+.cards .n { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent);
   display: grid; place-items: center; font: 600 19px var(--serif); }
 .cards strong { font-size: 18px; line-height: 1.35; font-weight: 650; }
-.cards em { font-style: normal; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
 
 .video { margin: 0 0 44px; }
 .video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: #0e1116;
@@ -289,7 +288,6 @@ footer { border-top: 1px solid var(--line); padding: 28px 24px 48px; text-align:
   .ex-meta { grid-template-columns: 1fr 1fr; }
   .ex-meta > div:first-child { grid-column: 1 / -1; }
   .hero { padding: 32px 18px 24px; }
-  .navlinks { margin-left: 0; }
   figure.wide img, figure.mid img { padding: 8px; }
 }
 @media (max-width: 630px) {
