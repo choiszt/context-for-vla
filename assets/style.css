@@ -179,6 +179,78 @@ figure.wide img, figure.mid img { border: 1px solid var(--line); border-radius: 
 .ex-meta dd b { font: 600 22px var(--serif); }
 .note { font-size: 14px; color: var(--muted); margin: 16px 0 0; max-width: none; }
 
+/* Finding 1. Keep the example, the probe and the policy comparison distinct. */
+#rq1 .f1-lead { font-size: clamp(18px, 2vw, 20px); line-height: 1.5; text-wrap: balance; }
+.f1-example { display: grid; grid-template-columns: 39% 1fr; gap: 5%; align-items: center;
+  margin: 28px 0 0; padding-block: 20px; border-block: 1px solid var(--line-strong); }
+.f1-example h3 { margin: 0 0 14px; }
+.f1-views { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.f1-views figure { margin: 0; }
+.f1-views img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: left; border-radius: 9px; cursor: zoom-in; }
+.f1-views figcaption { text-align: center; margin-top: 5px; font-size: 14px; }
+.f1-views .zoom-control { width: 25px; height: 25px; }
+.f1-messages { margin: 0; }
+.f1-messages > div { display: grid; grid-template-columns: 116px 1fr; gap: 10px; align-items: baseline; padding-block: 11px; }
+.f1-messages > div + div { border-top: 1px solid var(--line); }
+.f1-messages dt { font: 650 14px/1.4 var(--sans); color: var(--badge); }
+.f1-messages dd { margin: 0; font: 600 18px/1.35 var(--serif); text-wrap: pretty; }
+.f1-messages small { display: block; color: var(--muted); font: 400 14px/1.45 var(--sans); margin-top: 3px; }
+.f1-probe { display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center; }
+.f1-probe p { margin: 0; }
+.f1-equation { display: flex; gap: .48em; align-items: baseline; justify-content: center; padding: 24px 8px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  font: 500 clamp(18px,2vw,22px)/1.45 var(--serif); white-space: nowrap; }
+.f1-equation span { text-align: center; }
+.f1-equation small { display: block; border-top: 1px solid var(--line-strong); margin-top: 4px; padding-top: 5px;
+  color: var(--muted); font: 500 13px/1.4 var(--sans); }
+.f1-equation span:last-child { color: var(--accent); }
+.f1-equation sub, .f1-probe sub { line-height: 0; }
+.f1-note { margin-top: 14px; color: var(--text-2); }
+.dose-sheet { border: 1px solid var(--line); background: #fff; border-radius: 12px; padding: 14px 16px 18px; }
+.dose-plots { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.dose-title { font: 650 clamp(14px,1.55vw,17px)/1.35 var(--sans); text-align: center; margin: 0 0 8px; }
+.dose-legend { display: flex; max-width: min(84%,670px); margin: 0 auto 16px; }
+.dose-legend > div:first-child { flex: 519; }
+.dose-legend > div:last-child { flex: 588; }
+.dose-plots p { margin: 10px 5px 0; color: var(--text-2); font: 400 14.5px/1.46 var(--sans); text-wrap: pretty; }
+/* Top two rows of the paper's 2200 × 1396 plot. Each window spans one column. */
+.dose-plots .plot-window { aspect-ratio: 732 / 753; }
+.dose-plots .plot-window img { width: calc(100% * 2200 / 732); left: 0; top: calc(-100% * 131 / 753); }
+.dose-plots > div:nth-child(2) img { left: -100%; }
+.dose-plots > div:nth-child(3) img { left: -200%; }
+.f1-result strong { color: var(--accent); white-space: nowrap; }
+.f1-details { margin-top: 24px; }
+.f1-details summary { font-size: 16px; padding-block: 14px; }
+.f1-next { margin: 22px 0 0; }
+@media (max-width: 920px) {
+  .f1-example { gap: 3%; }
+  .f1-messages > div { display: block; padding: 7px 0; }
+  .f1-probe { grid-template-columns: 1fr; gap: 14px; }
+  .f1-equation { padding-block: 16px; }
+}
+@media (max-width: 760px) {
+  .f1-example { grid-template-columns: 1fr; gap: 12px; }
+  .f1-views { max-width: 410px; margin: auto; }
+  .f1-example h3 { text-align: center; }
+  .f1-messages dd { font-size: 17px; }
+  .f1-messages dt { margin-bottom: 3px; font-size: 13px; }
+  .dose-plots { grid-template-columns: 1fr; gap: 18px; }
+  .dose-sheet { padding: 14px 10px; }
+  .dose-legend { flex-direction: column; align-items: center; gap: 4px; max-width: 88%; margin: 0 auto 14px; }
+  .dose-legend > div:first-child { flex: none; width: 84.7%; }
+  .dose-legend > div:last-child { flex: none; width: 96%; }
+  .dose-title { font-size: 16px; }
+  .viewer-stage .dose-plots > div:not(.selected-plot) { display: none; }
+  .viewer-stage .dose-plots > .selected-plot { border: 0; padding: 0; }
+  .viewer-stage .dose-sheet { padding-inline: 5px; }
+  .dose-plots > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
+  .dose-plots .plot-window { max-width: 450px; margin: auto; }
+  .dose-plots p { max-width: 450px; margin-inline: auto; }
+  .f1-equation { font-size: clamp(15px,4.65vw,20px); gap: .32em; }
+  .f1-equation small { font-size: clamp(10px,3vw,13px); }
+  .f1-result strong { white-space: normal; }
+}
+
 .table-scroll { overflow-x: auto; margin: 18px 0 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
 table { border-collapse: collapse; width: 100%; font-size: 14.5px; font-variant-numeric: tabular-nums; }
 th, td { padding: 8px 10px; text-align: center; white-space: nowrap; }

@@ -13,17 +13,10 @@
 <meta property="og:image" content="https://choiszt.github.io/context-for-vla/assets/video/poster.jpg?v=9">
 <meta property="og:image:alt" content="Which cover hides the red cube? Four messages a planner could send in the same RoboMME scene.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="assets/style.css?v=6">
-<style>/* Both pages use the same paper panels. Show the matched comparisons together. */
-.dose-sheet{background:#fff;color:#151d27;border:1px solid var(--rule,#dce1e7);border-radius:9px;padding:20px 16px 14px}
-.dose-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.dose-title{font:600 18px/1.35 var(--f-display,system-ui);text-align:center;margin-bottom:9px}
-.dose-axis{font:500 13px/1.35 var(--f-display,system-ui);color:#4e5763;margin-left:5px}
+<link rel="stylesheet" href="assets/style.css?v=7">
+<style>
 .plot-window{position:relative;overflow:hidden;width:100%}
 .plot-window img,figure.wide .plot-window img{position:absolute;max-width:none;display:block;height:auto;border:0;padding:0;border-radius:0}
-.dose-legend{display:flex;max-width:714px;margin:12px auto 0}
-.dose-legend>div:first-child{flex:519}
-.dose-legend>div:last-child{flex:588}
 .cv-panel-stack{display:none;background:#fff;padding:10px;border:1px solid #dce1e7;border-radius:8px}
 .cv-viewport{overflow:auto;max-width:100%;background:white;border-radius:8px}
 figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto}
@@ -32,12 +25,6 @@ figure.wide .cv-viewport img{cursor:zoom-in;display:block;width:100%;height:auto
 .cv-full>summary:hover{text-decoration:underline}
 .cv-full>figure{margin-top:8px}
 @media(max-width:760px){
-  .dose-plots{grid-template-columns:1fr;gap:21px}
-  .dose-sheet{padding:16px 7px 10px}
-  .dose-title{font-size:16px}
-  .dose-legend{flex-direction:column;align-items:center;gap:4px;margin-top:10px}
-  .dose-legend>div:first-child{flex:none;width:84.7%}
-  .dose-legend>div:last-child{flex:none;width:96%}
   .cv-legend{display:grid;gap:5px;width:94%;margin:0 auto}
 }
 /* Full-screen figure viewer for the standalone project page. */
@@ -138,7 +125,6 @@ figure.zoomable .cv-viewport img[data-plot="strips"] { padding-top:39px }
 @media(max-width:760px) {
   figure.zoomable .cv-viewport img:is([data-plot="strips"],[data-plot="scaling"]) { padding-top:34px }
   figure.zoomable .cv-panel-stack { padding-top:34px }
-  .zoomable .dose-title { padding-inline:24px; text-wrap:balance }
 }
 @media(max-width:375px) {
   #overview figure.zoomable .cv-viewport img { padding-top:16px }
@@ -302,7 +288,7 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
   <div class="wrap">
     <h2>Four findings, four rules for the planner&ndash;VLA interface</h2>
     <ol class="cards">
-      <li><a href="#rq1"><span class="n">1</span><strong>Tell the action model what it cannot see or infer, and train it in.</strong></a></li>
+      <li><a href="#rq1"><span class="n">1</span><strong>Give the action model the information it needs but cannot infer on its own.</strong></a></li>
       <li><a href="#rq2"><span class="n">2</span><strong>Complete the reasoning in the planner; pass explicit action guidance rather than raw memory.</strong></a></li>
       <li><a href="#rq3"><span class="n">3</span><strong>Write short, plain text and drop zero-gain fields; redundant context is a net liability.</strong></a></li>
       <li><a href="#loop"><span class="n">4</span><strong>Match VLA training to the context the planner provides.</strong></a></li>
@@ -378,37 +364,87 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
 
 <section class="wrap" id="rq1">
   <p class="rq">Finding 1</p>
-  <h2>Does context help, and what content matters most?</h2>
-<h3 id="f1-length">More information raises success, longer text does not</h3>
-<p>Adding content step by step on RoboMME lifts success across all families while lowering training loss. Does the gain come from the information or the length of the prompt?</p>
-<figure class="dose-figure">
-  <div class="dose-sheet">
-    <div class="dose-plots">
-      <div>
-        <div class="dose-title">Same length, more information</div>
-        <div class="dose-axis">Success (%)</div>
-        <div class="plot-window" style="aspect-ratio:634/347"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:315.45741%;left:-110.72555%;top:-34.87032%" alt="RoboMME success at 0%, 25%, 50% and 100% of memory information."></div>
-      </div>
-      <div>
-        <div class="dose-title">Same information, more length</div>
-        <div class="dose-axis">Success (%)</div>
-        <div class="plot-window" style="aspect-ratio:634/347"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:315.45741%;left:-215.45741%;top:-34.87032%" alt="RoboMME success with the original, 2× and 4× memory text."></div>
+  <h2>What makes context useful?</h2>
+  <p class="f1-lead">Context helps when it provides action-relevant information that the low-level policy cannot infer on its own.</p>
+
+  <div class="f1-example">
+    <div>
+      <h3>Which cover hides the red cube?</h3>
+      <div class="f1-views">
+        <figure>
+          <img src="assets/qual/qual_ButtonUnmask_ep005_step000.png" width="512" height="256" loading="lazy" alt="The red cube is on the left, the green cube on the right, and the blue cube in front.">
+          <figcaption>Earlier</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/qual/qual_ButtonUnmask_ep005_step100.png" width="512" height="256" loading="lazy" alt="Three identical white covers now hide the cubes.">
+          <figcaption>Current view</figcaption>
+        </figure>
       </div>
     </div>
-    <div class="dose-legend"><div class="plot-window" style="aspect-ratio:519/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:385.35645%;left:-85.54913%;top:-28.20513%" alt="π0.5, GR00T N1.6, Hy-VLA"></div><div class="plot-window" style="aspect-ratio:588/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:340.13605%;left:-163.77551%;top:-28.20513%" alt="X-VLA, OpenVLA-OFT, NEO-VLA"></div></div>
+    <dl class="f1-messages" aria-label="Four example messages a planner could send in this scene">
+      <div data-level="L1">
+        <dt>L1 Perception</dt>
+        <dd>“The three covers are white.”<small>The robot can already see their color.</small></dd>
+      </div>
+      <div data-level="L2">
+        <dt>L2 Knowledge</dt>
+        <dd>“Each cover can be lifted.”<small>All three are still possible targets.</small></dd>
+      </div>
+      <div data-level="L3">
+        <dt>L3 Memory</dt>
+        <dd>“The red cube was on the left.”<small>The earlier view identifies the target.</small></dd>
+      </div>
+      <div data-level="L4">
+        <dt>L4 Prediction</dt>
+        <dd>“Lift the left cover.”<small>The planner has worked out the next action.</small></dd>
+      </div>
+    </dl>
   </div>
-  <figcaption><b>Two matched controls on RoboMME.</b> At a fixed length of roughly 74 tokens, we vary the share of <em>L3 Memory</em> information from 0% to 100%. Holding content fixed, we rewrite the same text at 2× and 4× its original length.</figcaption>
-</figure>
 
-<p>At fixed length, increasing the share of memory information raises success and lowers training loss. Holding content fixed, 2× and 4× meaning-preserving rewrites yield no consistent gain across all four benchmarks (−8.4 to +1 point at 4×).</p>
-  <h3>Adding context at test time vs. during training</h3>
-  <p>When instruction-only policies receive extra context at test time, success rises by at most 3.1 points across all families and texts, and <em>L4 - Displacement</em> on LIBERO lowers success in five of six families by up to 10.9 points. Post-training with the same texts adds up to +57.0 points.</p>
-  <figure class="wide">
-    <img src="assets/fig/fig_testtime_vs_trained_wide.png" width="2200" height="1016" data-plot="testtime" loading="lazy" alt="Six panels: success gain over the instruction-only baseline when the context is added at test time (hollow markers, near zero or negative) and when it is trained in (filled markers, up to 57 points).">
-    <figcaption><b>Adding context at test time vs. during training.</b> Success gain in points over each family's instruction-only baseline for context added at test time (hollow) versus trained in (filled).</figcaption>
+  <h3 id="information">How much does the text tell us about the next move?</h3>
+  <div class="f1-probe">
+    <p>We train two probes to predict the gripper’s motion (<i>Y</i>). Both get the task, instruction and robot state (<i>B</i>). One also gets the planner’s message (<i>T<sub>C</sub></i>). <i>I(C)</i> is the drop in prediction error (cross-entropy, CE) on held-out examples.</p>
+    <div class="f1-equation" role="math" aria-label="I of C equals motion prediction cross-entropy without context minus cross-entropy with context.">
+      <i>I(C)</i> = <span>CE(<i>Y</i> | <i>B</i>)<small>Without context</small></span>
+      − <span>CE(<i>Y</i> | <i>B</i>, <i>T<sub>C</sub></i>)<small>With context</small></span>
+    </div>
+  </div>
+  <p class="f1-note">Neither probe sees images. Knowing where the covers are can help the probe predict motion, even though the VLA can already see them.</p>
+
+  <h3 id="f1-length">Does more information help the robot succeed?</h3>
+  <p>On RoboMME, we trained a separate policy for each version of the prompt. We added context in stages, then tested whether the gains came from the extra information or the extra words.</p>
+  <figure class="dose-figure">
+    <div class="dose-sheet">
+      <div class="dose-legend">
+        <div class="plot-window" style="aspect-ratio:519/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:385.35645%;left:-85.54913%;top:-28.20513%" alt="π0.5, GR00T N1.6, Hy-VLA"></div>
+        <div class="plot-window" style="aspect-ratio:588/39"><img loading="lazy" src="assets/fig/fig_info_data_3x3.png" style="width:340.13605%;left:-163.77551%;top:-28.20513%" alt="X-VLA, OpenVLA-OFT, NEO-VLA"></div>
+      </div>
+      <div class="dose-plots">
+        <div>
+          <div class="dose-title">Adding memory and guidance</div>
+          <div class="plot-window"><img loading="lazy" width="2200" height="1396" src="assets/fig/fig_info_data_3x3.png" alt="As past observations, past actions and action guidance accumulate, I(C) rises from 0 to 2.27 nats. Success increases across all six families and π0.5 training loss falls."></div>
+          <p>As <i>I(C)</i> rose, success rates increased across all six families and π0.5’s training loss fell.</p>
+        </div>
+        <div>
+          <div class="dose-title">More memory at a fixed length</div>
+          <div class="plot-window"><img loading="lazy" width="2200" height="1396" src="assets/fig/fig_info_data_3x3.png" alt="At roughly 74 tokens, success generally rises as the share of memory information increases from 0% to 100%."></div>
+          <p>At a fixed length of about 74 tokens, including more of the available memory generally raised success and lowered loss.</p>
+        </div>
+        <div>
+          <div class="dose-title">Same facts in more words</div>
+          <div class="plot-window"><img loading="lazy" width="2200" height="1396" src="assets/fig/fig_info_data_3x3.png" alt="Writing the same memory at twice and four times its original length gives no consistent improvement. The three π0.5 training loss traces overlap."></div>
+          <p>Rewriting the same memory at 2× or 4× its length gave no consistent gain. The three π0.5 loss curves overlap.</p>
+        </div>
+      </div>
+    </div>
+    <figcaption>Each panel shows success across 16 RoboMME tasks above and π0.5 training loss below. The first panel reports <i>I(C)</i> in nats per decision.</figcaption>
   </figure>
 
-  <h3>Gain of each kind of context, trained in</h3>
+  <p class="f1-result">On RoboMME, π0.5 gained just <strong>0.5 percentage points</strong> from descriptions of the visible scene and robot state, compared with <strong>29.4 points</strong> from past observations. Both gains use the same instruction-only baseline.</p>
+
+  <div class="f1-details">
+    <details class="study-fold" id="rq1-results">
+      <summary>Full results by benchmark, model family and context</summary>
   <p>The largest gains come from hidden history or unresolved actions. Restating the visible scene (<em>L1 Perception</em> and <em>L2 Knowledge</em>) adds at most 3.8 points on every benchmark, including RoboMME and RoboCasa365 where the baselines are far from saturated. <em>L3 Memory</em> helps where past events are hidden from the current frame (up to 29.4 points on RoboMME and 57.0 on LIBERO-Mem) and barely moves where completed changes stay visible. <em>L4 Prediction</em> adds up to 54.3 points on RoboMME and 19.1 on RoboCasa365.</p>
   <div class="table-scroll">
   <table class="heat main">
@@ -438,19 +474,35 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
   </div>
   <p class="caption"><b>Main results across content sub-types.</b> Instr. reports instruction-only success (%). The other columns report changes in percentage points within each family. Shading marks 1–2×, 2–5× and ≥5× the reference for training variability. We use the largest observed standard deviation of paired gains across seeds as a reference for training variability (2.6 points on LIBERO, 2.9 on RoboMME). For RoboCasa365 the 3.8-point reference comes from a separate 16-task evaluation. We look for effects that exceed this reference in multiple families.</p>
   <p>Unless specified, we use one training seed and evaluate 800 episodes on LIBERO and RoboMME, 200 on LIBERO-Mem and 640 on RoboCasa365.</p>
-  <h3>Which field helps depends on what the task hides</h3>
+  <h3>Adding context at test time vs. during training</h3>
+  <p>When instruction-only policies receive extra context at test time, success rises by at most 3.1 points across all families and texts, and <em>L4 - Displacement</em> on LIBERO lowers success in five of six families by up to 10.9 points. Post-training with the same texts adds up to +57.0 points.</p>
+  <figure class="wide">
+    <img src="assets/fig/fig_testtime_vs_trained_wide.png" width="2200" height="1016" data-plot="testtime" loading="lazy" alt="Six panels: success gain over the instruction-only baseline when the context is added at test time (hollow markers, near zero or negative) and when it is trained in (filled markers, up to 57 points).">
+    <figcaption><b>Adding context at test time vs. during training.</b> Success gain in points over each family's instruction-only baseline for context added at test time (hollow) versus trained in (filled).</figcaption>
+  </figure>
+    </details>
+    <details class="study-fold" id="rq1-tasks">
+      <summary>Which memory helps on each task?</summary>
   <p>On LIBERO-Mem, both π0.5 and GR00T gain more from past actions on put-back tasks and more from past observations on swap and rotation tasks. On RoboMME, past actions act as an event counter, while past observations recover hidden object identity and layout.</p>
   <figure class="wide">
     <img src="assets/fig/fig_subtask_radar_wide.png" width="2200" height="745" data-plot="radar" loading="lazy" alt="Three radar charts of per-subtask gains for the four levels of context on LIBERO-Mem, RoboMME and RoboCasa365; memory and prediction contexts reach far outside the zero-gain circle on different subtasks, perception and knowledge stay on it.">
     <figcaption><b>Per-subtask gain profiles across L1&ndash;L4 contexts.</b> Dashed inner circle: instruction-only baseline (0 gain); polygons: all-family mean post-training gain in points on (a) all 10 LIBERO-Mem subtasks (3-family mean), (b) all 16 RoboMME subtasks (6-family mean; the displacement curve breaks where it is omitted) and (c) the 12 highest-gain RoboCasa365 subtasks (4-family mean).</figcaption>
   </figure>
   <p>Among single-field contexts, <em>L4 - Displacement</em> has the broadest reach: on RoboMME's eight occlusion and video target-selection tasks, six-family mean success reaches 80.9% with <em>L4 - Displacement</em> versus only 22.2% with <em>L3 - Past Observations</em>. The same property defines its boundary: a single 3D offset cannot represent multi-waypoint routing (<code>PatternLock</code>, <code>RouteStick</code>), where symbolic <em>L4 - Next Step</em> dominates, or multi-stage contact (<code>InsertPeg</code>), which requires combined memory and prediction.</p>
-<h3 id="information">How well does text-level information predict gains?</h3>
-<p><i>I(C)</i> measures the reduction in motion prediction loss when a readout receives the context in addition to the task, instruction and robot state. The readout does not see the camera images.</p>
+    </details>
+    <details class="study-fold" id="rq1-probe">
+      <summary><span>How well does <i>I(C)</i> predict success gains?</span></summary>
+      <p>We parse the text into templates and field values (<i>T<sub>C</sub></i>). The probes use gradient-boosted trees to predict the gripper’s displacement over the next ten control steps and to the next grasp or release (or the end of the episode if neither follows). We divide each axis into eight bins and sum the cross-entropy (CE) over the six resulting labels (<i>Y</i>).</p>
 <p>Before policy training, we can measure <i>I(C)</i> from text. Its rank correlation with success gain is 0.76 across 146 RoboMME policies and 0.53 on RoboCasa365. Excluding prediction content reduces the RoboMME correlation to 0.28 and reverses its sign on RoboCasa365.</p>
 <p>On RoboMME, <em>L1 – State, Layout, Robot</em> carries 0.63 nats in text by listing visible object locations yet adds almost no gain once the cameras are present. <em>L3 – Past Observations</em> carries only 0.09 nats on its own, yet unlocks large gains when the policy can combine the recalled events with the current image.</p>
+    </details>
+  </div>
 
-  <aside class="takeaway"><span class="tk">Take-away 1</span><p><strong>Tell the action model what it cannot see or infer, and train it in.</strong> Text that restates the visible scene adds at most 3.8 points, whereas hidden history adds up to 57.0 and next-action prediction up to 54.3; which field helps depends on the variable each task hides, and only once the policy is trained with the text.</p></aside>
+  <aside class="takeaway">
+    <span class="tk">Takeaway 1</span>
+    <p><strong>Give the action model the information it needs to make a decision but cannot obtain from its own observations.</strong></p>
+  </aside>
+  <p class="f1-next"><a href="#rq2">Should the planner tell the robot where the cube was or which cover to lift?</a></p>
 </section>
 
 <section class="band" id="rq2">
@@ -702,13 +754,14 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
     }
   });
 })();
-// Use one modal for paper figures, the paired plots and the current episode frame.
+// Use one modal for paper figures, the comparison plots and the current episode frame.
 (() => {
   const viewer = document.getElementById('figure-viewer');
   const stage = viewer.querySelector('.viewer-stage');
   const control = document.getElementById('zoom-control');
   let original;
   let trigger;
+  let selectedPlot;
 
   function fit() {
     if (!viewer.open || !original) return;
@@ -722,6 +775,10 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
       copy.removeAttribute('data-plot');
       copy.querySelectorAll('img').forEach(image => image.loading = 'eager');
       if (copy.tagName === 'IMG') copy.loading = 'eager';
+      // On a phone, enlarge the tapped comparison without shrinking all three into one screen.
+      if (copy.classList.contains('dose-sheet')) {
+        copy.querySelectorAll('.dose-plots > div')[selectedPlot].classList.add('selected-plot');
+      }
       stage.replaceChildren(copy);
       const guide = source.closest('.cue-frame')?.querySelector('.cue-guide');
       if (guide) stage.append(guide.cloneNode(true));
@@ -734,8 +791,12 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
 
   function attach(figure, visual, media) {
     const button = control.content.firstElementChild.cloneNode(true);
-    const open = () => {
+    const open = (event) => {
       if (viewer.open) return;
+      if (visual.classList.contains('dose-sheet')) {
+        const panels = Array.from(visual.querySelectorAll('.dose-plots > div'));
+        selectedPlot = Math.max(0, panels.indexOf(event.target.closest('.dose-plots > div')));
+      }
       original = visual;
       trigger = button;
       document.documentElement.classList.add('viewing-figure');
@@ -764,6 +825,11 @@ dialog > .cue-guide { inset:8px; width:calc(100% - 16px); height:calc(100% - 16p
   });
   const sheet = document.querySelector('.dose-sheet');
   attach(sheet.closest('figure'), sheet, [sheet]);
+
+  document.querySelectorAll('.f1-views img').forEach(img => {
+    attach(img.closest('figure'), img, [img]);
+    img.closest('figure').querySelector('.zoom-control').setAttribute('aria-label', 'View ' + img.alt + ' full screen');
+  });
 
   const demo = document.getElementById('demo-frame');
   attach(demo.closest('figure'), demo, [demo]);
