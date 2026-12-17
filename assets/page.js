@@ -32,9 +32,28 @@
     }
     function ready() {
       if (!track.cues || !track.cues.length) return;
+      if (figure.classList.contains('with-subtitles')) return;
       figure.classList.add('with-subtitles');
       line.hidden = false;
       update();
+
+      // Avoid covering the last row of the poster with the native controls.
+      if (!video.paused || video.currentTime) return;
+      var start = document.createElement('button');
+      start.type = 'button';
+      start.className = 'start-film';
+      start.textContent = 'Play overview · 2:06';
+      function restoreControls() {
+        video.controls = true;
+        if (document.activeElement === start) video.focus({preventScroll: true});
+        start.remove();
+      }
+      video.addEventListener('play', restoreControls, {once: true});
+      start.addEventListener('click', function () {
+        video.play().catch(restoreControls);
+      });
+      video.controls = false;
+      figure.appendChild(start);
     }
     source.addEventListener('load', ready);
     track.addEventListener('cuechange', update);
@@ -101,13 +120,6 @@
       showBench(bench, b);
     }
   });
-
-  // A direct link to the study should reveal it even if the user folded it before.
-  function openStudy(hash) {
-    if (hash === '#design' || hash === '#formats') $(hash.slice(1)).open = true;
-  }
-  openStudy(location.hash);
-  window.addEventListener('hashchange', function () { openStudy(location.hash); });
 
   var fmBox = $('fm-tabs');
   $('fm-inst').textContent = data.benchmarks.find(function (b) { return b.name === 'RoboMME'; }).instruction;
@@ -348,6 +360,85 @@
     });
     renderCurves();
   }
+
+  // The start times come from the narrated video chapters. Deep links never autoplay.
+  var movie = $('video').querySelector('video');
+  var chapters = Array.from(document.querySelectorAll('.chapters button'));
+  var activeChapter;
+  function highlight(current) {
+    if (current === activeChapter) return;
+    activeChapter = current;
+    $('study-size').hidden = !!current;
+    chapters.forEach(function (button) {
+      if (button === current) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+      $('compare-' + button.parentElement.id).hidden = button !== current;
+    });
+  }
+  function syncChapters() {
+    var current = null;
+    if (movie.currentTime < 109.361) {
+      chapters.forEach(function (button) {
+        if (movie.currentTime >= Number(button.dataset.start)) current = button;
+      });
+    }
+    highlight(current);
+  }
+  chapters.forEach(function (button) {
+    button.addEventListener('click', function () {
+      movie.currentTime = Number(button.dataset.start);
+      highlight(button);
+      movie.play().catch(function () { /* Native controls remain available. */ });
+      if (movie.getBoundingClientRect().top < 55) $('video').scrollIntoView({block: 'start'});
+    });
+  });
+  movie.addEventListener('timeupdate', syncChapters);
+  movie.addEventListener('seeked', syncChapters);
+
+  // Keep each experiment's controls and selections intact when switching panels.
+  var resultTabs = Array.from(document.querySelectorAll('.result-tabs button'));
+  function showPanel(id) {
+    resultTabs.forEach(function (button) {
+      var panel = $(button.getAttribute('aria-controls'));
+      var selected = panel.id === id;
+      panel.hidden = !selected;
+      button.tabIndex = selected ? 0 : -1;
+      button.setAttribute('aria-selected', String(selected));
+    });
+  }
+  resultTabs.forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      var id = button.getAttribute('aria-controls');
+      showPanel(id);
+      history.replaceState(null, '', '#' + id);
+    });
+    button.addEventListener('keydown', function (event) {
+      var n = resultTabs.length;
+      var next = {ArrowRight: (index+1)%n, ArrowLeft: (index+n-1)%n, Home: 0, End: n-1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      resultTabs[next].focus();
+      resultTabs[next].click();
+    });
+  });
+  function revealSection() {
+    var target = $(location.hash.slice(1));
+    if (!target) return;
+    var panel = target.closest('[role="tabpanel"]');
+    if (panel) {
+      showPanel(panel.id);
+      var fold = target.closest('details');
+      if (fold) fold.open = true;
+      (target === panel ? $('results') : target).scrollIntoView({behavior: 'instant'});
+    }
+    var chapter = target.matches('.chapters li') && target.querySelector('button[data-start]');
+    if (chapter && movie.paused) {
+      highlight(chapter);
+      $('takeaways').scrollIntoView({behavior: 'instant'});
+    }
+  }
+  revealSection();
+  window.addEventListener('hashchange', revealSection);
 
   var copy = $('copybib');
   copy.addEventListener('click', function () {
