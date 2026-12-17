@@ -27,14 +27,18 @@
     var track = source.track;
     function update() {
       var cue = track.activeCues && track.activeCues[0];
-      line.textContent = cue ? cue.text : (video.ended || (!video.currentTime && video.paused)
+      // Show the full title card after the last line, including on replay and seek.
+      if (!track.cues || !track.cues.length) return;
+      var credits = !cue && video.currentTime >= track.cues[track.cues.length - 1].endTime - 0.01;
+      figure.classList.toggle('with-subtitles', !credits);
+      line.hidden = credits;
+      line.textContent = cue ? cue.text : (!video.currentTime && video.paused
         ? 'What Should a Planner Tell an Action Model?' : '');
     }
+    var initialized = false;
     function ready() {
-      if (!track.cues || !track.cues.length) return;
-      if (figure.classList.contains('with-subtitles')) return;
-      figure.classList.add('with-subtitles');
-      line.hidden = false;
+      if (initialized || !track.cues || !track.cues.length) return;
+      initialized = true;
       update();
 
       // Avoid covering the last row of the poster with the native controls.
@@ -42,7 +46,7 @@
       var start = document.createElement('button');
       start.type = 'button';
       start.className = 'start-film';
-      start.textContent = 'Play overview · 2:06';
+      start.textContent = 'Play overview · 2:15';
       function restoreControls() {
         video.controls = true;
         if (document.activeElement === start) video.focus({preventScroll: true});
@@ -377,7 +381,7 @@
   }
   function syncChapters() {
     var current = null;
-    if (movie.currentTime < 109.361) {
+    if (movie.currentTime < 111.855) {
       chapters.forEach(function (button) {
         if (movie.currentTime >= Number(button.dataset.start)) current = button;
       });

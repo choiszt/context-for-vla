@@ -57,131 +57,137 @@ Then we ran the same test inside the VLA,
 00:00:33.393 --> 00:00:35.150
 just before the action head.
 
-00:00:35.400 --> 00:00:37.570
+00:00:35.280 --> 00:00:37.751
+But does that help the robot finish the task?
+
+00:00:37.981 --> 00:00:40.151
 We trained separate policies as we added
 
-00:00:37.570 --> 00:00:39.980
+00:00:40.151 --> 00:00:42.561
 past observations, past actions,
 
-00:00:39.980 --> 00:00:41.946
+00:00:42.561 --> 00:00:44.527
 and guidance on what to do next.
 
-00:00:41.976 --> 00:00:44.396
+00:00:44.557 --> 00:00:46.977
 As the text revealed more about the next move,
 
-00:00:44.396 --> 00:00:46.026
+00:00:46.977 --> 00:00:48.607
 success rates rose.
 
-00:00:46.156 --> 00:00:48.350
-But remember, the robot has cameras.
+00:00:48.737 --> 00:00:50.739
+What if the robot can already see it?
 
-00:00:48.390 --> 00:00:50.480
+00:00:50.839 --> 00:00:52.929
 Describing the scene barely helped.
 
-00:00:50.480 --> 00:00:52.952
+00:00:52.929 --> 00:00:55.401
 What mattered was knowing where the cube had been.
 
-00:00:53.262 --> 00:00:54.901
+00:00:55.711 --> 00:00:57.350
 So who should do the reasoning?
 
-00:00:55.031 --> 00:00:57.051
+00:00:57.480 --> 00:00:59.500
 Should the planner say where the cube was,
 
-00:00:57.051 --> 00:00:59.508
+00:00:59.500 --> 00:01:01.957
 or tell the robot which cover to lift?
 
-00:00:59.738 --> 00:01:00.803
+00:01:02.187 --> 00:01:03.252
 We tried both.
 
-00:01:00.803 --> 00:01:02.863
+00:01:03.252 --> 00:01:05.312
 The VLA did better when the planner
 
-00:01:02.863 --> 00:01:04.278
+00:01:05.312 --> 00:01:06.728
 spelled out the next step.
 
-00:01:04.308 --> 00:01:06.289
+00:01:06.758 --> 00:01:08.738
 For GR00T, the gain more than tripled.
 
-00:01:06.349 --> 00:01:08.778
+00:01:08.798 --> 00:01:11.227
 So let the planner work out what to do next.
 
-00:01:09.058 --> 00:01:10.697
+00:01:11.507 --> 00:01:13.146
 Then why not send everything?
 
-00:01:10.847 --> 00:01:13.177
+00:01:13.296 --> 00:01:15.626
 Doubling or even quadrupling the length
 
-00:01:13.177 --> 00:01:16.049
+00:01:15.626 --> 00:01:18.498
 of the same message didn’t consistently help.
 
-00:01:16.259 --> 00:01:17.759
+00:01:18.708 --> 00:01:20.208
 And there’s no free lunch here.
 
-00:01:17.759 --> 00:01:20.394
+00:01:20.208 --> 00:01:22.844
 On LIBERO, status text barely helped.
 
-00:01:20.464 --> 00:01:22.212
+00:01:22.914 --> 00:01:24.662
 Take it away at test time, though,
 
-00:01:22.214 --> 00:01:24.238
+00:01:24.664 --> 00:01:26.687
 and several models do much worse.
 
-00:01:24.568 --> 00:01:26.506
-But real planners make mistakes.
+00:01:27.017 --> 00:01:28.287
+And what if the planner gives
 
-00:01:26.666 --> 00:01:28.706
-Here, the planner says the job is done.
+00:01:28.287 --> 00:01:29.531
+the wrong information?
 
-00:01:28.706 --> 00:01:30.460
-The cover’s still on the table.
+00:01:29.701 --> 00:01:31.901
+Here, the planner says the job is done,
 
-00:01:30.750 --> 00:01:32.490
-What if we train on the messages
+00:01:31.901 --> 00:01:33.879
+but the cover is still on the table.
 
-00:01:32.490 --> 00:01:34.181
-the planner actually sends?
+00:01:34.189 --> 00:01:36.618
+So how do we train for mistakes like this?
 
-00:01:34.231 --> 00:01:37.071
-On seven tasks, both models trained on perfect text
+00:01:36.718 --> 00:01:37.783
+With a real planner,
 
-00:01:37.071 --> 00:01:39.732
+00:01:37.783 --> 00:01:39.778
+both models trained on perfect text
+
+00:01:39.778 --> 00:01:42.176
 did worse than with instructions alone.
 
-00:01:39.922 --> 00:01:41.932
+00:01:42.326 --> 00:01:44.336
 So we kept the same demonstrations,
 
-00:01:41.932 --> 00:01:44.228
+00:01:44.336 --> 00:01:46.632
 but trained on the planner’s own words.
 
-00:01:44.338 --> 00:01:46.058
+00:01:46.742 --> 00:01:48.462
 For π0.5, success jumped
 
-00:01:46.058 --> 00:01:49.241
+00:01:48.462 --> 00:01:51.645
 from fifteen percent to fifty-two percent.
 
-00:01:49.581 --> 00:01:51.201
-Give the VLA what it needs
+00:01:52.075 --> 00:01:53.437
+So, what did we learn?
 
-00:01:51.201 --> 00:01:52.906
-but can’t infer on its own.
+00:01:53.577 --> 00:01:55.757
+Useful context fills in what the VLA
 
-00:01:52.946 --> 00:01:54.496
-Let the planner do the reasoning
+00:01:55.757 --> 00:01:58.139
+can’t see or infer on its own.
 
-00:01:54.496 --> 00:01:56.078
-and spell out the next step.
+00:01:58.229 --> 00:02:00.299
+Having the planner spell out the next step
 
-00:01:56.138 --> 00:01:57.658
-Use short, plain text.
+00:02:00.299 --> 00:02:02.556
+helped more than sharing raw memory.
 
-00:01:57.658 --> 00:01:59.356
-Drop fields that don’t help.
+00:02:02.686 --> 00:02:04.601
+A VLA can come to rely on text
 
-00:01:59.396 --> 00:02:01.376
-Train the VLA on the messages
+00:02:04.601 --> 00:02:05.883
+that barely helps.
 
-00:02:01.376 --> 00:02:03.105
-the planner actually sends.
+00:02:06.003 --> 00:02:08.583
+And both models improved when we trained them
 
-00:02:03.315 --> 00:02:04.933
-“Lift the cover on the left.”
+00:02:08.583 --> 00:02:10.245
+on the planner’s own messages.
